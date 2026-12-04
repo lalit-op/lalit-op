@@ -8,2180 +8,4114 @@
 
 <meta
     name="viewport"
-    content="width=device-width,
-             initial-scale=1.0"
+    content="width=device-width, initial-scale=1.0"
 >
 
-<title>
-Stock Samvad AI
-</title>
+<meta
+    name="theme-color"
+    content="#020617"
+>
+
+<title>Stock Samvad AI - Daily Reports</title>
+
 
 <style>
+
+/* ==========================================================
+   GLOBAL
+========================================================== */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+
     margin: 0;
 
-    background:
-        linear-gradient(
-            135deg,
-            #050505,
-            #111111
-        );
-
-    color: white;
+    min-height: 100vh;
 
     font-family:
+        Inter,
         Arial,
-        Helvetica,
         sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle at top left,
+            #123b6d55,
+            transparent 40%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            #07598544,
+            transparent 40%
+        ),
+
+        #020617;
+
+    color: #e2e8f0;
+
+    -webkit-text-size-adjust: 100%;
 }
+
+
+/* ==========================================================
+   CONTAINER
+========================================================== */
 
 .container {
-    width:
-        min(
-            1000px,
-            calc(100% - 30px)
-        );
 
-    margin:
-        50px auto;
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding:
+        30px 25px 60px;
 }
 
-.hero {
-    padding: 35px;
 
-    border-radius: 25px;
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.header {
+
+    text-align: center;
+
+    padding:
+        50px 25px 35px;
+
+    margin-bottom: 25px;
+
+    border-radius: 30px;
 
     background:
         linear-gradient(
             135deg,
-            #161616,
-            #242424
+            rgba(15,38,70,0.75),
+            rgba(8,47,73,0.55)
         );
 
     border:
-        1px solid #333;
+        1px solid
+        rgba(56,189,248,0.18);
 
-    margin-bottom: 30px;
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,0.35);
 }
 
-.hero h1 {
-    margin: 0;
 
-    font-size: 38px;
+/* ==========================================================
+   BADGE
+========================================================== */
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding:
+        10px 20px;
+
+    border-radius: 999px;
+
+    color: #38bdf8;
+
+    background:
+        rgba(14,165,233,0.08);
+
+    border:
+        1px solid
+        rgba(56,189,248,0.25);
+
+    font-size: 14px;
 }
 
-.hero p {
-    color: #aaa;
+
+/* ==========================================================
+   TITLE
+========================================================== */
+
+h1 {
+
+    margin:
+        25px 0 12px;
+
+    font-size:
+        clamp(42px, 7vw, 72px);
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            90deg,
+            #22d3ee,
+            #22c55e,
+            #a3e635
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
 }
 
-.automation {
-    display: inline-block;
 
-    margin-top: 15px;
+/* ==========================================================
+   SUBTITLE
+========================================================== */
 
-    padding: 12px 18px;
+.subtitle {
+
+    color: #94a3b8;
+
+    font-size:
+        clamp(16px, 2vw, 21px);
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   US CLOCK
+========================================================== */
+
+.clock-panel {
+
+    width: 100%;
+
+    margin-top: 35px;
 
     border-radius: 25px;
 
-    background: white;
+    overflow: hidden;
 
-    color: black;
+    border:
+        1px solid
+        rgba(14,165,233,0.5);
 
-    text-decoration: none;
+    background:
+        rgba(2,6,23,0.65);
 
-    font-weight: bold;
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,0.25);
+
+    text-align: left;
 }
 
-.archive {
-    display: grid;
 
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(
-                230px,
-                1fr
-            )
-        );
+.clock-box {
 
-    gap: 15px;
+    width: 100%;
+
+    padding: 30px;
 }
 
-.card {
-    display: block;
 
-    padding: 22px;
+/* ==========================================================
+   US CLOCK TITLE
+========================================================== */
+
+.clock-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    margin-bottom: 15px;
+
+    letter-spacing: 0.02em;
+}
+
+
+.us-title {
+
+    color: #22c55e;
+}
+
+
+/* LIVE DOT */
+
+.live-dot {
+
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 12px
+        rgba(34,197,94,0.9);
+
+    flex-shrink: 0;
+}
+
+
+/* FLAG */
+
+.flag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   CLOCK TIME
+========================================================== */
+
+.clock-time {
+
+    font-size:
+        clamp(34px, 5vw, 58px);
+
+    font-weight: 800;
+
+    color: #f8fafc;
+
+    line-height: 1.1;
+
+    margin:
+        10px 0 12px;
+}
+
+
+/* ==========================================================
+   CLOCK DATE
+========================================================== */
+
+.clock-date {
+
+    color: #94a3b8;
+
+    font-size:
+        clamp(14px, 2vw, 17px);
+
+    line-height: 1.5;
+
+    margin-top: 10px;
+}
+
+
+/* ==========================================================
+   CLOCK LOCATION
+========================================================== */
+
+.clock-zone {
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-top: 9px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   ARCHIVE
+========================================================== */
+
+.section-label {
+
+    color: #38bdf8;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.15em;
+
+    margin:
+        35px 0 8px;
+}
+
+
+.section-title {
+
+    font-size:
+        clamp(30px, 5vw, 42px);
+
+    line-height: 1.2;
+
+    margin:
+        0 0 20px;
+
+    color: #f8fafc;
+} 
+        .automation-box {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+    padding: 18px 20px;
 
     border-radius: 18px;
 
-    background: #181818;
+    background:
+        rgba(15,23,42,0.85);
 
-    border: 1px solid #303030;
+    border:
+        1px solid rgba(56,189,248,0.18);
+}
+
+
+.automation-title {
+
+    color: #f8fafc;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.automation-text {
+
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+.run-button {
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
 
     color: white;
 
+    background: #238636;
+
+    border: 1px solid #2ea043;
+
     text-decoration: none;
 
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+
+.run-button:hover {
+
+    background: #2ea043;
+}
+
+
+@media (max-width: 600px) {
+
+    .automation-box {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+        padding: 16px;
+    }
+
+
+    .run-button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ==========================================================
+   REPORT CARD
+========================================================== */
+
+.report-card {
+
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    padding: 24px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(15,23,42,0.82);
+
+    border:
+        1px solid
+        rgba(56,189,248,0.15);
+
     transition:
-        transform .2s;
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
 }
 
-.card:hover {
+
+.report-card:hover {
+
     transform:
-        translateY(-3px);
+        translateY(-2px);
+
+    border-color:
+        rgba(56,189,248,0.35);
+
+    background:
+        rgba(15,23,42,0.95);
 }
 
-.card-title {
-    font-size: 18px;
 
-    font-weight: bold;
+/* ==========================================================
+   REPORT INFO
+========================================================== */
+
+.report-info {
+
+    width: 100%;
+
+    min-width: 0;
 }
 
-.card-date {
-    margin-top: 7px;
 
-    color: #999;
+/* ==========================================================
+   REPORT LINK
+========================================================== */
+
+.report-link {
+
+    display: block;
+
+    color: #38bdf8;
+
+    text-decoration: none;
+
+    font-size:
+        clamp(18px, 3vw, 25px);
+
+    font-weight: 750;
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}
+
+
+.report-link:hover {
+
+    color: #67e8f9;
+}
+
+
+/* ==========================================================
+   DATE
+========================================================== */
+
+.date {
+
+    margin-top: 9px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   MARKET TAGS
+========================================================== */
+
+.market-tags {
+
+    margin-top: 10px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   NO REPORTS
+========================================================== */
+
+.no-reports {
+
+    color: #64748b;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 700px) {
+
+    .container {
+
+        padding:
+            15px 12px 40px;
+    }
+
+
+    .header {
+
+        padding:
+            35px 15px 22px;
+
+        margin-bottom: 20px;
+
+        border-radius: 22px;
+    }
+
+
+    .badge {
+
+        max-width: 100%;
+
+        padding:
+            8px 13px;
+
+        font-size: 11px;
+
+        line-height: 1.4;
+    }
+
+
+    h1 {
+
+        margin-top: 22px;
+
+        font-size: 42px;
+
+        line-height: 1.05;
+    }
+
+
+    .subtitle {
+
+        font-size: 15px;
+
+        line-height: 1.45;
+    }
+
+
+    /* CLOCK */
+
+    .clock-panel {
+
+        margin-top: 28px;
+
+        border-radius: 20px;
+    }
+
+
+    .clock-box {
+
+        padding:
+            24px 18px;
+    }
+
+
+    .clock-title {
+
+        font-size: 17px;
+
+        gap: 7px;
+    }
+
+
+    .live-dot {
+
+        width: 9px;
+
+        height: 9px;
+    }
+
+
+    .flag {
+
+        font-size: 21px;
+    }
+
+
+    .clock-time {
+
+        font-size: 34px;
+
+        white-space: nowrap;
+    }
+
+
+    .clock-date {
+
+        font-size: 14px;
+
+        line-height: 1.45;
+    }
+
+
+    .clock-zone {
+
+        font-size: 13px;
+    }
+
+
+    /* ARCHIVE */
+
+    .section-label {
+
+        margin-top: 30px;
+
+        font-size: 12px;
+    }
+
+
+    .section-title {
+
+        font-size: 32px;
+
+        line-height: 1.15;
+    }
+
+
+    /* REPORT */
+
+    .report-card {
+
+        padding:
+            19px 18px;
+
+        border-radius: 18px;
+    }
+
+
+    .report-link {
+
+        font-size: 18px;
+
+        line-height: 1.35;
+    }
+
+
+    .date {
+
+        font-size: 13px;
+    }
+
+
+    .market-tags {
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL PHONES
+========================================================== */
+
+@media (max-width: 380px) {
+
+    .container {
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+    }
+
+
+    h1 {
+
+        font-size: 36px;
+    }
+
+
+    .clock-box {
+
+        padding:
+            22px 15px;
+    }
+
+
+    .clock-time {
+
+        font-size: 29px;
+    }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .report-card {
+        transition: none;
+    }
+
 }
 
 </style>
 
 </head>
 
+
 <body>
+
 
 <div class="container">
 
-<div class="hero">
-
-<h1>
-STOCK SAMVAD AI
-</h1>
-
-<p>
-Daily AI-generated Indian stock market reports.
-</p>
-
-<a
-    class="automation"
-    href="https://github.com/lalit-op/lalit-op/actions/workflows/market_news.yml"
->
-Run Daily Market Bot
-</a>
 
-</div>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
 
+    <header class="header">
 
-<h2>
-Report Archive
-</h2>
 
-<div class="archive">
+        <div class="badge">
 
+            🇮🇳 AI-Powered Indian Market Intelligence
 
-<a
-    href="2026-12-03.html"
-    class="card"
->
+        </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
 
-<div class="card-date">
-2026-12-03
-</div>
+        <h1>
 
-</a>
+            Stock Samvad AI
 
-<a
-    href="2026-12-02.html"
-    class="card"
->
+        </h1>
 
-<div class="card-title">
-Daily Market Report
-</div>
 
-<div class="card-date">
-2026-12-02
-</div>
+        <!-- =================================================
+             US TIME ONLY
+        ================================================== -->
 
-</a>
+        <div class="clock-panel">
 
-<a
-    href="2026-12-01.html"
-    class="card"
->
+            <div class="clock-box">
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="clock-title us-title">
 
-<div class="card-date">
-2026-12-01
-</div>
+                    <span class="live-dot"></span>
 
-</a>
+                    <span class="flag">🇮🇳</span>
 
-<a
-    href="2026-11-30.html"
-    class="card"
->
+                    <span>INDIAN MARKET TIME</span>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                </div>
 
-<div class="card-date">
-2026-11-30
-</div>
 
-</a>
+                <div
+                    id="us-time"
+                    class="clock-time"
+                >
+                    --:--:--
+                </div>
 
-<a
-    href="2026-11-28.html"
-    class="card"
->
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div
+                    id="us-date"
+                    class="clock-date"
+                >
+                    Loading...
+                </div>
 
-<div class="card-date">
-2026-11-28
-</div>
 
-</a>
-
-<a
-    href="2026-11-27.html"
-    class="card"
->
-
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="clock-zone">
 
-<div class="card-date">
-2026-11-27
-</div>
+                    India • IST
 
-</a>
+                </div>
 
-<a
-    href="2026-11-26.html"
-    class="card"
->
+            </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+        </div>
 
-<div class="card-date">
-2026-11-26
-</div>
 
-</a>
+    </header>
 
-<a
-    href="2026-11-25.html"
-    class="card"
->
 
-<div class="card-title">
-Daily Market Report
-</div>
+    <!-- =====================================================
+         ARCHIVE
+    ====================================================== -->
 
-<div class="card-date">
-2026-11-25
-</div>
+    <div class="section-label">
 
-</a>
+        ARCHIVE
 
-<a
-    href="2026-11-24.html"
-    class="card"
->
+    </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
 
-<div class="card-date">
-2026-11-24
-</div>
+    <h2 class="section-title">
 
-</a>
+        Daily Indian Market Reports
 
-<a
-    href="2026-11-23.html"
-    class="card"
->
+    </h2>
 
-<div class="card-title">
-Daily Market Report
-</div>
+    <div class="automation-box">
 
-<div class="card-date">
-2026-11-23
-</div>
+    <div class="automation-info">
 
-</a>
+        <div class="automation-title">
+            ⚙️ Indian Market Automation
+        </div>
 
-<a
-    href="2026-11-21.html"
-    class="card"
->
+        <div class="automation-text">
+            Generate the latest US market report
+        </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+    </div>
 
-<div class="card-date">
-2026-11-21
+    <a
+        href="https://github.com/lalit-op/lalit-op/actions/workflows/market_news.yml"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="run-button"
+    >
+        ▶ Run Workflow
+    </a>
+
 </div>
 
-</a>
 
-<a
-    href="2026-11-20.html"
-    class="card"
->
+    
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-11-20
-</div>
+                <a
+                    href="2026-12-03.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-12-03
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, December 03, 2026
+                </div>
 
-<a
-    href="2026-11-19.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-11-19
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-11-18.html"
-    class="card"
->
+                <a
+                    href="2026-12-02.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-12-02
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, December 02, 2026
+                </div>
 
-<div class="card-date">
-2026-11-18
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-11-17.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-11-17
-</div>
+                <a
+                    href="2026-12-01.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-12-01
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, December 01, 2026
+                </div>
 
-<a
-    href="2026-11-16.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-11-16
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-11-14.html"
-    class="card"
->
+                <a
+                    href="2026-11-30.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-30
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, November 30, 2026
+                </div>
 
-<div class="card-date">
-2026-11-14
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-11-13.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-11-13
-</div>
+                <a
+                    href="2026-11-28.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-28
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, November 28, 2026
+                </div>
 
-<a
-    href="2026-11-12.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-11-12
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-11-11.html"
-    class="card"
->
+                <a
+                    href="2026-11-27.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-27
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, November 27, 2026
+                </div>
 
-<div class="card-date">
-2026-11-11
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-11-10.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-11-10
-</div>
+                <a
+                    href="2026-11-26.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-26
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, November 26, 2026
+                </div>
 
-<a
-    href="2026-11-09.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-11-09
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-11-07.html"
-    class="card"
->
+                <a
+                    href="2026-11-25.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-25
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, November 25, 2026
+                </div>
 
-<div class="card-date">
-2026-11-07
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-11-06.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-11-06
-</div>
+                <a
+                    href="2026-11-24.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-24
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, November 24, 2026
+                </div>
 
-<a
-    href="2026-11-05.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-11-05
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-11-04.html"
-    class="card"
->
+                <a
+                    href="2026-11-23.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-23
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, November 23, 2026
+                </div>
 
-<div class="card-date">
-2026-11-04
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-11-03.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-11-03
-</div>
+                <a
+                    href="2026-11-21.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-21
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, November 21, 2026
+                </div>
 
-<a
-    href="2026-11-02.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-11-02
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-31.html"
-    class="card"
->
+                <a
+                    href="2026-11-20.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-20
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, November 20, 2026
+                </div>
 
-<div class="card-date">
-2026-10-31
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-30.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-30
-</div>
+                <a
+                    href="2026-11-19.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-19
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, November 19, 2026
+                </div>
 
-<a
-    href="2026-10-29.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-29
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-28.html"
-    class="card"
->
+                <a
+                    href="2026-11-18.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-18
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, November 18, 2026
+                </div>
 
-<div class="card-date">
-2026-10-28
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-27.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-27
-</div>
+                <a
+                    href="2026-11-17.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-17
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, November 17, 2026
+                </div>
 
-<a
-    href="2026-10-26.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-26
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-24.html"
-    class="card"
->
+                <a
+                    href="2026-11-16.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-16
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, November 16, 2026
+                </div>
 
-<div class="card-date">
-2026-10-24
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-23.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-23
-</div>
+                <a
+                    href="2026-11-14.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-14
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, November 14, 2026
+                </div>
 
-<a
-    href="2026-10-22.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-22
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-21.html"
-    class="card"
->
+                <a
+                    href="2026-11-13.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-13
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, November 13, 2026
+                </div>
 
-<div class="card-date">
-2026-10-21
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-20.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-20
-</div>
+                <a
+                    href="2026-11-12.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-12
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, November 12, 2026
+                </div>
 
-<a
-    href="2026-10-19.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-19
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-17.html"
-    class="card"
->
+                <a
+                    href="2026-11-11.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-11
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, November 11, 2026
+                </div>
 
-<div class="card-date">
-2026-10-17
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-16.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-16
-</div>
+                <a
+                    href="2026-11-10.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-10
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, November 10, 2026
+                </div>
 
-<a
-    href="2026-10-15.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-15
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-14.html"
-    class="card"
->
+                <a
+                    href="2026-11-09.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-09
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, November 09, 2026
+                </div>
 
-<div class="card-date">
-2026-10-14
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-13.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-13
-</div>
+                <a
+                    href="2026-11-07.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-07
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, November 07, 2026
+                </div>
 
-<a
-    href="2026-10-12.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-12
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-10.html"
-    class="card"
->
+                <a
+                    href="2026-11-06.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-06
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, November 06, 2026
+                </div>
 
-<div class="card-date">
-2026-10-10
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-09.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-09
-</div>
+                <a
+                    href="2026-11-05.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-05
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, November 05, 2026
+                </div>
 
-<a
-    href="2026-10-08.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-08
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-07.html"
-    class="card"
->
+                <a
+                    href="2026-11-04.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-04
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, November 04, 2026
+                </div>
 
-<div class="card-date">
-2026-10-07
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-06.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-06
-</div>
+                <a
+                    href="2026-11-03.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-03
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, November 03, 2026
+                </div>
 
-<a
-    href="2026-10-05.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-10-05
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-10-04.html"
-    class="card"
->
+                <a
+                    href="2026-11-02.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-11-02
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, November 02, 2026
+                </div>
 
-<div class="card-date">
-2026-10-04
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-10-01.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-10-01
-</div>
+                <a
+                    href="2026-10-31.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-31
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, October 31, 2026
+                </div>
 
-<a
-    href="2026-09-30.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-30
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-09-28.html"
-    class="card"
->
+                <a
+                    href="2026-10-30.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-30
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, October 30, 2026
+                </div>
 
-<div class="card-date">
-2026-09-28
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-09-25.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-09-25
-</div>
+                <a
+                    href="2026-10-29.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-29
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, October 29, 2026
+                </div>
 
-<a
-    href="2026-09-24.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-24
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-09-23.html"
-    class="card"
->
+                <a
+                    href="2026-10-28.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-28
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, October 28, 2026
+                </div>
 
-<div class="card-date">
-2026-09-23
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-09-22.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-09-22
-</div>
+                <a
+                    href="2026-10-27.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-27
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, October 27, 2026
+                </div>
 
-<a
-    href="2026-09-18.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-18
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-09-17.html"
-    class="card"
->
+                <a
+                    href="2026-10-26.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-26
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, October 26, 2026
+                </div>
 
-<div class="card-date">
-2026-09-17
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-09-16.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-09-16
-</div>
+                <a
+                    href="2026-10-24.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-24
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, October 24, 2026
+                </div>
 
-<a
-    href="2026-09-15.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-15
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-09-11.html"
-    class="card"
->
+                <a
+                    href="2026-10-23.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-23
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, October 23, 2026
+                </div>
 
-<div class="card-date">
-2026-09-11
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-09-10.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-09-10
-</div>
+                <a
+                    href="2026-10-22.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-22
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, October 22, 2026
+                </div>
 
-<a
-    href="2026-09-09.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-09
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-09-08.html"
-    class="card"
->
+                <a
+                    href="2026-10-21.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-21
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, October 21, 2026
+                </div>
 
-<div class="card-date">
-2026-09-08
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-09-07.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-09-07
-</div>
+                <a
+                    href="2026-10-20.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-20
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, October 20, 2026
+                </div>
 
-<a
-    href="2026-09-04.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-04
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-09-03.html"
-    class="card"
->
+                <a
+                    href="2026-10-19.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-19
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, October 19, 2026
+                </div>
 
-<div class="card-date">
-2026-09-03
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-09-02.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-09-02
-</div>
+                <a
+                    href="2026-10-17.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-17
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, October 17, 2026
+                </div>
 
-<a
-    href="2026-09-01.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-09-01
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-31.html"
-    class="card"
->
+                <a
+                    href="2026-10-16.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-16
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, October 16, 2026
+                </div>
 
-<div class="card-date">
-2026-08-31
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-28.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-28
-</div>
+                <a
+                    href="2026-10-15.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-15
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, October 15, 2026
+                </div>
 
-<a
-    href="2026-08-27.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-27
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-26.html"
-    class="card"
->
+                <a
+                    href="2026-10-14.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-14
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, October 14, 2026
+                </div>
 
-<div class="card-date">
-2026-08-26
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-25.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-25
-</div>
+                <a
+                    href="2026-10-13.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-13
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, October 13, 2026
+                </div>
 
-<a
-    href="2026-08-24.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-24
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-22.html"
-    class="card"
->
+                <a
+                    href="2026-10-12.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-12
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, October 12, 2026
+                </div>
 
-<div class="card-date">
-2026-08-22
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-21.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-21
-</div>
+                <a
+                    href="2026-10-10.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-10
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Saturday, October 10, 2026
+                </div>
 
-<a
-    href="2026-08-20.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-20
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-19.html"
-    class="card"
->
+                <a
+                    href="2026-10-09.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-09
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, October 09, 2026
+                </div>
 
-<div class="card-date">
-2026-08-19
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-18.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-18
-</div>
+                <a
+                    href="2026-10-08.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-08
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, October 08, 2026
+                </div>
 
-<a
-    href="2026-08-17.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-17
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-14.html"
-    class="card"
->
+                <a
+                    href="2026-10-07.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-07
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, October 07, 2026
+                </div>
 
-<div class="card-date">
-2026-08-14
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-13.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-13
-</div>
+                <a
+                    href="2026-10-06.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-06
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, October 06, 2026
+                </div>
 
-<a
-    href="2026-08-12.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-12
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-11.html"
-    class="card"
->
+                <a
+                    href="2026-10-05.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-05
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, October 05, 2026
+                </div>
 
-<div class="card-date">
-2026-08-11
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-10.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-10
-</div>
+                <a
+                    href="2026-10-04.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-04
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Sunday, October 04, 2026
+                </div>
 
-<a
-    href="2026-08-08.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-08
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-07.html"
-    class="card"
->
+                <a
+                    href="2026-10-01.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-10-01
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Thursday, October 01, 2026
+                </div>
 
-<div class="card-date">
-2026-08-07
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-06.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-06
-</div>
+                <a
+                    href="2026-09-30.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-30
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Wednesday, September 30, 2026
+                </div>
 
-<a
-    href="2026-08-05.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-05
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-08-04.html"
-    class="card"
->
+                <a
+                    href="2026-09-28.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-28
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, September 28, 2026
+                </div>
 
-<div class="card-date">
-2026-08-04
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-08-03.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-08-03
-</div>
+                <a
+                    href="2026-09-25.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-25
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Friday, September 25, 2026
+                </div>
 
-<a
-    href="2026-08-02.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-08-02
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-31.html"
-    class="card"
->
+                <a
+                    href="2026-09-24.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-24
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Thursday, September 24, 2026
+                </div>
 
-<div class="card-date">
-2026-07-31
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-30.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-30
-</div>
+                <a
+                    href="2026-09-23.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-23
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Wednesday, September 23, 2026
+                </div>
 
-<a
-    href="2026-07-29.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-29
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-28.html"
-    class="card"
->
+                <a
+                    href="2026-09-22.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-22
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Tuesday, September 22, 2026
+                </div>
 
-<div class="card-date">
-2026-07-28
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-27.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-27
-</div>
+                <a
+                    href="2026-09-18.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-18
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Friday, September 18, 2026
+                </div>
 
-<a
-    href="2026-07-24.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-24
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-23.html"
-    class="card"
->
+                <a
+                    href="2026-09-17.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-17
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Thursday, September 17, 2026
+                </div>
 
-<div class="card-date">
-2026-07-23
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-22.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-22
-</div>
+                <a
+                    href="2026-09-16.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-16
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Wednesday, September 16, 2026
+                </div>
 
-<a
-    href="2026-07-21.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-21
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-20.html"
-    class="card"
->
+                <a
+                    href="2026-09-15.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-15
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Tuesday, September 15, 2026
+                </div>
 
-<div class="card-date">
-2026-07-20
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-17.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-17
-</div>
+                <a
+                    href="2026-09-11.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-11
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Friday, September 11, 2026
+                </div>
 
-<a
-    href="2026-07-16.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-16
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-15.html"
-    class="card"
->
+                <a
+                    href="2026-09-10.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-10
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Thursday, September 10, 2026
+                </div>
 
-<div class="card-date">
-2026-07-15
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-14.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-14
-</div>
+                <a
+                    href="2026-09-09.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-09
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Wednesday, September 09, 2026
+                </div>
 
-<a
-    href="2026-07-13.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-13
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-12.html"
-    class="card"
->
+                <a
+                    href="2026-09-08.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-08
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Tuesday, September 08, 2026
+                </div>
 
-<div class="card-date">
-2026-07-12
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-10.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-10
-</div>
+                <a
+                    href="2026-09-07.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-07
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Monday, September 07, 2026
+                </div>
 
-<a
-    href="2026-07-09.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-09
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-08.html"
-    class="card"
->
+                <a
+                    href="2026-09-04.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-04
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Friday, September 04, 2026
+                </div>
 
-<div class="card-date">
-2026-07-08
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-07.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-07
-</div>
+                <a
+                    href="2026-09-03.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-03
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Thursday, September 03, 2026
+                </div>
 
-<a
-    href="2026-07-06.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-06
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-07-03.html"
-    class="card"
->
+                <a
+                    href="2026-09-02.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-02
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Wednesday, September 02, 2026
+                </div>
 
-<div class="card-date">
-2026-07-03
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-07-02.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-07-02
-</div>
+                <a
+                    href="2026-09-01.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-09-01
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Tuesday, September 01, 2026
+                </div>
 
-<a
-    href="2026-07-01.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-07-01
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-06-30.html"
-    class="card"
->
+                <a
+                    href="2026-08-31.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-31
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Monday, August 31, 2026
+                </div>
 
-<div class="card-date">
-2026-06-30
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-06-29.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-06-29
-</div>
+                <a
+                    href="2026-08-28.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-28
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Friday, August 28, 2026
+                </div>
 
-<a
-    href="2026-06-26.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-06-26
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-06-25.html"
-    class="card"
->
+                <a
+                    href="2026-08-27.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-27
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Thursday, August 27, 2026
+                </div>
 
-<div class="card-date">
-2026-06-25
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-06-24.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-06-24
-</div>
+                <a
+                    href="2026-08-26.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-26
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Wednesday, August 26, 2026
+                </div>
 
-<a
-    href="2026-06-23.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-06-23
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-06-22.html"
-    class="card"
->
+                <a
+                    href="2026-08-25.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-25
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Tuesday, August 25, 2026
+                </div>
 
-<div class="card-date">
-2026-06-22
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-06-21.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-06-21
-</div>
+                <a
+                    href="2026-08-24.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-24
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Monday, August 24, 2026
+                </div>
 
-<a
-    href="2026-06-20.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-06-20
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
-<a
-    href="2026-06-19.html"
-    class="card"
->
+                <a
+                    href="2026-08-22.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-22
+                </a>
 
-<div class="card-title">
-Daily Market Report
-</div>
+                <div class="date">
+                    📅 Saturday, August 22, 2026
+                </div>
 
-<div class="card-date">
-2026-06-19
-</div>
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-</a>
+            </div>
 
-<a
-    href="2026-06-18.html"
-    class="card"
->
+        </article>
+        
+        <article class="report-card">
 
-<div class="card-title">
-Daily Market Report
-</div>
+            <div class="report-info">
 
-<div class="card-date">
-2026-06-18
-</div>
+                <a
+                    href="2026-08-21.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-21
+                </a>
 
-</a>
+                <div class="date">
+                    📅 Friday, August 21, 2026
+                </div>
 
-<a
-    href="2026-06-17.html"
-    class="card"
->
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
-<div class="card-title">
-Daily Market Report
-</div>
+            </div>
 
-<div class="card-date">
-2026-06-17
-</div>
+        </article>
+        
+        <article class="report-card">
 
-</a>
+            <div class="report-info">
 
+                <a
+                    href="2026-08-20.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-20
+                </a>
 
-</div>
+                <div class="date">
+                    📅 Thursday, August 20, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-19.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-19
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, August 19, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-18.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-18
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, August 18, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-17.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-17
+                </a>
+
+                <div class="date">
+                    📅 Monday, August 17, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-14.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-14
+                </a>
+
+                <div class="date">
+                    📅 Friday, August 14, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-13.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-13
+                </a>
+
+                <div class="date">
+                    📅 Thursday, August 13, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-12.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-12
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, August 12, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-11.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-11
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, August 11, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-10.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-10
+                </a>
+
+                <div class="date">
+                    📅 Monday, August 10, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-08.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-08
+                </a>
+
+                <div class="date">
+                    📅 Saturday, August 08, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-07.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-07
+                </a>
+
+                <div class="date">
+                    📅 Friday, August 07, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-06.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-06
+                </a>
+
+                <div class="date">
+                    📅 Thursday, August 06, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-05.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-05
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, August 05, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-04.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-04
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, August 04, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-03.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-03
+                </a>
+
+                <div class="date">
+                    📅 Monday, August 03, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-08-02.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-08-02
+                </a>
+
+                <div class="date">
+                    📅 Sunday, August 02, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-31.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-31
+                </a>
+
+                <div class="date">
+                    📅 Friday, July 31, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-30.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-30
+                </a>
+
+                <div class="date">
+                    📅 Thursday, July 30, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-29.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-29
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, July 29, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-28.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-28
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, July 28, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-27.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-27
+                </a>
+
+                <div class="date">
+                    📅 Monday, July 27, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-24.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-24
+                </a>
+
+                <div class="date">
+                    📅 Friday, July 24, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-23.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-23
+                </a>
+
+                <div class="date">
+                    📅 Thursday, July 23, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-22.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-22
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, July 22, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-21.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-21
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, July 21, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-20.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-20
+                </a>
+
+                <div class="date">
+                    📅 Monday, July 20, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-17.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-17
+                </a>
+
+                <div class="date">
+                    📅 Friday, July 17, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-16.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-16
+                </a>
+
+                <div class="date">
+                    📅 Thursday, July 16, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-15.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-15
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, July 15, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
 
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-14.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-14
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, July 14, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-13.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-13
+                </a>
+
+                <div class="date">
+                    📅 Monday, July 13, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-12.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-12
+                </a>
+
+                <div class="date">
+                    📅 Sunday, July 12, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-10.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-10
+                </a>
+
+                <div class="date">
+                    📅 Friday, July 10, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-09.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-09
+                </a>
+
+                <div class="date">
+                    📅 Thursday, July 09, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-08.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-08
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, July 08, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-07.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-07
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, July 07, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-06.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-06
+                </a>
+
+                <div class="date">
+                    📅 Monday, July 06, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-03.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-03
+                </a>
+
+                <div class="date">
+                    📅 Friday, July 03, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-02.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-02
+                </a>
+
+                <div class="date">
+                    📅 Thursday, July 02, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-07-01.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-07-01
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, July 01, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-30.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-30
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, June 30, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-29.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-29
+                </a>
+
+                <div class="date">
+                    📅 Monday, June 29, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-26.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-26
+                </a>
+
+                <div class="date">
+                    📅 Friday, June 26, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-25.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-25
+                </a>
+
+                <div class="date">
+                    📅 Thursday, June 25, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-24.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-24
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, June 24, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-23.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-23
+                </a>
+
+                <div class="date">
+                    📅 Tuesday, June 23, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-22.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-22
+                </a>
+
+                <div class="date">
+                    📅 Monday, June 22, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-21.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-21
+                </a>
+
+                <div class="date">
+                    📅 Sunday, June 21, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-20.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-20
+                </a>
+
+                <div class="date">
+                    📅 Saturday, June 20, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-19.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-19
+                </a>
+
+                <div class="date">
+                    📅 Friday, June 19, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-18.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-18
+                </a>
+
+                <div class="date">
+                    📅 Thursday, June 18, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="2026-06-17.html"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - 2026-06-17
+                </a>
+
+                <div class="date">
+                    📅 Wednesday, June 17, 2026
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        
+
+
 </div>
+
+
+<!-- ==========================================================
+     US LIVE CLOCK JAVASCRIPT
+=========================================================== -->
+
+<script>
+
+function updateUSClock() {
+
+    const now = new Date();
+
+
+    const usTime =
+        new Intl.DateTimeFormat(
+            "en-US",
+            {
+
+                timeZone:
+                    "Asia/Kolkata",
+
+                hour:
+                    "2-digit",
+
+                minute:
+                    "2-digit",
+
+                second:
+                    "2-digit",
+
+                hour12:
+                    true
+
+            }
+        );
+
+
+    const usDate =
+        new Intl.DateTimeFormat(
+            "en-US",
+            {
+
+                timeZone:
+                    "Asia/Kolkata",
+
+                weekday:
+                    "long",
+
+                month:
+                    "long",
+
+                day:
+                    "numeric",
+
+                year:
+                    "numeric"
+
+            }
+        );
+
+
+    const timeElement =
+        document.getElementById(
+            "us-time"
+        );
+
+
+    const dateElement =
+        document.getElementById(
+            "us-date"
+        );
+
+
+    if (timeElement) {
+
+        timeElement.textContent =
+            usTime.format(now);
+
+    }
+
+
+    if (dateElement) {
+
+        dateElement.textContent =
+            usDate.format(now);
+
+    }
+
+}
+
+
+updateUSClock();
+
+
+setInterval(
+    updateUSClock,
+    1000
+);
+
+</script>
+
 
 </body>
 
