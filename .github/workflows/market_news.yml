@@ -2,7 +2,7 @@ name: Daily Market Script
 
 on:
   schedule:
-    - cron: '46 10 * * 1-6'
+    - cron: '46 10 * * *'
 
   workflow_dispatch:
     inputs:
@@ -14,6 +14,22 @@ on:
         options:
           - video
           - short
+      saturday_mode:
+        description: "Saturday script format"
+        required: true
+        default: "commodities"
+        type: choice
+        options:
+          - commodities
+          - regular
+      sunday_mode:
+        description: "Sunday script format"
+        required: true
+        default: "weekly"
+        type: choice
+        options:
+          - weekly
+          - regular
 
 jobs:
   market-news:
@@ -51,6 +67,8 @@ jobs:
 
           # Content type
           CONTENT_TYPE: ${{ inputs.content_type || 'video' }}
+          SATURDAY_MODE: ${{ inputs.saturday_mode || 'commodities' }}
+          SUNDAY_MODE: ${{ inputs.sunday_mode || 'weekly' }}
 
         run: python main.py
 
