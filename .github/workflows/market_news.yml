@@ -80,11 +80,20 @@ jobs:
 
           git push
 
+      - name: Install local image generator
+        if: ${{ github.event_name == 'schedule' || inputs.generate_images }}
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install diffusers 'transformers>=4.46,<5' accelerate peft pillow
+
       - name: Generate scene images
         id: images
         if: ${{ github.event_name == 'schedule' || inputs.generate_images }}
         env:
-          GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CONTENT_TYPE: ${{ inputs.content_type || 'video' }}
         run: python generate_images.py "$RUNNER_TEMP/market-script.txt" "$RUNNER_TEMP/scene-images" "$CONTENT_TYPE"
 
