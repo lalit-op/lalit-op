@@ -17,12 +17,12 @@ on:
       script_mode:
         description: "Choose a regular script or a Saturday/Sunday special"
         required: true
-        default: "regular"
+        default: "Regular"
         type: choice
         options:
-          - regular
-          - saturday
-          - sunday
+          - Regular
+          - Saturday
+          - Sunday
 
 jobs:
   market-news:
