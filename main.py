@@ -723,6 +723,26 @@ body {{
     line-height: 1.2;
 }}
 .tagline {{ font-size: 18px; color: #38bdf8; margin-top: 10px; }}
+.market-snapshot {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}}
+.market-snapshot > div {{
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}}
+.market-snapshot dt {{ color: #94a3b8; font-size: 13px; }}
+.market-snapshot dd {{
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}}
 .toolbar {{ display: flex; justify-content: flex-end; margin-bottom: 20px; }}
 .copy-btn {{
     background: linear-gradient(135deg, #2563eb, #06b6d4);
@@ -794,8 +814,11 @@ pre {{
         <div class="badge">Indian Market Report • {date}</div>
         <h1>Stock Samvad AI</h1>
         {weekend_heading}
-        <p class="tagline">Nifty 50 {nifty} · Sensex {sensex}</p>
     </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>{nifty}</dd></div>
+        <div><dt>Sensex</dt><dd>{sensex}</dd></div>
+    </dl>
     <div class="toolbar">
         <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
     </div>
@@ -838,7 +861,7 @@ function copyScript() {{
 
 def generate_index():
     """
-    Builds and updates posts/index.html with a live India clock.
+    Builds and updates posts/index.html.
     """
 
     os.makedirs(POSTS_DIR, exist_ok=True)
@@ -1109,160 +1132,8 @@ h1 {{
 }}
 
 
-/* ==========================================================
-   US CLOCK
-========================================================== */
 
-.clock-panel {{
 
-    width: 100%;
-
-    margin-top: 35px;
-
-    border-radius: 25px;
-
-    overflow: hidden;
-
-    border:
-        1px solid
-        rgba(14,165,233,0.5);
-
-    background:
-        rgba(2,6,23,0.65);
-
-    box-shadow:
-        0 15px 40px
-        rgba(0,0,0,0.25);
-
-    text-align: left;
-}}
-
-
-.clock-box {{
-
-    width: 100%;
-
-    padding: 30px;
-}}
-
-
-/* ==========================================================
-   US CLOCK TITLE
-========================================================== */
-
-.clock-title {{
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    font-size: 18px;
-
-    font-weight: 800;
-
-    margin-bottom: 15px;
-
-    letter-spacing: 0.02em;
-}}
-
-
-.us-title {{
-
-    color: #22c55e;
-}}
-
-
-/* LIVE DOT */
-
-.live-dot {{
-
-    width: 11px;
-
-    height: 11px;
-
-    border-radius: 50%;
-
-    background: #22c55e;
-
-    box-shadow:
-        0 0 12px
-        rgba(34,197,94,0.9);
-
-    flex-shrink: 0;
-}}
-
-
-/* FLAG */
-
-.flag {{
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 24px;
-
-    line-height: 1;
-
-    flex-shrink: 0;
-}}
-
-
-/* ==========================================================
-   CLOCK TIME
-========================================================== */
-
-.clock-time {{
-
-    font-size:
-        clamp(34px, 5vw, 58px);
-
-    font-weight: 800;
-
-    color: #f8fafc;
-
-    line-height: 1.1;
-
-    margin:
-        10px 0 12px;
-}}
-
-
-/* ==========================================================
-   CLOCK DATE
-========================================================== */
-
-.clock-date {{
-
-    color: #94a3b8;
-
-    font-size:
-        clamp(14px, 2vw, 17px);
-
-    line-height: 1.5;
-
-    margin-top: 10px;
-}}
-
-
-/* ==========================================================
-   CLOCK LOCATION
-========================================================== */
-
-.clock-zone {{
-
-    color: #64748b;
-
-    font-size: 14px;
-
-    margin-top: 9px;
-
-    line-height: 1.5;
-}}
 
 
 /* ==========================================================
@@ -1582,67 +1453,6 @@ h1 {{
     }}
 
 
-    /* CLOCK */
-
-    .clock-panel {{
-
-        margin-top: 28px;
-
-        border-radius: 20px;
-    }}
-
-
-    .clock-box {{
-
-        padding:
-            24px 18px;
-    }}
-
-
-    .clock-title {{
-
-        font-size: 17px;
-
-        gap: 7px;
-    }}
-
-
-    .live-dot {{
-
-        width: 9px;
-
-        height: 9px;
-    }}
-
-
-    .flag {{
-
-        font-size: 21px;
-    }}
-
-
-    .clock-time {{
-
-        font-size: 34px;
-
-        white-space: nowrap;
-    }}
-
-
-    .clock-date {{
-
-        font-size: 14px;
-
-        line-height: 1.45;
-    }}
-
-
-    .clock-zone {{
-
-        font-size: 13px;
-    }}
-
-
     /* ARCHIVE */
 
     .section-label {{
@@ -1714,18 +1524,6 @@ h1 {{
     }}
 
 
-    .clock-box {{
-
-        padding:
-            22px 15px;
-    }}
-
-
-    .clock-time {{
-
-        font-size: 29px;
-    }}
-
 }}
 
 
@@ -1777,52 +1575,6 @@ h1 {{
         </h1>
 
 
-        <!-- =================================================
-             US TIME ONLY
-        ================================================== -->
-
-        <div class="clock-panel">
-
-            <div class="clock-box">
-
-                <div class="clock-title us-title">
-
-                    <span class="live-dot"></span>
-
-                    <span class="flag">🇮🇳</span>
-
-                    <span>INDIAN MARKET TIME</span>
-
-                </div>
-
-
-                <div
-                    id="us-time"
-                    class="clock-time"
-                >
-                    --:--:--
-                </div>
-
-
-                <div
-                    id="us-date"
-                    class="clock-date"
-                >
-                    Loading...
-                </div>
-
-
-                <div class="clock-zone">
-
-                    India • IST
-
-                </div>
-
-            </div>
-
-        </div>
-
-
     </header>
 
 
@@ -1852,7 +1604,7 @@ h1 {{
         </div>
 
         <div class="automation-text">
-            Generate the latest US market report
+            Generate the latest Indian market script
         </div>
 
     </div>
@@ -1875,104 +1627,7 @@ h1 {{
 </div>
 
 
-<!-- ==========================================================
-     US LIVE CLOCK JAVASCRIPT
-=========================================================== -->
 
-<script>
-
-function updateUSClock() {{
-
-    const now = new Date();
-
-
-    const usTime =
-        new Intl.DateTimeFormat(
-            "en-US",
-            {{
-
-                timeZone:
-                    "Asia/Kolkata",
-
-                hour:
-                    "2-digit",
-
-                minute:
-                    "2-digit",
-
-                second:
-                    "2-digit",
-
-                hour12:
-                    true
-
-            }}
-        );
-
-
-    const usDate =
-        new Intl.DateTimeFormat(
-            "en-US",
-            {{
-
-                timeZone:
-                    "Asia/Kolkata",
-
-                weekday:
-                    "long",
-
-                month:
-                    "long",
-
-                day:
-                    "numeric",
-
-                year:
-                    "numeric"
-
-            }}
-        );
-
-
-    const timeElement =
-        document.getElementById(
-            "us-time"
-        );
-
-
-    const dateElement =
-        document.getElementById(
-            "us-date"
-        );
-
-
-    if (timeElement) {{
-
-        timeElement.textContent =
-            usTime.format(now);
-
-    }}
-
-
-    if (dateElement) {{
-
-        dateElement.textContent =
-            usDate.format(now);
-
-    }}
-
-}}
-
-
-updateUSClock();
-
-
-setInterval(
-    updateUSClock,
-    1000
-);
-
-</script>
 
 
 </body>
