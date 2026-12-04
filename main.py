@@ -2024,6 +2024,11 @@ def main():
     # Save report
     # --------------------------------------------------------
 
+    script_output = os.getenv("SCRIPT_OUTPUT_PATH")
+    if script_output:
+        with open(script_output, "w", encoding="utf-8") as file:
+            file.write(script_text)
+
     save_post(
         script_text,
         market_data,
