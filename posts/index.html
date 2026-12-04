@@ -192,160 +192,8 @@ h1 {
 }
 
 
-/* ==========================================================
-   US CLOCK
-========================================================== */
 
-.clock-panel {
 
-    width: 100%;
-
-    margin-top: 35px;
-
-    border-radius: 25px;
-
-    overflow: hidden;
-
-    border:
-        1px solid
-        rgba(14,165,233,0.5);
-
-    background:
-        rgba(2,6,23,0.65);
-
-    box-shadow:
-        0 15px 40px
-        rgba(0,0,0,0.25);
-
-    text-align: left;
-}
-
-
-.clock-box {
-
-    width: 100%;
-
-    padding: 30px;
-}
-
-
-/* ==========================================================
-   US CLOCK TITLE
-========================================================== */
-
-.clock-title {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    font-size: 18px;
-
-    font-weight: 800;
-
-    margin-bottom: 15px;
-
-    letter-spacing: 0.02em;
-}
-
-
-.us-title {
-
-    color: #22c55e;
-}
-
-
-/* LIVE DOT */
-
-.live-dot {
-
-    width: 11px;
-
-    height: 11px;
-
-    border-radius: 50%;
-
-    background: #22c55e;
-
-    box-shadow:
-        0 0 12px
-        rgba(34,197,94,0.9);
-
-    flex-shrink: 0;
-}
-
-
-/* FLAG */
-
-.flag {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 24px;
-
-    line-height: 1;
-
-    flex-shrink: 0;
-}
-
-
-/* ==========================================================
-   CLOCK TIME
-========================================================== */
-
-.clock-time {
-
-    font-size:
-        clamp(34px, 5vw, 58px);
-
-    font-weight: 800;
-
-    color: #f8fafc;
-
-    line-height: 1.1;
-
-    margin:
-        10px 0 12px;
-}
-
-
-/* ==========================================================
-   CLOCK DATE
-========================================================== */
-
-.clock-date {
-
-    color: #94a3b8;
-
-    font-size:
-        clamp(14px, 2vw, 17px);
-
-    line-height: 1.5;
-
-    margin-top: 10px;
-}
-
-
-/* ==========================================================
-   CLOCK LOCATION
-========================================================== */
-
-.clock-zone {
-
-    color: #64748b;
-
-    font-size: 14px;
-
-    margin-top: 9px;
-
-    line-height: 1.5;
-}
 
 
 /* ==========================================================
@@ -665,67 +513,6 @@ h1 {
     }
 
 
-    /* CLOCK */
-
-    .clock-panel {
-
-        margin-top: 28px;
-
-        border-radius: 20px;
-    }
-
-
-    .clock-box {
-
-        padding:
-            24px 18px;
-    }
-
-
-    .clock-title {
-
-        font-size: 17px;
-
-        gap: 7px;
-    }
-
-
-    .live-dot {
-
-        width: 9px;
-
-        height: 9px;
-    }
-
-
-    .flag {
-
-        font-size: 21px;
-    }
-
-
-    .clock-time {
-
-        font-size: 34px;
-
-        white-space: nowrap;
-    }
-
-
-    .clock-date {
-
-        font-size: 14px;
-
-        line-height: 1.45;
-    }
-
-
-    .clock-zone {
-
-        font-size: 13px;
-    }
-
-
     /* ARCHIVE */
 
     .section-label {
@@ -797,18 +584,6 @@ h1 {
     }
 
 
-    .clock-box {
-
-        padding:
-            22px 15px;
-    }
-
-
-    .clock-time {
-
-        font-size: 29px;
-    }
-
 }
 
 
@@ -860,52 +635,6 @@ h1 {
         </h1>
 
 
-        <!-- =================================================
-             US TIME ONLY
-        ================================================== -->
-
-        <div class="clock-panel">
-
-            <div class="clock-box">
-
-                <div class="clock-title us-title">
-
-                    <span class="live-dot"></span>
-
-                    <span class="flag">🇮🇳</span>
-
-                    <span>INDIAN MARKET TIME</span>
-
-                </div>
-
-
-                <div
-                    id="us-time"
-                    class="clock-time"
-                >
-                    --:--:--
-                </div>
-
-
-                <div
-                    id="us-date"
-                    class="clock-date"
-                >
-                    Loading...
-                </div>
-
-
-                <div class="clock-zone">
-
-                    India • IST
-
-                </div>
-
-            </div>
-
-        </div>
-
-
     </header>
 
 
@@ -935,7 +664,7 @@ h1 {
         </div>
 
         <div class="automation-text">
-            Generate the latest US market report
+            Generate the latest Indian market script
         </div>
 
     </div>
@@ -4040,104 +3769,7 @@ h1 {
 </div>
 
 
-<!-- ==========================================================
-     US LIVE CLOCK JAVASCRIPT
-=========================================================== -->
 
-<script>
-
-function updateUSClock() {
-
-    const now = new Date();
-
-
-    const usTime =
-        new Intl.DateTimeFormat(
-            "en-US",
-            {
-
-                timeZone:
-                    "Asia/Kolkata",
-
-                hour:
-                    "2-digit",
-
-                minute:
-                    "2-digit",
-
-                second:
-                    "2-digit",
-
-                hour12:
-                    true
-
-            }
-        );
-
-
-    const usDate =
-        new Intl.DateTimeFormat(
-            "en-US",
-            {
-
-                timeZone:
-                    "Asia/Kolkata",
-
-                weekday:
-                    "long",
-
-                month:
-                    "long",
-
-                day:
-                    "numeric",
-
-                year:
-                    "numeric"
-
-            }
-        );
-
-
-    const timeElement =
-        document.getElementById(
-            "us-time"
-        );
-
-
-    const dateElement =
-        document.getElementById(
-            "us-date"
-        );
-
-
-    if (timeElement) {
-
-        timeElement.textContent =
-            usTime.format(now);
-
-    }
-
-
-    if (dateElement) {
-
-        dateElement.textContent =
-            usDate.format(now);
-
-    }
-
-}
-
-
-updateUSClock();
-
-
-setInterval(
-    updateUSClock,
-    1000
-);
-
-</script>
 
 
 </body>
