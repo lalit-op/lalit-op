@@ -28,6 +28,10 @@ on:
           - Saturday
           - Sunday
 
+concurrency:
+  group: market-script-${{ github.ref }}
+  queue: max
+
 jobs:
   market-news:
     runs-on: ubuntu-latest
@@ -38,6 +42,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -76,9 +82,11 @@ jobs:
 
           git add posts/
 
-          git commit -m "Add daily market post" || echo "No changes"
-
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Add daily market post"
+            git pull --rebase
+            git push
+          fi
 
       - name: Install local image generator
         if: ${{ github.event_name == 'schedule' || inputs.generate_images }}
