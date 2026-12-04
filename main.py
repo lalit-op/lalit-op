@@ -1,6 +1,7 @@
 import os
 import time
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import feedparser
 import requests
@@ -31,6 +32,9 @@ GROQ_MODELS = [
 ]
 
 CONTENT_TYPE = os.getenv("CONTENT_TYPE", "video").lower().strip()
+SATURDAY_MODE = os.getenv("SATURDAY_MODE", "commodities").lower().strip()
+SUNDAY_MODE = os.getenv("SUNDAY_MODE", "weekly").lower().strip()
+SCRIPT_TIMEZONE = ZoneInfo("Asia/Kolkata")
 
 # Gemini model
 GEMINI_MODELS = [
@@ -121,6 +125,82 @@ def get_market_data():
         print(f"⚠️ Sensex error: {e}")
 
     return market_data
+
+
+def resolve_script_mode(run_date=None):
+    """Choose the report theme from the India-local calendar day."""
+    run_date = run_date or datetime.now(SCRIPT_TIMEZONE).date()
+    forced_mode = os.getenv("SCRIPT_MODE", "auto").lower().strip()
+
+    if forced_mode in {"regular", "commodities", "weekly"}:
+        return forced_mode
+
+    if run_date.weekday() == 5:
+        return SATURDAY_MODE if SATURDAY_MODE in {"regular", "commodities"} else "commodities"
+
+    if run_date.weekday() == 6:
+        return SUNDAY_MODE if SUNDAY_MODE in {"regular", "weekly"} else "weekly"
+
+    return "regular"
+
+
+def get_commodity_data():
+    """Fetch the latest and recent weekly closes for commodity futures."""
+    print("Fetching weekly commodity data...")
+
+    instruments = {
+        "Gold futures (COMEX)": "GC=F",
+        "Silver futures (COMEX)": "SI=F",
+        "WTI crude oil futures": "CL=F",
+        "Brent crude oil futures": "BZ=F",
+        "Natural gas futures": "NG=F",
+    }
+    results = {}
+
+    for label, symbol in instruments.items():
+        try:
+            history = yf.Ticker(symbol).history(period="7d", interval="1d")
+            if history.empty or "Close" not in history:
+                print(f"⚠️ No recent data for {label}.")
+                continue
+
+            closes = history["Close"].dropna()
+            if closes.empty:
+                continue
+
+            first_close = float(closes.iloc[0])
+            latest_close = float(closes.iloc[-1])
+            weekly_change = (
+                ((latest_close - first_close) / first_close) * 100
+                if first_close
+                else None
+            )
+            observations = [
+                {
+                    "date": index.strftime("%Y-%m-%d"),
+                    "close": round(float(value), 4),
+                }
+                for index, value in closes.items()
+            ]
+
+            results[label] = {
+                "ticker": symbol,
+                "quote_currency": "USD",
+                "first_close": round(first_close, 4),
+                "latest_close": round(latest_close, 4),
+                "weekly_change_percent": (
+                    round(weekly_change, 2)
+                    if weekly_change is not None
+                    else None
+                ),
+                "daily_closes": observations,
+            }
+            print(f"{label}: latest close {latest_close}")
+
+        except Exception as e:
+            print(f"⚠️ Commodity data error for {label}: {e}")
+
+    return results
 
 
 # ============================================================
@@ -542,10 +622,11 @@ def send_to_telegram(message):
 def save_post(
     script_text,
     market_data,
-    content_type
+    content_type,
+    script_mode="regular"
 ):
 
-    today = datetime.now().strftime(
+    today = datetime.now(SCRIPT_TIMEZONE).strftime(
         "%Y-%m-%d"
     )
 
@@ -763,6 +844,11 @@ Daily Market Report — {escape_html(today)}
 <div class="date">
 Content Type:
 {escape_html(content_type)}
+</div>
+
+<div class="date">
+Script Mode:
+{escape_html(script_mode)}
 </div>
 
 </div>
@@ -1133,13 +1219,66 @@ Report Archive
 # PROMPT CREATION
 # ============================================================
 
+def get_mode_instructions(script_mode, commodity_data):
+    """Add factual, theme-specific instructions for weekend reports."""
+    if script_mode == "commodities":
+        return f"""
+WEEKLY COMMODITY WRAP — SATURDAY
+================================
+Create a weekly review of gold, silver, crude oil, and other supplied
+commodities. Cover the available recent closes and calculated weekly change
+for gold, silver, WTI crude, Brent crude, and natural gas. Explain the week's
+movement using only the supplied headlines. Separate observed data from
+possible explanations. If data or a headline is missing, say so clearly.
+Do not invent prices, causes, forecasts, or events.
+
+COMMODITY FUTURES DATA (recent daily closes; USD quotes):
+{commodity_data}
+
+Organize the script around: opening; gold; silver; oil (WTI and Brent);
+natural gas when data is available; important supplied news; what to watch
+next week; educational takeaway; disclaimer; title, thumbnail text,
+description, hashtags, pinned comment, and chapter timestamps.
+"""
+
+    if script_mode == "weekly":
+        return f"""
+WEEKLY MARKET RECAP AND NEXT-WEEK OUTLOOK — SUNDAY
+=================================================
+Summarize the supplied market data and headlines for the week, including
+Nifty, Sensex, gold, silver, oil, and other supplied commodities where data
+is available. Explain what moved during the week only when the supplied
+headlines support the explanation. Then give a next-week watchlist of
+catalysts based only on supplied headlines; do not invent dates, events,
+prices, or predictions. Clearly separate confirmed information from
+uncertainty and avoid guaranteed market calls.
+
+COMMODITY FUTURES DATA (recent daily closes; USD quotes):
+{commodity_data}
+
+Use sections for: week in review; equities; gold and silver; oil and energy;
+key supplied news; next week's known catalysts and watchlist; investor
+lesson; disclaimer; title, thumbnail text, description, hashtags, pinned
+comment, and chapter timestamps.
+"""
+
+    return """
+
+REGULAR DAILY MARKET SCRIPT
+===========================
+Follow the regular daily Indian stock-market script format.
+"""
+
+
 def build_prompt(
     market_data,
     headlines,
-    content_type
+    content_type,
+    script_mode="regular",
+    commodity_data=None
 ):
 
-    today = datetime.now().strftime(
+    today = datetime.now(SCRIPT_TIMEZONE).strftime(
         "%d %B %Y"
     )
 
@@ -1212,7 +1351,7 @@ DESCRIPTION:
 HASHTAGS:
 """
 
-        return prompt
+        return prompt + get_mode_instructions(script_mode, commodity_data or {})
 
     # --------------------------------------------------------
     # LONG VIDEO
@@ -1340,7 +1479,7 @@ financial professional before making
 investment decisions."
 """
 
-    return prompt
+    return prompt + get_mode_instructions(script_mode, commodity_data or {})
 
 
 # ============================================================
@@ -1355,11 +1494,20 @@ def main():
     )
     print("=" * 60)
 
+    run_date = datetime.now(SCRIPT_TIMEZONE).date()
+    script_mode = resolve_script_mode(run_date)
+    print(f"India-local report date: {run_date}; script mode: {script_mode}")
+
     # --------------------------------------------------------
     # Market data
     # --------------------------------------------------------
 
     market_data = get_market_data()
+    commodity_data = (
+        get_commodity_data()
+        if script_mode in {"commodities", "weekly"}
+        else {}
+    )
 
     # --------------------------------------------------------
     # News
@@ -1388,7 +1536,9 @@ def main():
     prompt = build_prompt(
         market_data,
         headlines,
-        CONTENT_TYPE
+        CONTENT_TYPE,
+        script_mode,
+        commodity_data
     )
 
     # --------------------------------------------------------
@@ -1432,7 +1582,8 @@ def main():
     save_post(
         script_text,
         market_data,
-        CONTENT_TYPE
+        CONTENT_TYPE,
+        script_mode
     )
 
     # --------------------------------------------------------
@@ -1448,8 +1599,9 @@ def main():
     telegram_message = (
         "📈 STOCK SAMVAD AI\n\n"
         f"Date: "
-        f"{datetime.now().strftime('%d-%m-%Y')}\n"
-        f"Type: {CONTENT_TYPE}\n\n"
+        f"{datetime.now(SCRIPT_TIMEZONE).strftime('%d-%m-%Y')}\n"
+        f"Type: {CONTENT_TYPE}\n"
+        f"Mode: {script_mode}\n\n"
         f"{script_text}"
     )
 
