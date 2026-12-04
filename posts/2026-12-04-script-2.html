@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 4 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">4 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25698.900390625</dd></div>
+        <div><dt>Sensex</dt><dd>83796.9375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script: Indian Stock Market Daily Wrap-Up
+**Date of Broadcast:** 04 December 2026  
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Conversational Hindi (with standard English financial terminology)
+
+---
+
+## SCRIPT CONTENT
+
+---
+
+### [SECTION 1: OPENING HOOK]
+
+**(Tone: Energetic, Professional, and Engaging)**  
+**(Visual: Host on screen with dynamic background graphics showing Nifty 25,698.90 and Sensex 83,796.94 along with headlines of RBI's rate hike decision)**
+
+**Host:**  
+नमस्कार दोस्तों! शेयर बाजार के एक और बेहद एक्शन से भरपूर और ऐतिहासिक ट्रेडिंग सेशन में आप सभी का स्वागत है। आज 4 दिसंबर 2026 का दिन भारतीय शेयर बाजार, इकोनॉमी और इनवेस्टर्स के लिए कई मायनों में बहुत बड़ा साबित हुआ है।
+
+क्या आपने आज सुबह की सबसे बड़ी खबर पर ध्यान दिया? Reserve Bank of India यानी RBI की Monetary Policy Committee (MPC) ने हर किसी को चौंकाते हुए पूरे 4 साल बाद एक बहुत बड़ा कदम उठाया है! RBI गवर्नर संजय मल्होत्रा ने रेपो रेट में अचानक 50 basis points (0.50%) की आक्रामक बढ़ोतरी का ऐलान कर दिया। 
+
+अब सवाल यह उठता है कि क्या इस 'Big Surprise Rate Hike' से बाजार में हाहाकार मचा या रिकवरी आई? 
+
+जवाब बहुत ही दिलचस्प है! शुरुआती अनिश्चितता और बॉन्ड मार्केट में गिरावट के बाद, हमारे शेयर बाजार ने जबरदस्त मजबूती दिखाई। Sensex ने अपने 3 दिनों की गिरावट के सिलसिले को तोड़ते हुए 430 अंकों से ज्यादा का उछाल दर्ज किया, वहीं Nifty 50 भी 25,700 के बेहद करीब 25,698.90 पर बंद होने में कामयाब रहा। 
+
+इतना ही नहीं, आज बैंक निफ्टी में 600 पॉइंट्स की धमाकेदार तेजी देखने को मिली, IT स्टॉक्स जैसे HCL Tech और Tech Mahindra में तूफानी रैली रही, लेकिन दूसरी तरफ कमोडिटी मार्केट में एक बड़ा भूकंप आया है! Gold और Silver की कीमतों में जोरदार क्रैश देखने को मिला है—MCX पर चांदी करीब 6% यानी 9,500 रुपये तक टूट गई और सोना भी 2.5% नीचे आ गया। साथ ही Crypto Market में भी पैनिक देखने को मिला जहाँ Bitcoin गिरकर 50,000 डॉलर के स्तर तक आ गया।
+
+आज के इस 18 से 20 मिनट के डिटेल्ड एनालिसिस वीडियो में हम समझने की कोशिश करेंगे:
+1. RBI के इस 50 bps के बड़े रेट हाइक का हमारे बैंकिंग स्टॉक्स, होम लोन बॉरोअर्स और ओवरऑल मार्केट पर क्या असर पड़ेगा?
+2. IT और FMCG सेक्टर्स में आज आई इस अचानक तेजी की असली वजह क्या है?
+3. FIIs ने किन 19 मिडकैप स्टॉक्स में अपनी हिस्सेदारी घटाई है, जिससे वे शेयर 52% तक टूट गए?
+4. Paras Defence, KSH International, HEG Advanced Materials और Flipkart से जुड़ी कौन सी बड़ी कॉर्पोरेट खबरें सामने आ रही हैं?
+5. और एक रिटेल निवेशक के रूप में आपको सोमवार के ट्रेडिंग सेशन से पहले अपनी क्या रणनीति बनानी चाहिए?
+
+इस वीडियो को अंत तक जरूर देखिएगा क्योंकि वीडियो के अंत में हम एक बहुत ही इम्पोर्टेंट एजुकेशनल लेसन पर बात करेंगे—&quot;Gold Price Crash and Contagion Risk in Gold Loans&quot;! 
+
+अगर आप चैनल पर नए हैं, तो सब्सक्राइब बटन को दबाना और बेल आइकॉन को ऑन करना बिल्कुल मत भूलिएगा। चलिए, आज के मार्केट एनालिसिस को विस्तार से शुरू करते हैं!
+
+---
+
+### [SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW]
+
+**(Visual: On-screen graphics displaying Sensex, Nifty 50, Bank Nifty performance charts, advance-decline ratio, and major index movements)**
+
+**Host:**  
+आइए सबसे पहले नजर डालते हैं आज के बाजार के ओवरऑल परफॉर्मेंस और मैक्रो इकोनॉमिक सेंटीमेंट पर। 
+
+आज यानी 4 दिसंबर 2026 का ट्रेडिंग सेशन भारतीय शेयर बाजार के लिए काफी उतार-चढ़ाव भरा लेकिन अंततः बुल्स (Bulls) के नाम रहा। पिछले तीन दिनों से बाजार पर जो दबाव बना हुआ था, आज वह दबाव खत्म होता हुआ दिखा और बाजार ने एक ठोस रिकवरी दर्ज की।
+
+आज सुबह से ही मार्केट पार्टिसिपेंट्स की नजरें RBI MPC के फैसले पर टिकी हुई थीं। जैसे ही गवर्नर संजय मल्होत्रा ने सुबह 50 basis points के आउटसाइज़्ड (Outsized) रेपो रेट हाइक का ऐलान किया, बाजार में तुरंत एक वोलैटिलिटी का स्पाइक देखा गया। लेकिन यह वोलेटिलिटी बहुत जल्द पॉजिटिव सेंटीमेंट में बदल गई।
+
+निवेशकों ने RBI के इस सख्त कदम को एक मजबूत मैसेज के रूप में लिया कि सेंट्रल बैंक इन्फ्लेशन (महंगाई) को काबू में करने और भारतीय अर्थव्यवस्था की लंबी अवधि की स्थिरता को लेकर बेहद गंभीर है। इसी भरोसे के चलते बाजार निचले स्तरों से शानदार ढंग से बाउंस बैक कर गया।
+
+अगर हम इंडेक्स के लेवल पर देखें:
+- **Sensex:** आज सेंसेक्स 430 अंक चढ़कर 83,796.94 के स्तर पर बंद हुआ।
+- **Nifty 50:** निफ्टी 50 भी हरे निशान में मजबूती दिखाते हुए 25,698.90 के लेवल पर बंद होने में सफल रहा।
+
+आज के सेशन की खास बात यह रही कि IT, Banking और FMCG सेक्टर्स ने मार्केट को ऊपर खींचने में सबसे अहम भूमिका निभाई। HCL Tech लगभग 4% उछला, जबकि Hindustan Unilever (HUL) में भी 2% से ज्यादा की तेजी दर्ज की गई। 
+
+हालांकि, बॉन्ड मार्केट का रिएक्शन इक्विटी मार्केट से अलग रहा। RBI द्वारा इंटरेस्ट रेट बढ़ाए जाने के कारण इंडियन गवर्नमेंट बॉन्ड्स में बिकवाली देखी गई और बॉन्ड यील्ड्स ऊपर चढ़ गईं। वहीं दूसरी तरफ, करेंसी मार्केट में भारतीय रुपया (Rupee) अमेरिकी डॉलर के मुकाबले मजबूत हुआ और RBI के इस सरप्राइज फैसले के बाद रुपये ने निचले स्तरों से एक शानदार रिकवरी दिखाई।
+
+कुल मिलाकर, 2025 की सुस्ती और मंदी के बाद, 2026 में भारत का 'Growth-Stock Trade' एक बार फिर पूरी ताकत के साथ वापस आता हुआ दिखाई दे रहा है।
+
+---
+
+### [SECTION 3: NIFTY 50 ANALYSIS]
+
+**(Visual: Technical Candlestick Chart of Nifty 50 showing key support and resistance levels, moving averages, and intraday price movement)**
+
+**Host:**  
+अब बात करते हैं हमारे बेंचमार्क इंडेक्स **Nifty 50** के विस्तृत टेक्निकल एनालिसिस की। 
+
+आज निफ्टी 50 का फाइनल क्लोजिंग फिगर **25,698.90** रहा। अगर हम चार्ट स्ट्रक्चर को ध्यान से देखें, तो निफ्टी आज 25,700 के महत्वपूर्ण मनोवैज्ञानिक और साइकोलॉजिकल रेजिस्टेंस लेवल के बेहद करीब जाकर बंद हुआ है।
+
+**इंट्राडे प्राइस एक्शन (Intraday Price Action):**  
+आज सुबह मार्केट ओपनिंग के बाद Nifty में 25,550 से 25,600 के बीच में कंसोलिडेशन देखा गया। लेकिन सुबह 10 बजे के आसपास जैसे ही RBI MPC का फैसला आया, निफ्टी ने एक नियर-टर्म डिप लिया, जिसे बायर्स ने तुरंत एक 'Buy on Dips' मौके की तरह भुनाया। इसके बाद IT और हैवीवेट बैंकिंग शेयरों की बदौलत निफ्टी लगातार ऊपर की तरफ बढ़ता गया और दिन के उच्चतम स्तरों के करीब क्लोजिंग दी।
+
+**टेक्निकल लेवल्स और इंडिकेटर्स:**  
+1. **रेजिस्टेंस लेवल्स (Resistance Levels):** Nifty के लिए पहला इमीडिएट रेजिस्टेंस 25,700 से 25,750 का जोन है। अगर सोमवार को Nifty 25,750 के ऊपर टिकने में कामयाब रहता है, तो हमें 25,900 और 26,000 की तरफ एक नया ऑल-टाइम हाई मोमेंटम बनता हुआ दिख सकता है।
+2. **सपोर्ट लेवल्स (Support Levels):** नीचे की तरफ, 25,500 का लेवल अब एक इमीडिएट और मजबूत सपोर्ट की तरह काम करेगा। इसके नीचे 25,350 का ज़ोन दूसरा मेजर डिमांड ज़ोन है।
+3. **सेक्टर कॉन्ट्रिब्यूशन:** आज निफ्टी को ऊपर ले जाने में Nifty IT (जो 2% से अधिक बढ़ा) और Bank Nifty (जो लगभग 600 पॉइंट उछला) का सबसे बड़ा योगदान रहा।
+
+इसके अलावा, अगर हम कुछ इंडिविजुअल स्टॉक्स के टेक्निकल पैटर्न्स की बात करें जो आज की खबरों में रहे:
+- **Max Healthcare:** आज चार्ट पर 'White Marubozu' पैटर्न दिखाता नजर आया, जो स्ट्रॉन्ग बुलिश मोमेंटम का संकेत है।
+- **Brainbees Solutions (FirstCry):** इस स्टॉक का RSI (Relative Strength Index) ऊपर की तरफ ट्रेंड करता हुआ दिखाई दिया है।
+- **HDFC Life:** यह स्टॉक अपने 200-Day Moving Average (200-DMA) के नीचे बंद हुआ है, जो थोड़े कॉशस अप्रोच की तरफ इशारा करता है।
+
+---
+
+### [SECTION 4: SENSEX ANALYSIS]
+
+**(Visual: Technical Chart of BSE Sensex displaying the 430-point gain and moving average breakdown)**
+
+**Host:**  
+चलिए अब आगे बढ़ते हैं और **BSE Sensex** के मूवमेंट का विश्लेषण करते हैं। 
+
+सेंसेक्स आज **83,796.94** के स्तर पर बंद हुआ, जिसमें 430 अंकों से अधिक की बढ़त दर्ज की गई। इस तेजी के साथ सेंसेक्स ने अपनी लगातार 3 दिनों की गिरावट के सिलसिले (3-day losing streak) को आखिरकार तोड़ दिया है।
+
+**सेंसेक्स की तेजी के पीछे के मुख्य कारण:**  
+1. **बैंकिंग और फाइनेंशियल हैवीवेट्स में खरीदारी:** Sensex में सबसे ज्यादा वजन रखने वाले HDFC Bank, Kotak Mahindra Bank और Axis Bank में आज RBI के फैसले के बाद जोरदार खरीदारी देखने को मिली। RBI द्वारा 50 bps रेट हाइक के बाद बैंकों के Net Interest Margin (NIM) में सुधार की उम्मीद के चलते निवेशकों ने बैंकिंग शेयरों में पैसा लगाया।
+2. **FMCG और IT दिग्गजों का सपोर्ट:** Sensex के कंपोनेंट्स में HUL, TCS, Wipro और HCL Technologies ने इंडेक्स को 400 से ज्यादा पॉइंट ऊपर धकेलने में अहम भूमिका निभाई। HCL Tech आज लगभग 4% के गेन के साथ टॉप गेनर्स की लिस्ट में शामिल रहा।
+
+**टेक्निकल आउटलुक:**  
+सेंसेक्स के लिए अब 84,000 का स्तर एक बेहद क्रिटिकल साइकोलॉजिकल रेजिस्टेंस बन चुका है। अगर सेंसेक्स 84,000 के ऊपर ब्रेकआउट देता है और सस्टेन करता है, तो अगले हफ्ते बाजार में बुल्स का दबदबा पूरी तरह कायम हो जाएगा। हालांकि, नीचे की तरफ 83,200 और 82,800 के लेवल्स महत्वपूर्ण सपोर्ट के रूप में काम करेंगे।
+
+---
+
+### [SECTION 5: TOP IMPORTANT MARKET NEWS]
+
+**(Visual: Headlines split-screen featuring RBI Repo Rate decision, Governor Sanjay Malhotra photo, Bond Market charts, and Crypto Market drop graphics)**
+
+**Host:**  
+दोस्तों, अब आते हैं आज के दिन की सबसे महत्वपूर्ण और मार्केट-मूविंग खबरों पर। आज की सबसे बड़ी हेडलाइन निसंदेह RBI की मॉनेटरी पॉलिसी कमिटी (MPC) की बैठक का फैसला है।
+
+#### 1. RBI का सरप्राइज फैसला: 50 bps का आउटसाइज़्ड रेपो रेट हाइक
+आज 4 दिसंबर 2026 की सुबह, RBI गवर्नर संजय मल्होत्रा ने मॉनेटरी पॉलिसी के नतीजों का ऐलान किया। बाजार को उम्मीद थी कि RBI शायद 25 bps की दर वृद्धि करेगा या स्टेटस को (status quo) बनाए रखेगा, लेकिन RBI ने पूरे 4 साल में पहली बार 50 basis points (0.50%) की एक बड़ी और आक्रामक रेट हाइक का ऐलान कर सबको चौंका दिया।
+
+**इस फैसले का मैक्रो-इम्पैक्ट क्या पड़ा?**
+- **भारतीय रुपया (Rupee):** US Dollar के मजबूत होने के बावजूद, RBI के इस आक्रामक कदम ने भारतीय रुपये को क्रैश होने से बचा लिया और रुपये में एक शानदार उछाल देखा गया।
+- **बॉन्ड मार्केट (Bond Market):** रेट हाइक का सीधा असर बॉन्ड प्राइसेज पर पड़ा। भारतीय बॉन्ड मार्केट में बिकवाली आई और बॉन्ड्स की कीमतें गिर गईं, जिससे यील्ड्स में बढ़ोतरी दर्ज की गई।
+- **लोन बॉरोअर्स (Loan Borrowers):** यह खबर होम लोन, ऑटो लोन और पर्सनल लोन लेने वाले रिटेल ग्राहकों के लिए थोड़ी झटके वाली है, क्योंकि आने वाले दिनों में बैंकों की रिसेट डेट्स पर EMI और इंटरेस्ट रेट्स बढ़ सकते हैं।
+- **फिनटेक और NBFCs:** फिनटेक लेंडर्स और NBFCs के लिए फंडिंग कॉस्ट (CoF) महंगी हो सकती है, जिससे उनके मार्जिन पर दबाव पड़ सकता है।
+
+#### 2. Jefferies की रिपोर्ट: FY27 Earnings Upgrades
+ग्लोबल ब्रोकरेज फर्म Jefferies के अभिनव सिन्हा के अनुसार, भारतीय कंपनियों के लिए FY27 Earnings Upgrades देखने को मिल रहे हैं। पिछले दो दशकों (20 सालों) में यह केवल तीसरी बार है जब भारतीय कॉर्पोरेट्स के अर्निंग्स एस्टिमेट्स में इस तरह का अपग्रेड देखा गया है। यह डेटा इस बात को साबित करता है कि भारतीय कंपनियों की फंडामेंटल ग्रोथ बेहद मजबूत बनी हुई है।
+
+#### 3. कमोडिटी मार्केट में हाहाकार: Gold और Silver क्रैश
+कमोडिटी मार्केट से आज एक बहुत बड़ी खबर आई। US Fed की आगामी मीटिंग और डॉलर इंडेक्स के 6 हफ्ते के हाई पर पहुंचने के कारण बुलियन मार्केट में बड़ी गिरावट आई है:
+- **MCX Gold:** सोने की कीमतों में 2.5% यानी लगभग 3,500 रुपये प्रति 10 ग्राम की बड़ी गिरावट आई, जिससे सोना ₹1.28 लाख प्रति 10 ग्राम के आसपास आ गया।
+- **MCX Silver:** चांदी में तो और भी भयानक बिकवाली रही—यह लगभग 6% या 9,500 रुपये तक टूट गई।
+- **Zerodha की चेतावनी:** ब्रोकरेज फर्म Zerodha ने चेतावनी दी है कि सोने की कीमतों में आए इस क्रैश की वजह से गोल्ड लोन देने वाली NBFCs और ज्वेलरी प्लेज (pledged jewellery) पर रिस्क बढ़ सकता है, जिससे ऑक्शन्स (नीलामी) की नौबत आ सकती है।
+
+#### 4. क्रिप्टोकरेंसी मार्केट में तबाही: Bitcoin नीचे गिरा
+क्रिप्टो स्पेस से खबर है कि ग्लोबल क्रिप्टो मार्केट कैप $2 ट्रिलियन के नीचे फिसल गया है। Quantum Security Alarms और यूएस टेक कंपनियों की चेतावनियों के बीच Bitcoin में 10% से 11% का जोरदार क्रैश आया, जिससे बिटकॉइन 50,000 से 54,000 डॉलर के स्तर के बीच आ गया है।
+
+---
+
+### [SECTION 6: SECTOR-WISE DISCUSSION]
+
+**(Visual: Sectoral heatmap showing Nifty IT, Bank Nifty, FMCG, Metal, and Defence green/red indicators)**
+
+**Host:**  
+आइए अब आज के सेक्टर-वाइज परफॉर्मेंस का विश्लेषण करते हैं और समझते हैं कि किस सेक्टर में तेजी रही और कहाँ बिकवाली देखने को मिली।
+
+#### A. Nifty IT Index (Top Performer - Up &gt;2%)
+आज IT सेक्टर बाजार का असली हीरो साबित हुआ। Nifty IT इंडेक्स में 2% से ज्यादा का उछाल दर्ज किया गया।
+- **कारण:** अमेरिकी बाजारों में टेक स्टॉक्स के रीबाउंड और भारतीय IT कंपनियों द्वारा अपनी इन-हाउस कैपेबिलिटीज बढ़ाने की खबरों से आईटी शेयरों को सपोर्ट मिला।
+- **की मूवर्स:** HCL Tech (4% ऊपर), Tech Mahindra, TCS, और Wipro सभी में 2% से 4% तक की तेजी देखने को मिली। 
+
+#### B. Bank Nifty &amp; Financial Services (Up 600 Points)
+RBI के 50 bps रेट हाइक के बाद Bank Nifty में 600 पॉइंट्स का जोरदार उछाल आया।
+- **पॉजिटिव साइड:** Axis Bank और Kotak Mahindra Bank आज के टॉप गेनर्स में शामिल रहे। दरों में बढ़ोतरी से बड़े कमर्शियल बैंकों के इंटरेस्ट मार्जिन में सुधार की उम्मीद है।
+- **अपवाद (Exceptions):** हालांकि, PSU Banks में मिला-जुला असर रहा। City Union Bank के शेयर में आज लगभग 6% का बड़ा क्रैश देखने को मिला, जबकि ओवरऑल बैंकिंग इंडेक्स हरे निशान में बंद हुआ।
+
+#### C. FMCG &amp; Consumer Staples
+FMCG सेक्टर में भी आज डिफेंसिव बाइंग (Defensive Buying) देखने को मिली। 
+- **Hindustan Unilever (HUL):** HUL के शेयर में आज 2% की तेजी आई।
+- **Tata Consumer, Nestle India, BPCL:** ये शेयर भी आज मार्केट में काफी एक्टिव रहे और पॉजिटिव नोट पर ट्रेड करते नजर आए।
+
+#### D. Defence &amp; Manufacturing
+डिफेंस सेक्टर में चुनिंदा शेयरों में बंपर तेजी जारी रही। Paras Defence जैसी कंपनियों को नए इंटरनेशनल ऑर्डर्स और पार्टनरशिप्स की वजह से भारी खरीदारी का समर्थन मिला।
+
+---
+
+### [SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS]
+
+**(Visual: Corporate logos and stock price cards for Paras Defence, Reliance/Campa, KSH International, PC Jeweller, Morgan Stanley/NSE, Pricol, IEX)**
+
+**Host:**  
+अब बात करते हैं उन चुनिंदा कंपनियों और स्टॉक्स की जो आज अपनी विशेष कॉर्पोरेट खबरों (Corporate News) और अनाउंसमेंट्स के कारण सुर्खियों में रहे:
+
+1. **Paras Defence and Space Technologies:**
+   - **न्यूज:** पारस डिफेंस के शेयर में आज 11% का अपसाइड अपर सर्किट जैसा उछाल देखा गया और इसने एक नया रिकॉर्ड हाई बनाया।
+   - **वजह:** कंपनी ने दिग्गज ग्लोबल एयरोस्पेस कंपनी **Airbus** के साथ ड्रोन मैन्युफैक्चरिंग पार्टनरशिप का ऐलान किया है। यह शेयर पिछले 1 साल में 124% का मल्टीबैगर रिटर्न दे चुका है।
+
+2. **KSH International:**
+   - **न्यूज:** इस मल्टीबैगर स्टॉक में आज 15% की जबरदस्त तेजी आई और यह अपने ऑल-टाइम हाई के करीब पहुंच गया।
+   - **वजह:** कंपनी को 1,850 करोड़ रुपये का एक बहुत बड़ा ऑर्डर मिला है। यह स्टॉक अपने साल के निचले स्तर (52-week low) से 256% ऊपर चढ़ चुका है।
+
+3. **PC Jeweller:**
+   - **न्यूज:** सोने की कीमतों में गिरावट के बावजूद PC Jeweller का शेयर आज 5% चढ़कर अपर सर्किट पर रहा।
+   - **वजह:** 2026 में यह स्टॉक अब तक 55% उछल चुका है, जहाँ स्ट्रॉन्ग रिटेल डिमांड और बैलेंस शीट डी-लेवरेजिंग से निवेशकों का भरोसा बढ़ा है।
+
+4. **Reliance Industries &amp; Campa:**
+   - **न्यूज:** रिलायंस इंडस्ट्रीज ने केवल ₹20 के प्राइस पॉइंट पर Campa Prebiotic Soda लॉन्च करके भारत के प्रीबायोटिक सोडा मार्केट में एंट्री कर ली है।
+   - **कंपटीशन:** रिलायंस का यह ₹20 का दांव सीधे तौर पर Paper Boat Zero, RAW POP और PLIX जैसे ब्रांड्स को टक्कर देगा। इसके अलावा, Q2 आंकड़ों के मुताबिक, Reliance Industries और HDFC Bank रिटेल निवेशकों के सबसे पसंदीदा शेयर्स बने हुए हैं।
+
+5. **Morgan Stanley on NSE (National Stock Exchange):**
+   - **न्यूज:** ग्लोबल ब्रोकरेज Morgan Stanley ने NSE का टारगेट प्राइस 20% बढ़ाकर **₹2,785** कर दिया है और FY27-FY29 के लिए इसके EPS एस्टिमेट्स को भी अपग्रेड कर दिया है।
+
+6. **Pricol &amp; Warburg Pincus:**
+   - **न्यूज:** प्रिकोल (Pricol) के प्रोमोटर्स ने अपनी हिस्सेदारी का एक हिस्सा ग्लोबल प्राइवेट इक्विटी फर्म Warburg Pincus को बेचने का फैसला किया है। मार्केट एनालिस्ट्स इसे कंपनी के लॉन्ग-टर्म गवर्नेंस और एक्सपेंशन के लिए एक बेहतरीन कदम मान रहे हैं।
+
+7. **Indian Energy Exchange (IEX):**
+   - **न्यूज:** IEX ने मिनरल ट्रेडिंग (Mineral Trading) के लिए अपनी एक फुली-ओन्ड सब्सिडियरी (Wholly-owned subsidiary) कॉर्पोरेट करने का ऐलान किया है।
+
+8. **HEG Advanced Materials &amp; iValue Infosolutions:**
+   - **HEG Advanced Materials:** यह स्मॉल-कैप शेयर केवल 1 हफ्ते में 25% तक उछल चुका है।
+   - **iValue Infosolutions:** इसमें 20% का अपर सर्किट लगा और एक महीने में 29% की बढ़त दर्ज की गई।
+
+---
+
+### [SECTION 8: GLOBAL MARKET IMPACT]
+
+**(Visual: World map graphics highlighting US Markets, Tech Giant logos - Nvidia, Anthropic, IBM, Snowflake, Salesforce - Crude Oil, Gold &amp; Bitcoin)**
+
+**Host:**  
+भारतीय बाजार पर हमेशा ग्लोबल मार्केट्स और मैक्रो इकोनॉमिक कंडीशंस का बड़ा असर पड़ता है। आइए नजर डालते हैं कि अंतरराष्ट्रीय बाजारों से हमारे लिए क्या संकेत आ रहे हैं:
+
+#### 1. US Markets &amp; Tech Landscape
+- **अमेरिकी शेयर बाजार:** वॉल स्ट्रीट पर कल का सेशन मिला-जुला रहा। US सेनेटर्स द्वारा Nvidia के CEO जेन्सेन हुआंग की ग्रिलिंग (सख्त पूछताछ) के बाद टेक शेयरों में थोड़ा कॉशन देखा गया। Nvidia के चिप्स को लेकर एक रिपोर्ट आई कि उनके AI चिप्स का इस्तेमाल एक इरानियन-ओन्ड चीनी सैटेलाइट को ट्रेन करने में हुआ था।
+- **Anthropic (AI Giant):** AI स्टार्टअप Anthropic के ब्लॉकबस्टर IPO के बाद अब इसे prestigious **Nasdaq 100** इंडेक्स में शामिल किया जा रहा है, जहाँ यह Apple और Nvidia जैसी दिग्गजों की कतार में खड़ा होगा। इस IPO से कैलिफोर्निया राज्य को $1 बिलियन और न्यू यॉर्क सिटी को $60 मिलियन का टैक्स जैकपॉट मिला है!
+- **IBM:** IBM के शेयरों में एन्क्रिप्शन चिंताओं (encryption concerns) और क्वांटम कंप्यूटिंग थ्रेट्स के बीच बड़ा उछाल देखा जा रहा है।
+- **Snowflake vs Salesforce:** क्लाउड कंपनी Snowflake के शेयर Q3 रेवेन्यू बीट के बाद 8% उछले, जबकि Salesforce का शेयर Q3 नतीजे अच्छे रहने के बावजूद 11% टूट गया।
+
+#### 2. Jio Platforms &amp; Wall Street
+वॉल स्ट्रीट के बड़े दिग्गज बैंक जैसे Goldman Sachs और JPMorgan Jio Platforms के बम्पर IPO के बाद इसके शेयर में और बड़े अपसाइड (Upside) की संभावना जता रहे हैं।
+
+#### 3. Crude Oil &amp; Dollar Index
+- **Crude Oil:** ब्रेंट क्रूड ऑयल में 2% की गिरावट के बाद मामूली बढ़त देखी गई। निवेशक मिडिल ईस्ट में संभावित डिसरप्शन्स पर नजर बनाए हुए हैं।
+- **US Dollar Index:** अमेरिकी डॉलर अपने 6वें साप्ताहिक बढ़त (6th weekly gain) की तरफ बढ़ रहा है क्योंकि व्यापारी US Fed की सख्त पॉलिसी की उम्मीद कर रहे हैं। 
+
+---
+
+### [SECTION 9: FII / DII DISCUSSION]
+
+**(Visual: Graphic illustrating Foreign Institutional Investors selling trend in midcaps and cash segment flow status)**
+
+**Host:**  
+अब बात करते हैं Institutional Money Flow यानी FIIs (Foreign Institutional Investors) और DIIs (Domestic Institutional Investors) की गतिविधियों की।
+
+*नोट: आज 4 दिसंबर 2026 के लिए FII और DII का डेली नेट कैश बाइंग/सेलिंग फिगर उपलब्ध आंकड़ों में शामिल नहीं है, इसलिए हम बिना पुष्टि के कोई नंबर नहीं देंगे।*
+
+हालांकि, उपलब्ध ट्रेंड रिपोर्ट के अनुसार:
+1. **FIIs Paring Stakes in Midcaps:** फॉरेन इंस्टीट्यूशनल इन्वेस्टर्स (FIIs) ने पिछले 4 लगातार क्वार्टर्स (तिमाहियों) से 19 मिडकैप स्टॉक्स में अपनी हिस्सेदारी (Stakes) लगातार घटाई है। FIIs की इस लगातार बिकवाली के कारण इन 19 मिडकैप शेयर्स में 1 साल के भीतर **up to 52% तक की भारी गिरावट** या क्रैश दर्ज किया गया है।
+2. **FPI Caution before RBI Policy:** RBI की पॉलिसी से ठीक पहले FPIs काफी सतर्क और 'Wait and Watch' मोड में नजर आ रहे थे।
+
+यह ट्रेंड रिटेल निवेशकों के लिए एक बहुत बड़ी सीख है कि केवल मिडकैप होने के नाते किसी शेयर में बिना FII होल्डिंग और फंडामेंटल्स देखे अंधाधुंध पैसा नहीं लगाना चाहिए।
+
+---
+
+### [SECTION 10: CORPORATE DEVELOPMENTS]
+
+**(Visual: News sliders showcasing Mahavitaran DRHP, InCred IPO, Walmart-Flipkart ESOP Buyback, SEBI InvIT guidelines, SpiceJet Flight Status)**
+
+**Host:**  
+चलिए अब रुख करते हैं कॉर्पोरेट जगत और Primary Market (IPO) से जुड़ी कुछ अन्य बड़ी सुर्खियों पर:
+
+#### 1. Mahavitaran files DRHP for ₹10,000 Crore IPO
+महाराष्ट्र सरकार की राज्य के स्वामित्व वाली बिजली वितरण कंपनी **Mahavitaran** ने ₹10,000 करोड़ रुपये के बहुत बड़े Mega IPO के लिए SEBI के पास DRHP (Draft Red Herring Prospectus) फाइल कर दिया है। यह 2026 का एक बहुत बड़ा पब्लिक इश्यू होने जा रहा है।
+
+#### 2. KKR-backed InCred Holdings IPO
+KKR द्वारा समर्थित NBFC कंपनी **InCred Holdings** ने अपने IPO का प्राइस बैंड तय कर दिया है। कंपनी इस IPO के जरिए $1 Billion (लगभग 8,300+ करोड़ रुपये) के वैल्यूएशन को टारगेट कर रही है।
+
+#### 3. Walmart's ESOP Buyback for Flipkart Employees
+ई-कॉमर्स दिग्गज Flipkart का IPO एक बार फिर टलने (Delay) की वजह से इसकी पैरेंट कंपनी **Walmart** ने फ्लिपकार्ट कर्मचारियों को राहत दी है। Walmart ने Flipkart के कर्मचारियों के 14% तक ESOPs (Employee Stock Option Plans) को वापस खरीदने (Buyback) का ऑफर दिया है।
+
+#### 4. SEBI Policy Relaxation for InvITs
+कैपिटल मार्केट रेगुलेटर SEBI ने एक बहुत बड़ा रिफॉर्म करते हुए Privately Listed InvITs (Infrastructure Investment Trusts) को Public InvITs में कन्वर्ट करने के अप्रूवल नियमों को काफी आसान और सरल बना दिया है। इसके अलावा, V-Marc India समेत 11 संस्थाओं ने IPO अनियमितताओं के एक मामले को SEBI के साथ ₹7 करोड़ का सेटलमेंट अमाउंट चुकाकर सेटल कर लिया है।
+
+#### 5. SpiceJet Operations Suspended
+विमानन क्षेत्र से एक बहुत ही परेशान करने वाली खबर आई है। **SpiceJet** ने आज अपनी सभी शेड्यूल्ड फ्लाइट्स अचानक कैंसिल कर दी हैं, क्योंकि एविएशन रेगुलेटर DGCA ने एयरलाइन के डेली फ्लाइट कोटा पर पाबंदी लगा दी है। इससे अचानक यात्रा करने वाले यात्रियों में भारी गुस्सा देखा गया।
+
+---
+
+### [SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION]
+
+**(Visual: Checklist graphic for Monday's trading triggers - US Non-Farm Payrolls, Bond Yields, Nifty 25,750 level)**
+
+**Host:**  
+जैसे ही हम इस हफ्ते के आखिरी ट्रेडिंग सेशन को खत्म करके वीकेंड में प्रवेश कर रहे हैं, अगले ट्रेडिंग सेशन (सोमवार) के लिए आपको किन मुख्य फैक्टर्स पर नजर रखनी चाहिए? आइए उन्हें नोट कर लेते हैं:
+
+1. **US Non-Farm Payrolls &amp; Jobs Data:** आज रात अमेरिका का जॉब्स डेटा (Payrolls Data) आने वाला है। अगर अमेरिकी जॉब डेटा मजबूत आता है, तो US Fed द्वारा रेट कट की उम्मीदें कम होंगी, जिससे डॉलर और मजबूत हो सकता है। इसका असर सोमवार को हमारी ओपनिंग पर पड़ेगा।
+2. **Nifty 25,750 Breakout Zone:** निफ्टी 50 सोमवार को 25,700-25,750 के जोन को कैसे हैंडल करता है? अगर 25,750 का ब्रेकआउट वॉल्यूम के साथ होता है, तो 26,000 की तरफ नई रैली तय है।
+3. **Crude Oil &amp; Currency Movements:** RBI के रेट हाइक के बाद देखना होगा कि क्या भारतीय रुपया डॉलर के मुकाबले अपनी बढ़त बनाए रखता है या क्रूड ऑयल में कोई नया उछाल आता है।
+4. **Follow-through in IT and Banking:** आज IT और Banking सेक्टर्स में जो बड़ा ब्रेकआउट मिला है, क्या सोमवार को उसमें फॉलो-थ्रू बाइंग (Follow-through buying) देखने को मिलती है या प्रॉफिट बुकिंग आती है, यह देखना बेहद दिलचस्प होगा।
+
+---
+
+### [SECTION 12: WHAT INVESTORS SHOULD MONITOR]
+
+**(Visual: Animated graphic showing Portfolio Allocation strategy, Fixed Income vs Equity, and Midcap Warning Icon)**
+
+**Host:**  
+एक समझदार और लॉन्ग-टर्म रिटेल इन्वेस्टर के रूप में, आज के घटनाक्रम के बाद आपको अपने पोर्टफोलियो में क्या एडजस्टमेंट्स करने चाहिए?
+
+1. **होम लोन और EMI प्लानिंग:** अगर आपका होम लोन या कार लोन चल रहा है, तो RBI के 50 bps रेपो रेट हाइक के बाद बैंकों द्वारा लोन की दरें बढ़ाई जा सकती हैं। अपनी मंथली कैश फ्लो और EMI रीपेमेंट की तैयारी पहले से रखें।
+2. **मिडकैप पोर्टफोलियो का रिव्यू करें:** जैसा कि हमने डेटा में देखा कि FIIs ने 19 मिडकैप शेयरों में 4 क्वार्टर तक बिकवाली की और वे 52% तक गिर गए—अपने पोर्टफोलियो के स्मॉल और मिडकैप शेयरों की फंडामेंटल स्टडी करें। अगर किसी कंपनी में इंस्टीट्यूशनल एग्जिट हो रहा है या अर्निंग्स खराब हैं, तो री-इवेलुएट करें।
+3. **गोल्ड लेंडिंग NBFCs पर नजर रखें:** अगर आपने गोल्ड लोन NBFCs जैसे शेयरों में निवेश किया है, तो सोने की गिरती कीमतों के कारण इन कंपनियों के एसेट क्वालिटी और ऑक्शन्स पर नजर रखें।
+4. **क्वालिटी लार्जकैप और ग्रोथ स्टॉक्स पर फोकस:** 2026 में भारत का Growth-Stock Trade वापस आ चुका है। Jefferies के FY27 अर्निंग्स अपग्रेड को ध्यान में रखते हुए मजबूत बैलेंस शीट वाली लार्ज-कैप कंपनियों पर फोकस बनाए रखें।
+
+---
+
+### [SECTION 13: EDUCATIONAL MARKET LESSON]
+
+**(Visual: Educational slide with title &quot;Gold Price Crash &amp; Contagion Risk in Gold Loans: What Every Retail Investor Must Know&quot;)**
+
+**Host:**  
+दोस्तों, अब समय आ गया है हमारे आज के **Educational Market Lesson** का! 
+
+आज का हमारा टॉपिक है: **&quot;सोने की गिरती कीमतें और गोल्ड लोन (Gold Loans) का Contagion Risk&quot;**
+
+आज हमने देखा कि MCX पर सोना 2.5% और चांदी 6% तक टूट गई।Zerodha ने भी आज एक चेतावनी जारी की है कि सोने की कीमतों में गिरावट से गोल्ड लोन देने वाली NBFCs (Gold Loan NBFCs) और उनके ग्राहकों पर संकट आ सकता है। आखिर ऐसा क्यों होता है? आइए इसे 3 आसान स्टेप्स में समझते हैं:
+
+#### 1. LTV (Loan-to-Value) Ratio क्या होता है?
+जब कोई ग्राहक बैंक या NBFC के पास अपना सोना गिरवी रखकर लोन लेता है, तो RBI के नियमों के अनुसार कंपनियां सोने की वैल्यू का एक निश्चित प्रतिशत (मान लीजिए 75%) लोन के रूप में देती हैं। इसे Loan-to-Value (LTV) Ratio कहा जाता है।
+
+#### 2. सोने का दाम गिरने पर क्या होता है?
+मान लीजिए आपने ₹1 लाख के सोने पर ₹75,000 का लोन लिया। अगर सोने का बाजार भाव अचानक 10% से 15% गिर जाता है, तो उस गिरवी रखे सोने की वैल्यू घटकर ₹85,000 रह जाती है। ऐसे में NBFC का LTV रेशियो अचानक 75% से बढ़कर 88% या 90% हो जाता है, जो कंपनी के लिए बेहद जोखिम भरा (High Risk) हो जाता है।
+
+#### 3. 'Margin Call' और 'Jewellery Auction' का खतरा
+जब LTV सेफ्टी लिमिट को पार कर जाता है, तो लेंडिंग कंपनियां ग्राहक को **Margin Call** भेजती हैं—यानी ग्राहक से अतिरिक्त कैश जमा करने या और सोना गिरवी रखने को कहती हैं। 
+
+यदि रिटेल ग्राहक समय पर पैसा जमा नहीं कर पाता, तो कंपनियों को अपना नुकसान कवर करने के लिए उस गिरवी रखी ज्वेलरी की नीलामी (Auction) करनी पड़ती है। 
+
+**इन्वेस्टर के लिए सीख (Key Takeaway):**  
+जब कमोडिटी मार्केट में गोल्ड क्रैश होता है, तो केवल ज्वेलरी खरीदने वालों पर असर नहीं पड़ता, बल्कि गोल्ड लोन NBFCs के NPA (Non-Performing Assets) बढ़ने का रिस्क पैदा हो जाता है। इसलिए, स्टॉक मार्केट में लेंडिंग स्टॉक्स चुनते समय हमेशा यह देखें कि कंपनी का कमोडिटी प्राइस वोलेटिलिटी पर कितना एक्सपोजर है!
+
+---
+
+### [SECTION 14: CONCLUSION]
+
+**(Visual: Host summarizing key takeaways, with subscribe, like, and share pop-ups)**
+
+**Host:**  
+तो दोस्तों! यह था आज 4 दिसंबर 2026 के भारतीय शेयर बाजार का पूरा और सटीक विश्लेषण। 
+
+आज हमने देखा कि कैसे RBI के 50 bps के बड़े सरप्राइज रेपो रेट हाइक के बावजूद हमारे शेयर बाजार ने 430 अंकों की रिकवरी दिखाई और Nifty 25,700 के करीब बंद हुआ। IT और बैंकिंग सेक्टर्स की मजबूती ने मार्केट को संभाला, जबकि कमोडिटीज और क्रिप्टो में भारी बिकवाली रही।
+
+उम्मीद है कि आज का यह डिटेल्ड एपिसोड आपको पसंद आया होगा और इससे आपको बाजार के मैक्रो और माइक्रो पहलुओं को समझने में मदद मिली होगी। 
+
+अगर आपको यह एनालिसिस ज्ञानवर्धक लगा, तो इस वीडियो को **Like** जरूर करें और अपने निवेशक दोस्तों व ग्रुप्स के साथ **Share** करें। 
+
+कमेंट सेक्शन में हमें जरूर बताइए: 
+*क्या आपको लगता है कि सोमवार को निफ्टी 25,750 के पार निकल पाएगा? और RBI के इस रेट हाइक पर आपकी क्या राय है?*
+
+अगर आपने अभी तक हमारे चैनल को सब्सक्राइब नहीं किया है, तो अभी **Subscribe** करें और **Bell Icon** दबाएं ताकि बाजार की कोई भी महत्वपूर्ण अपडेट आपसे मिस न हो।
+
+---
+
+### [SECTION 15: FINANCIAL DISCLAIMER]
+
+**(Visual: Standard Legal Disclaimer text displayed prominently on screen)**
+
+**Host:**  
+**Disclaimer:** यह वीडियो केवल एजुकेशनल और इन्फॉर्मेशनल उद्देश्यों के लिए बनाया गया है। इस वीडियो में दी गई कोई भी जानकारी व्यक्तिगत निवेश सलाह (Personalized Investment Advice) नहीं है। शेयर बाजार और कमोडिटी मार्केट में निवेश जोखिमों के अधीन है। कोई भी इन्वेस्टमेंट डिसीजन लेने से पहले अपनी खुद की रिसर्च करें या किसी सर्टिफाइड फाइनेंशियल एडवाइजर (SEBI Registered Investment Advisor) से परामर्श अवश्य लें।
+
+आप सभी का बहुत-बहुत धन्यवाद! मिलते हैं अगले वीडियो में। जय हिंद!
+
+---
+
+## METADATA &amp; EXTRA OUTPUTS
+
+---
+
+### SEO TITLE:
+RBI 50 bps Rate Hike Impact! Nifty Near 25,700, Bank Nifty Rallies 600 Pts | Gold &amp; Bitcoin Crash | Stock Market Today Hindi (04 Dec 2026)
+
+---
+
+### THUMBNAIL TEXT:
+- **Main Headline:** RBI Big Rate Hike Surprise! 🚨
+- **Sub-Text:** Nifty Rebounds 430 Pts | Gold &amp; Bitcoin Crash 📉
+- **Visual Elements:** RBI Governor Sanjay Malhotra photo cutout, Nifty 25,698 green arrow up, Gold bar with red crash arrow down.
+
+---
+
+### VIDEO DESCRIPTION:
+Today on December 04, 2026, the Indian stock market experienced a historic day after the RBI MPC announced an outsized 50 bps repo rate hike—the first big hike in 4 years! Despite bond market pressure, Sensex snapped its 3-day losing streak, jumping over 430 points, while Nifty closed near 25,700. Bank Nifty rallied 600 points, led by Axis Bank and Kotak Bank, while Nifty IT surged over 2% powered by HCL Tech and Tech Mahindra. 
+
+Meanwhile, Gold crashed by ₹3,500 and Silver dropped ₹9,500 on MCX due to a surging US Dollar. Bitcoin slipped below $50,000 amid quantum security alarms. Watch this comprehensive 18-20 minute Hindi analysis covering global market trends, corporate updates (Paras Defence Airbus deal, Reliance Campa ₹20 prebiotic soda launch, Mahavitaran ₹10,000 Cr IPO DRHP), FII midcap selling trends, and a special educational lesson on Gold Loan NBFC risks.
+
+Timestamps included below. Subscribe for daily factual Indian stock market updates!
+
+---
+
+### HASHTAGS:
+#StockMarketToday #Nifty50 #Sensex #RBIMPC #RepoRateHike #BankNifty #GoldPriceCrash #BitcoinCrash #ParasDefence #IndianStockMarket #MarketNewsHindi #ShareMarketUpdate
+
+---
+
+### PINNED COMMENT:
+📌 **आज की मुख्य बातें:**  
+1. क्या RBI का 50 bps रेपो रेट हाइक आपके होम लोन और बैंकिंग शेयरों पर असर डालेगा?  
+2. आज सोने और चांदी में आई भारी गिरावट पर आपकी क्या राय है?  
+नीचे कमेंट्स में अपनी राय जरूर शेयर करें! 👇  
+*(डिस्क्लेमर: यह वीडियो केवल शैक्षणिक उद्देश्यों के लिए है। निवेश से पहले अपने वित्तीय सलाहकार से परामर्श लें।)*
+
+---
+
+### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; RBI Surprise Rate Hike Hook  
+01:30 - Today's Indian Stock Market Overview  
+03:15 - Nifty 50 Technical Analysis &amp; Levels  
+04:45 - Sensex 3-Day Losing Streak Breakdown  
+06:15 - Top Market News: RBI 50 bps Rate Hike &amp; Gold Crash  
+08:45 - Sectoral Analysis: Nifty IT, Bank Nifty &amp; FMCG  
+10:30 - Stock News: Paras Defence, Reliance Campa, KSH, PC Jeweller  
+12:45 - Global Market Cues: US Tech, Anthropic Nasdaq Entry &amp; Crypto Fall  
+14:15 - FII Midcap Stake Sale &amp; Institutional Activity  
+15:30 - Corporate Updates: Mahavitaran IPO &amp; Flipkart ESOP Buyback  
+16:45 - Key Triggers for Next Trading Session  
+17:45 - Portfolio Strategy for Retail Investors  
+18:30 - Educational Lesson: Gold Crash &amp; Gold Loan Contagion Risk  
+19:45 - Conclusion &amp; Financial Disclaimer
+
+---
+
+### DISCLAIMER:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
