@@ -32,8 +32,6 @@ GROQ_MODELS = [
 ]
 
 CONTENT_TYPE = os.getenv("CONTENT_TYPE", "video").lower().strip()
-SATURDAY_MODE = os.getenv("SATURDAY_MODE", "commodities").lower().strip()
-SUNDAY_MODE = os.getenv("SUNDAY_MODE", "weekly").lower().strip()
 SCRIPT_TIMEZONE = ZoneInfo("Asia/Kolkata")
 
 # Gemini model
@@ -163,14 +161,20 @@ def resolve_script_mode(run_date=None):
     run_date = run_date or datetime.now(SCRIPT_TIMEZONE).date()
     forced_mode = os.getenv("SCRIPT_MODE", "auto").lower().strip()
 
-    if forced_mode in {"regular", "commodities", "weekly"}:
+    if forced_mode == "regular":
+        return "regular"
+    if forced_mode == "saturday":
+        return "commodities"
+    if forced_mode == "sunday":
+        return "weekly"
+    if forced_mode in {"commodities", "weekly"}:
         return forced_mode
 
     if run_date.weekday() == 5:
-        return SATURDAY_MODE if SATURDAY_MODE in {"regular", "commodities"} else "commodities"
+        return "commodities"
 
     if run_date.weekday() == 6:
-        return SUNDAY_MODE if SUNDAY_MODE in {"regular", "weekly"} else "weekly"
+        return "weekly"
 
     return "regular"
 
