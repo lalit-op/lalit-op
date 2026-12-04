@@ -14,7 +14,7 @@ GitHub Actions generates a script every day at 4:16 PM India time:
 - Saturday: weekly gold, silver, oil, and energy wrap.
 - Sunday: recap of the week and a next-week outlook.
 
-To change a weekend format, open **Actions → Daily Market Script → Run workflow**. The form has separate Saturday and Sunday choices; select **regular** for either day to use the regular market script instead. The defaults are Saturday **commodities** and Sunday **weekly recap**. The existing video/short choice remains available.
+For a manual run, open **Actions → Daily Market Script → Run workflow** and use the single **Script Mode** dropdown. It defaults to **regular**; choose **saturday** for the commodity wrap or **sunday** for the weekly recap and next-week outlook. Scheduled daily runs still select the format automatically from the day. The existing video/short choice remains available.
 
 ---
 
