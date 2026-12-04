@@ -1,4 +1,5 @@
 import os
+import re
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -660,8 +661,12 @@ def send_to_telegram(message):
 
 def save_post(script_text, market_data, content_type, script_mode="regular"):
     date = datetime.now(SCRIPT_TIMEZONE).strftime("%Y-%m-%d")
-    filepath = os.path.join(POSTS_DIR, f"{date}.html")
-    safe_title = f"Stock Samvad AI - {date}"
+    numbers = [number for report_date, number, _ in list_reports() if report_date == date]
+    number = max(numbers, default=0) + 1
+    filename = f"{date}.html" if number == 1 else f"{date}-script-{number}.html"
+    filepath = os.path.join(POSTS_DIR, filename)
+    label = report_label(date, number)
+    safe_title = f"Stock Samvad AI - {label}"
     safe_content = escape_html(script_text)
     weekend_title = {
         "commodities": "Saturday — Weekly Commodity Wrap",
@@ -811,7 +816,7 @@ pre {{
 <body>
 <div class="container">
     <div class="header">
-        <div class="badge">Indian Market Report • {date}</div>
+        <div class="badge">{label}</div>
         <h1>Stock Samvad AI</h1>
         {weekend_heading}
     </div>
@@ -854,53 +859,35 @@ function copyScript() {{
 </html>
 """
 
-    with open(filepath, "w", encoding="utf-8") as f:
+    with open(filepath, "x", encoding="utf-8") as f:
         f.write(html_content)
     return filepath
 
 
+def list_reports():
+    reports = []
+    for filename in os.listdir(POSTS_DIR):
+        match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:-script-([1-9]\d*))?\.html", filename)
+        if match:
+            report_date, number = match.groups()
+            reports.append((report_date, int(number or 1), filename))
+    return sorted(reports, reverse=True)
+
+
+def report_label(report_date, number):
+    date = datetime.strptime(report_date, "%Y-%m-%d")
+    return f"{date.day} {date:%B} · Script {number}"
+
+
 def generate_index():
-    """
-    Builds and updates posts/index.html.
-    """
-
     os.makedirs(POSTS_DIR, exist_ok=True)
-
-    # ========================================================
-    # FIND REPORTS
-    # ========================================================
-
-    files = [
-        f
-        for f in os.listdir(POSTS_DIR)
-        if f.endswith(".html") and f != "index.html"
-    ]
-
-    files.sort(reverse=True)
-
     cards = ""
 
-    for file in files:
-
-        date_str = file.replace(".html", "")
-
-        try:
-            date_obj = datetime.strptime(
-                date_str,
-                "%Y-%m-%d"
-            )
-
-            display_date = date_obj.strftime(
-                "%B %d, %Y"
-            )
-
-            weekday = date_obj.strftime(
-                "%A"
-            )
-
-        except Exception:
-            display_date = date_str
-            weekday = ""
+    for report_date, number, file in list_reports():
+        date = datetime.strptime(report_date, "%Y-%m-%d")
+        weekday = date.strftime("%A")
+        display_date = date.strftime("%B %d, %Y")
+        label = report_label(report_date, number)
 
         cards += f"""
         <article class="report-card">
@@ -911,7 +898,7 @@ def generate_index():
                     href="{escape_html(file)}"
                     class="report-link"
                 >
-                    📄 Indian Market Report - {escape_html(date_str)}
+                    📄 {escape_html(label)}
                 </a>
 
                 <div class="date">
