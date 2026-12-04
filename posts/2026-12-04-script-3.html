@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 4 December · Script 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">4 December · Script 3</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25698.900390625</dd></div>
+        <div><dt>Sensex</dt><dd>83796.9375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Short Script</div>
+        </div>
+        <pre id="report">**TITLE:** RBI का बड़ा फैसला! Sensex और Nifty में तेजी | Stock Market Updates today 4 Dec 2026
+
+**THUMBNAIL TEXT:** RBI Rate Hike! 🚀 Market Rally 📈
+
+**DESCRIPTION:** 
+आज 4 दिसंबर 2026 को शेयर बाजार में शानदार रिकवरी देखने को मिली। RBI MPC की बैठक में गवर्नर संजय मल्होत्रा ने 50 bps की रेपो रेट बढ़ोतरी का ऐलान किया। सेंसेक्स 430 अंक चढ़कर 83,796.94 पर और निफ्टी 25,698.90 के स्तर पर बंद हुआ। जानिए RBI फैसले और मार्केट का पूरा हाल इस 60-सेकंड वीडियो में।
+
+**HASHTAGS:** 
+#StockMarket #Nifty50 #Sensex #RBIMPC #FinanceNews #ShareMarketHindi #YouTubeShorts
+
+---
+
+### **YOUTUBE SHORTS SCRIPT (45–60 Seconds)**
+
+**(Hook - 0 to 5 sec)**
+RBI के सरप्राइज फैसले से आज शेयर बाजार में जोरदार हलचल देखने को मिली!
+
+**(Nifty Update - 5 to 12 sec)**
+आज 4 दिसंबर 2026 को निफ्टी 50 लगभग 25,700 के करीब, यानी 25,698.90 पर बंद हुआ।
+
+**(Sensex Update - 12 to 20 sec)**
+वहीं, सेंसेक्स 3 दिनों की गिरावट पर ब्रेक लगाते हुए 430 अंक की बढ़त के साथ 83,796.94 के स्तर पर बंद हुआ।
+
+**(Most Important Market News - 20 to 45 sec)**
+आज का सबसे बड़ा अपडेट रहा RBI की MPC बैठक का। गवर्नर संजय मल्होत्रा ने रेपो रेट में 50 bps की बढ़ोतरी का ऐलान किया। 
+
+इस आउटसाइज्ड रेट हाइक के बाद बैंक निफ्टी में 600 अंकों की तेजी आई और HCL टेक व टेक महिंद्रा जैसे IT शेयर्स भी चढ़े। RBI ने FPIs के लिए कॉर्पोरेट डेट मार्केट को खोल दिया है, जिससे रुपए को मजबूती मिली, हालांकि बॉन्ड मार्केट में गिरावट दर्ज की गई।
+
+**(Useful Investor Takeaway - 45 to 55 sec)**
+निवेशकों के लिए टेकअवे यह है कि 50 bps रेट हाइक से जहां लोन लेने वालों के लिए फंडिंग कॉस्ट बढ़ सकती है, वहीं बैंकिंग और IT सेक्टर्स में एक्शन बना हुआ है।
+
+**(Strong Closing - 55 to 60 sec)**
+स्टॉक मार्केट के ऐसे ही सटीक अपडेट्स के लिए चैनल को तुरंत सब्सक्राइब करें!</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
