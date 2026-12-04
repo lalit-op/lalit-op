@@ -6,6 +6,12 @@ from pathlib import Path
 
 from google import genai
 from google.genai import types
+from pydantic import BaseModel
+
+
+class Scene(BaseModel):
+    topic: str
+    prompt: str
 
 
 def main():
@@ -33,7 +39,7 @@ def main():
         ),
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
-            response_schema=list[dict[str, str]],
+            response_schema=list[Scene],
         ),
     )
     scenes = json.loads(plan.text)
