@@ -658,26 +658,265 @@ def send_to_telegram(message):
 # SAVE HTML REPORT
 # ============================================================
 
-def save_post(
-    script_text,
-    market_data,
-    content_type,
-    script_mode="regular"
-):
+def save_post(script_text, market_data, content_type, script_mode="regular"):
+    date = datetime.now(SCRIPT_TIMEZONE).strftime("%Y-%m-%d")
+    filepath = os.path.join(POSTS_DIR, f"{date}.html")
+    safe_title = f"Stock Samvad AI - {date}"
+    safe_content = escape_html(script_text)
+    weekend_title = {
+        "commodities": "Saturday — Weekly Commodity Wrap",
+        "weekly": "Sunday — Weekly Recap and Outlook",
+    }.get(script_mode)
+    weekend_heading = f'<h2 class="tagline">{weekend_title}</h2>' if weekend_title else ""
+    nifty = escape_html(market_data.get("nifty") or "N/A")
+    sensex = escape_html(market_data.get("sensex") or "N/A")
+    html_content = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{safe_title}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {{
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}}
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+body {{
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}}
+.container {{ max-width: 1200px; margin: auto; padding: 30px; }}
+.header {{
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}}
+.badge {{
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}}
+.header h1 {{
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}}
+.tagline {{ font-size: 18px; color: #38bdf8; margin-top: 10px; }}
+.toolbar {{ display: flex; justify-content: flex-end; margin-bottom: 20px; }}
+.copy-btn {{
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}}
+.copy-btn:hover {{ transform: translateY(-2px); }}
+.card {{
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}}
+.card-top {{
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}}
+.dots {{ display: flex; gap: 8px; }}
+.dot {{ width: 14px; height: 14px; border-radius: 50%; }}
+.red {{ background: #ff5f57; }}
+.yellow {{ background: #ffbd2e; }}
+.green {{ background: #28c840; }}
+.file-name {{ margin-left: 15px; color: #94a3b8; font-size: 14px; }}
+pre {{
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}}
+.footer {{ text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }}
+.toast {{
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}}
+@media (max-width: 768px) {{
+    .container {{ padding: 15px; }}
+    .header {{ padding: 25px 15px; }}
+    .header h1 {{ font-size: 32px; }}
+    .tagline {{ font-size: 15px; }}
+    .toolbar {{ justify-content: center; }}
+    .copy-btn {{ width: 100%; padding: 16px; }}
+    .card {{ border-radius: 16px; }}
+    .file-name {{ margin-left: 10px; font-size: 12px; }}
+    pre {{ padding: 20px 15px; font-size: 15px; }}
+    .toast {{ left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }}
+}}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">Indian Market Report • {date}</div>
+        <h1>Stock Samvad AI</h1>
+        {weekend_heading}
+        <p class="tagline">Nifty 50 {nifty} · Sensex {sensex}</p>
+    </div>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">{escape_html(content_type.title())} Script</div>
+        </div>
+        <pre id="report">{safe_content}</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {{
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {{
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => {{ toast.style.display = "none"; }}, 2500);
+    }}).catch(err => {{
+        console.error("Failed to copy script text:", err);
+    }});
+}}
+</script>
+</body>
+</html>
+"""
 
-    today = datetime.now(SCRIPT_TIMEZONE).strftime(
-        "%Y-%m-%d"
-    )
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    return filepath
 
-    filename = os.path.join(
-        POSTS_DIR,
-        f"{today}.html"
-    )
 
-    nifty = market_data.get("nifty")
-    sensex = market_data.get("sensex")
+def generate_index():
+    """
+    Builds and updates posts/index.html with a live India clock.
+    """
 
-    html = f"""<!DOCTYPE html>
+    os.makedirs(POSTS_DIR, exist_ok=True)
+
+    # ========================================================
+    # FIND REPORTS
+    # ========================================================
+
+    files = [
+        f
+        for f in os.listdir(POSTS_DIR)
+        if f.endswith(".html") and f != "index.html"
+    ]
+
+    files.sort(reverse=True)
+
+    cards = ""
+
+    for file in files:
+
+        date_str = file.replace(".html", "")
+
+        try:
+            date_obj = datetime.strptime(
+                date_str,
+                "%Y-%m-%d"
+            )
+
+            display_date = date_obj.strftime(
+                "%B %d, %Y"
+            )
+
+            weekday = date_obj.strftime(
+                "%A"
+            )
+
+        except Exception:
+            display_date = date_str
+            weekday = ""
+
+        cards += f"""
+        <article class="report-card">
+
+            <div class="report-info">
+
+                <a
+                    href="{escape_html(file)}"
+                    class="report-link"
+                >
+                    📄 Indian Market Report - {escape_html(date_str)}
+                </a>
+
+                <div class="date">
+                    📅 {weekday}, {escape_html(display_date)}
+                </div>
+
+                <div class="market-tags">
+                    Nifty 50 • Sensex • Indian Stocks
+                </div>
+
+            </div>
+
+        </article>
+        """
+
+    if not cards:
+        cards = """
+        <p class="no-reports">
+            No reports available yet.
+        </p>
+        """
+
+    # ========================================================
+    # HTML
+    # ========================================================
+
+    html_content = f"""<!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -686,571 +925,1077 @@ def save_post(
 
 <meta
     name="viewport"
-    content="width=device-width,
-             initial-scale=1.0"
+    content="width=device-width, initial-scale=1.0"
 >
 
-<title>
-Stock Samvad AI - {today}
-</title>
+<meta
+    name="theme-color"
+    content="#020617"
+>
+
+<title>Stock Samvad AI - Daily Reports</title>
+
 
 <style>
+
+/* ==========================================================
+   GLOBAL
+========================================================== */
 
 * {{
     box-sizing: border-box;
 }}
 
+html {{
+    scroll-behavior: smooth;
+}}
+
 body {{
+
     margin: 0;
-    padding: 0;
 
-    background:
-        linear-gradient(
-            135deg,
-            #050505,
-            #111111
-        );
-
-    color: #f5f5f5;
+    min-height: 100vh;
 
     font-family:
+        Inter,
         Arial,
-        Helvetica,
         sans-serif;
 
-    line-height: 1.7;
+    background:
+
+        radial-gradient(
+            circle at top left,
+            #123b6d55,
+            transparent 40%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            #07598544,
+            transparent 40%
+        ),
+
+        #020617;
+
+    color: #e2e8f0;
+
+    -webkit-text-size-adjust: 100%;
 }}
+
+
+/* ==========================================================
+   CONTAINER
+========================================================== */
 
 .container {{
-    width: min(
-        1100px,
-        calc(100% - 30px)
-    );
 
-    margin: 30px auto;
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding:
+        30px 25px 60px;
 }}
 
-.header {{
-    padding: 30px;
 
-    border-radius: 20px;
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.header {{
+
+    text-align: center;
+
+    padding:
+        50px 25px 35px;
+
+    margin-bottom: 25px;
+
+    border-radius: 30px;
 
     background:
         linear-gradient(
             135deg,
-            #151515,
-            #242424
+            rgba(15,38,70,0.75),
+            rgba(8,47,73,0.55)
         );
 
-    border: 1px solid #333;
+    border:
+        1px solid
+        rgba(56,189,248,0.18);
 
-    margin-bottom: 25px;
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,0.35);
 }}
 
-.header h1 {{
-    margin: 0 0 10px;
 
-    font-size: 32px;
-}}
+/* ==========================================================
+   BADGE
+========================================================== */
 
-.date {{
-    color: #aaa;
-}}
+.badge {{
 
-.stats {{
-    display: grid;
+    display: inline-flex;
 
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(
-                200px,
-                1fr
-            )
-        );
+    align-items: center;
 
-    gap: 15px;
+    justify-content: center;
 
-    margin-bottom: 25px;
-}}
+    gap: 7px;
 
-.stat {{
-    padding: 20px;
+    padding:
+        10px 20px;
 
-    border-radius: 15px;
+    border-radius: 999px;
 
-    background: #181818;
+    color: #38bdf8;
 
-    border: 1px solid #303030;
-}}
+    background:
+        rgba(14,165,233,0.08);
 
-.stat-title {{
-    color: #999;
+    border:
+        1px solid
+        rgba(56,189,248,0.25);
 
     font-size: 14px;
 }}
 
-.stat-value {{
-    margin-top: 5px;
 
-    font-size: 25px;
+/* ==========================================================
+   TITLE
+========================================================== */
 
-    font-weight: bold;
-}}
-
-.report {{
-    background: #111;
-
-    border: 1px solid #2b2b2b;
-
-    border-radius: 20px;
-
-    padding: 30px;
-
-    white-space: pre-wrap;
-
-    word-wrap: break-word;
-}}
-
-.copy-button {{
-    position: fixed;
-
-    right: 20px;
-    bottom: 20px;
-
-    padding: 13px 20px;
-
-    border: none;
-
-    border-radius: 30px;
-
-    background: #ffffff;
-
-    color: #000;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 25px
-        rgba(0,0,0,.4);
-}}
-
-@media(max-width:600px) {{
-
-    .container {{
-        width:
-            calc(100% - 18px);
-
-        margin: 10px auto;
-    }}
-
-    .header {{
-        padding: 20px;
-    }}
-
-    .header h1 {{
-        font-size: 25px;
-    }}
-
-    .report {{
-        padding: 18px;
-
-        font-size: 14px;
-    }}
-
-}}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="container">
-
-<div class="header">
-
-<h1>
-STOCK SAMVAD AI
-</h1>
-
-<div class="date">
-Daily Market Report — {escape_html(today)}
-</div>
-
-<div class="date">
-Content Type:
-{escape_html(content_type)}
-</div>
-
-<div class="date">
-Script Mode:
-{escape_html(script_mode)}
-</div>
-
-</div>
-
-
-<div class="stats">
-
-<div class="stat">
-
-<div class="stat-title">
-NIFTY 50
-</div>
-
-<div class="stat-value">
-{escape_html(
-    str(nifty)
-    if nifty is not None
-    else "N/A"
-)}
-</div>
-
-</div>
-
-
-<div class="stat">
-
-<div class="stat-title">
-SENSEX
-</div>
-
-<div class="stat-value">
-{escape_html(
-    str(sensex)
-    if sensex is not None
-    else "N/A"
-)}
-</div>
-
-</div>
-
-</div>
-
-
-<div class="report" id="report">
-{escape_html(script_text)}
-</div>
-
-</div>
-
-
-<button
-    class="copy-button"
-    onclick="copyReport()"
->
-Copy Report
-</button>
-
-
-<script>
-
-function copyReport() {{
-
-    const text =
-        document.getElementById(
-            "report"
-        ).innerText;
-
-    navigator.clipboard.writeText(text)
-        .then(() => {{
-
-            alert(
-                "Report copied!"
-            );
-
-        }});
-
-}}
-
-</script>
-
-</body>
-
-</html>
-"""
-
-    with open(
-        filename,
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        file.write(html)
-
-    print(
-        f"Saved report: {filename}"
-    )
-
-    return filename
-
-
-# ============================================================
-# INDEX GENERATOR
-# ============================================================
-
-def generate_index():
-
-    print("Generating posts index...")
-
-    files = []
-
-    if os.path.exists(POSTS_DIR):
-
-        for filename in os.listdir(
-            POSTS_DIR
-        ):
-
-            if (
-                filename.endswith(".html")
-                and filename != "index.html"
-            ):
-
-                files.append(filename)
-
-    files.sort(
-        reverse=True
-    )
-
-    cards = ""
-
-    for filename in files:
-
-        date_text = filename.replace(
-            ".html",
-            ""
-        )
-
-        cards += f"""
-<a
-    href="{filename}"
-    class="card"
->
-
-<div class="card-title">
-Daily Market Report
-</div>
-
-<div class="card-date">
-{escape_html(date_text)}
-</div>
-
-</a>
-"""
-
-    index_html = f"""<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width,
-             initial-scale=1.0"
->
-
-<title>
-Stock Samvad AI
-</title>
-
-<style>
-
-* {{
-    box-sizing: border-box;
-}}
-
-body {{
-    margin: 0;
-
-    background:
-        linear-gradient(
-            135deg,
-            #050505,
-            #111111
-        );
-
-    color: white;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-}}
-
-.container {{
-    width:
-        min(
-            1000px,
-            calc(100% - 30px)
-        );
+h1 {{
 
     margin:
-        50px auto;
-}}
+        25px 0 12px;
 
-.hero {{
-    padding: 35px;
+    font-size:
+        clamp(42px, 7vw, 72px);
 
-    border-radius: 25px;
+    line-height: 1.05;
+
+    font-weight: 800;
 
     background:
         linear-gradient(
-            135deg,
-            #161616,
-            #242424
+            90deg,
+            #22d3ee,
+            #22c55e,
+            #a3e635
         );
 
-    border:
-        1px solid #333;
+    -webkit-background-clip: text;
 
-    margin-bottom: 30px;
+    -webkit-text-fill-color: transparent;
 }}
 
-.hero h1 {{
-    margin: 0;
 
-    font-size: 38px;
+/* ==========================================================
+   SUBTITLE
+========================================================== */
+
+.subtitle {{
+
+    color: #94a3b8;
+
+    font-size:
+        clamp(16px, 2vw, 21px);
+
+    line-height: 1.5;
 }}
 
-.hero p {{
-    color: #aaa;
-}}
 
-.automation {{
-    display: inline-block;
+/* ==========================================================
+   US CLOCK
+========================================================== */
 
-    margin-top: 15px;
+.clock-panel {{
 
-    padding: 12px 18px;
+    width: 100%;
+
+    margin-top: 35px;
 
     border-radius: 25px;
 
-    background: white;
+    overflow: hidden;
 
-    color: black;
+    border:
+        1px solid
+        rgba(14,165,233,0.5);
 
-    text-decoration: none;
+    background:
+        rgba(2,6,23,0.65);
 
-    font-weight: bold;
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,0.25);
+
+    text-align: left;
 }}
 
-.archive {{
-    display: grid;
 
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(
-                230px,
-                1fr
-            )
-        );
+.clock-box {{
 
-    gap: 15px;
+    width: 100%;
+
+    padding: 30px;
 }}
 
-.card {{
-    display: block;
 
-    padding: 22px;
+/* ==========================================================
+   US CLOCK TITLE
+========================================================== */
+
+.clock-title {{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    margin-bottom: 15px;
+
+    letter-spacing: 0.02em;
+}}
+
+
+.us-title {{
+
+    color: #22c55e;
+}}
+
+
+/* LIVE DOT */
+
+.live-dot {{
+
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 12px
+        rgba(34,197,94,0.9);
+
+    flex-shrink: 0;
+}}
+
+
+/* FLAG */
+
+.flag {{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    flex-shrink: 0;
+}}
+
+
+/* ==========================================================
+   CLOCK TIME
+========================================================== */
+
+.clock-time {{
+
+    font-size:
+        clamp(34px, 5vw, 58px);
+
+    font-weight: 800;
+
+    color: #f8fafc;
+
+    line-height: 1.1;
+
+    margin:
+        10px 0 12px;
+}}
+
+
+/* ==========================================================
+   CLOCK DATE
+========================================================== */
+
+.clock-date {{
+
+    color: #94a3b8;
+
+    font-size:
+        clamp(14px, 2vw, 17px);
+
+    line-height: 1.5;
+
+    margin-top: 10px;
+}}
+
+
+/* ==========================================================
+   CLOCK LOCATION
+========================================================== */
+
+.clock-zone {{
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-top: 9px;
+
+    line-height: 1.5;
+}}
+
+
+/* ==========================================================
+   ARCHIVE
+========================================================== */
+
+.section-label {{
+
+    color: #38bdf8;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.15em;
+
+    margin:
+        35px 0 8px;
+}}
+
+
+.section-title {{
+
+    font-size:
+        clamp(30px, 5vw, 42px);
+
+    line-height: 1.2;
+
+    margin:
+        0 0 20px;
+
+    color: #f8fafc;
+}} 
+        .automation-box {{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+    padding: 18px 20px;
 
     border-radius: 18px;
 
-    background: #181818;
+    background:
+        rgba(15,23,42,0.85);
 
-    border: 1px solid #303030;
+    border:
+        1px solid rgba(56,189,248,0.18);
+}}
+
+
+.automation-title {{
+
+    color: #f8fafc;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}}
+
+
+.automation-text {{
+
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}}
+
+
+.run-button {{
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
 
     color: white;
 
+    background: #238636;
+
+    border: 1px solid #2ea043;
+
     text-decoration: none;
 
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}}
+
+
+.run-button:hover {{
+
+    background: #2ea043;
+}}
+
+
+@media (max-width: 600px) {{
+
+    .automation-box {{
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+        padding: 16px;
+    }}
+
+
+    .run-button {{
+
+        width: 100%;
+
+    }}
+
+}}
+
+
+/* ==========================================================
+   REPORT CARD
+========================================================== */
+
+.report-card {{
+
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    padding: 24px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(15,23,42,0.82);
+
+    border:
+        1px solid
+        rgba(56,189,248,0.15);
+
     transition:
-        transform .2s;
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
 }}
 
-.card:hover {{
+
+.report-card:hover {{
+
     transform:
-        translateY(-3px);
+        translateY(-2px);
+
+    border-color:
+        rgba(56,189,248,0.35);
+
+    background:
+        rgba(15,23,42,0.95);
 }}
 
-.card-title {{
-    font-size: 18px;
 
-    font-weight: bold;
+/* ==========================================================
+   REPORT INFO
+========================================================== */
+
+.report-info {{
+
+    width: 100%;
+
+    min-width: 0;
 }}
 
-.card-date {{
-    margin-top: 7px;
 
-    color: #999;
+/* ==========================================================
+   REPORT LINK
+========================================================== */
+
+.report-link {{
+
+    display: block;
+
+    color: #38bdf8;
+
+    text-decoration: none;
+
+    font-size:
+        clamp(18px, 3vw, 25px);
+
+    font-weight: 750;
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}}
+
+
+.report-link:hover {{
+
+    color: #67e8f9;
+}}
+
+
+/* ==========================================================
+   DATE
+========================================================== */
+
+.date {{
+
+    margin-top: 9px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}}
+
+
+/* ==========================================================
+   MARKET TAGS
+========================================================== */
+
+.market-tags {{
+
+    margin-top: 10px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}}
+
+
+/* ==========================================================
+   NO REPORTS
+========================================================== */
+
+.no-reports {{
+
+    color: #64748b;
+
+    text-align: center;
+
+    padding: 30px;
+}}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 700px) {{
+
+    .container {{
+
+        padding:
+            15px 12px 40px;
+    }}
+
+
+    .header {{
+
+        padding:
+            35px 15px 22px;
+
+        margin-bottom: 20px;
+
+        border-radius: 22px;
+    }}
+
+
+    .badge {{
+
+        max-width: 100%;
+
+        padding:
+            8px 13px;
+
+        font-size: 11px;
+
+        line-height: 1.4;
+    }}
+
+
+    h1 {{
+
+        margin-top: 22px;
+
+        font-size: 42px;
+
+        line-height: 1.05;
+    }}
+
+
+    .subtitle {{
+
+        font-size: 15px;
+
+        line-height: 1.45;
+    }}
+
+
+    /* CLOCK */
+
+    .clock-panel {{
+
+        margin-top: 28px;
+
+        border-radius: 20px;
+    }}
+
+
+    .clock-box {{
+
+        padding:
+            24px 18px;
+    }}
+
+
+    .clock-title {{
+
+        font-size: 17px;
+
+        gap: 7px;
+    }}
+
+
+    .live-dot {{
+
+        width: 9px;
+
+        height: 9px;
+    }}
+
+
+    .flag {{
+
+        font-size: 21px;
+    }}
+
+
+    .clock-time {{
+
+        font-size: 34px;
+
+        white-space: nowrap;
+    }}
+
+
+    .clock-date {{
+
+        font-size: 14px;
+
+        line-height: 1.45;
+    }}
+
+
+    .clock-zone {{
+
+        font-size: 13px;
+    }}
+
+
+    /* ARCHIVE */
+
+    .section-label {{
+
+        margin-top: 30px;
+
+        font-size: 12px;
+    }}
+
+
+    .section-title {{
+
+        font-size: 32px;
+
+        line-height: 1.15;
+    }}
+
+
+    /* REPORT */
+
+    .report-card {{
+
+        padding:
+            19px 18px;
+
+        border-radius: 18px;
+    }}
+
+
+    .report-link {{
+
+        font-size: 18px;
+
+        line-height: 1.35;
+    }}
+
+
+    .date {{
+
+        font-size: 13px;
+    }}
+
+
+    .market-tags {{
+
+        font-size: 12px;
+    }}
+
+}}
+
+
+/* ==========================================================
+   SMALL PHONES
+========================================================== */
+
+@media (max-width: 380px) {{
+
+    .container {{
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+    }}
+
+
+    h1 {{
+
+        font-size: 36px;
+    }}
+
+
+    .clock-box {{
+
+        padding:
+            22px 15px;
+    }}
+
+
+    .clock-time {{
+
+        font-size: 29px;
+    }}
+
+}}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {{
+
+    html {{
+        scroll-behavior: auto;
+    }}
+
+    .report-card {{
+        transition: none;
+    }}
+
 }}
 
 </style>
 
 </head>
 
+
 <body>
+
 
 <div class="container">
 
-<div class="hero">
 
-<h1>
-STOCK SAMVAD AI
-</h1>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
 
-<p>
-Daily AI-generated Indian stock market reports.
-</p>
+    <header class="header">
 
-<a
-    class="automation"
-    href="https://github.com/lalit-op/lalit-op/actions/workflows/market_news.yml"
->
-Run Daily Market Bot
-</a>
+
+        <div class="badge">
+
+            🇮🇳 AI-Powered Indian Market Intelligence
+
+        </div>
+
+
+        <h1>
+
+            Stock Samvad AI
+
+        </h1>
+
+
+        <!-- =================================================
+             US TIME ONLY
+        ================================================== -->
+
+        <div class="clock-panel">
+
+            <div class="clock-box">
+
+                <div class="clock-title us-title">
+
+                    <span class="live-dot"></span>
+
+                    <span class="flag">🇮🇳</span>
+
+                    <span>INDIAN MARKET TIME</span>
+
+                </div>
+
+
+                <div
+                    id="us-time"
+                    class="clock-time"
+                >
+                    --:--:--
+                </div>
+
+
+                <div
+                    id="us-date"
+                    class="clock-date"
+                >
+                    Loading...
+                </div>
+
+
+                <div class="clock-zone">
+
+                    India • IST
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </header>
+
+
+    <!-- =====================================================
+         ARCHIVE
+    ====================================================== -->
+
+    <div class="section-label">
+
+        ARCHIVE
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Daily Indian Market Reports
+
+    </h2>
+
+    <div class="automation-box">
+
+    <div class="automation-info">
+
+        <div class="automation-title">
+            ⚙️ Indian Market Automation
+        </div>
+
+        <div class="automation-text">
+            Generate the latest US market report
+        </div>
+
+    </div>
+
+    <a
+        href="https://github.com/lalit-op/lalit-op/actions/workflows/market_news.yml"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="run-button"
+    >
+        ▶ Run Workflow
+    </a>
 
 </div>
 
 
-<h2>
-Report Archive
-</h2>
+    {cards}
 
-<div class="archive">
-
-{cards}
 
 </div>
 
-</div>
+
+<!-- ==========================================================
+     US LIVE CLOCK JAVASCRIPT
+=========================================================== -->
+
+<script>
+
+function updateUSClock() {{
+
+    const now = new Date();
+
+
+    const usTime =
+        new Intl.DateTimeFormat(
+            "en-US",
+            {{
+
+                timeZone:
+                    "Asia/Kolkata",
+
+                hour:
+                    "2-digit",
+
+                minute:
+                    "2-digit",
+
+                second:
+                    "2-digit",
+
+                hour12:
+                    true
+
+            }}
+        );
+
+
+    const usDate =
+        new Intl.DateTimeFormat(
+            "en-US",
+            {{
+
+                timeZone:
+                    "Asia/Kolkata",
+
+                weekday:
+                    "long",
+
+                month:
+                    "long",
+
+                day:
+                    "numeric",
+
+                year:
+                    "numeric"
+
+            }}
+        );
+
+
+    const timeElement =
+        document.getElementById(
+            "us-time"
+        );
+
+
+    const dateElement =
+        document.getElementById(
+            "us-date"
+        );
+
+
+    if (timeElement) {{
+
+        timeElement.textContent =
+            usTime.format(now);
+
+    }}
+
+
+    if (dateElement) {{
+
+        dateElement.textContent =
+            usDate.format(now);
+
+    }}
+
+}}
+
+
+updateUSClock();
+
+
+setInterval(
+    updateUSClock,
+    1000
+);
+
+</script>
+
 
 </body>
 
 </html>
 """
 
-    index_path = os.path.join(
-        POSTS_DIR,
-        "index.html"
-    )
+
+    # ========================================================
+    # SAVE
+    # ========================================================
 
     with open(
-        index_path,
+        os.path.join(POSTS_DIR, "index.html"),
         "w",
         encoding="utf-8"
-    ) as file:
+    ) as f:
 
-        file.write(index_html)
+        f.write(html_content)
+
 
     print(
-        f"Index generated: {index_path}"
+        "Updated posts/index.html successfully."
     )
 
 
