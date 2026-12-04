@@ -82,6 +82,35 @@ def escape_html(text):
 # MARKET DATA
 # ============================================================
 
+def summarize_weekly_closes(history):
+    """Return recent closes and the percentage move across the available week."""
+    closes = history["Close"].dropna()
+    if closes.empty:
+        return {"weekly_change_percent": None, "daily_closes": []}
+
+    first_close = float(closes.iloc[0])
+    latest_close = float(closes.iloc[-1])
+    weekly_change = (
+        ((latest_close - first_close) / first_close) * 100
+        if first_close
+        else None
+    )
+    return {
+        "weekly_change_percent": (
+            round(weekly_change, 2)
+            if weekly_change is not None
+            else None
+        ),
+        "daily_closes": [
+            {
+                "date": index.strftime("%Y-%m-%d"),
+                "close": round(float(value), 2),
+            }
+            for index, value in closes.items()
+        ],
+    }
+
+
 def get_market_data():
     print("Fetching market data...")
 
@@ -94,13 +123,14 @@ def get_market_data():
         print("Fetching Nifty data...")
 
         nifty = yf.Ticker("^NSEI")
-        nifty_history = nifty.history(period="5d")
+        nifty_history = nifty.history(period="7d", interval="1d")
 
         if nifty_history.empty:
             raise RuntimeError("No Nifty data returned.")
 
         nifty_close = float(nifty_history["Close"].iloc[-1])
         market_data["nifty"] = nifty_close
+        market_data["nifty_week"] = summarize_weekly_closes(nifty_history)
 
         print(f"Nifty Close: {nifty_close}")
 
@@ -111,13 +141,14 @@ def get_market_data():
         print("Fetching Sensex data...")
 
         sensex = yf.Ticker("^BSESN")
-        sensex_history = sensex.history(period="5d")
+        sensex_history = sensex.history(period="7d", interval="1d")
 
         if sensex_history.empty:
             raise RuntimeError("No Sensex data returned.")
 
         sensex_close = float(sensex_history["Close"].iloc[-1])
         market_data["sensex"] = sensex_close
+        market_data["sensex_week"] = summarize_weekly_closes(sensex_history)
 
         print(f"Sensex Close: {sensex_close}")
 
@@ -247,6 +278,10 @@ def fetch_news_headlines():
                     continue
 
                 seen.add(normalized)
+
+                published = clean_text(entry.get("published", ""))
+                if published:
+                    title = f"{title} (published: {published})"
 
                 headlines.append(title)
 
@@ -1219,7 +1254,7 @@ Report Archive
 # PROMPT CREATION
 # ============================================================
 
-def get_mode_instructions(script_mode, commodity_data):
+def get_mode_instructions(script_mode, commodity_data, market_data):
     """Add factual, theme-specific instructions for weekend reports."""
     if script_mode == "commodities":
         return f"""
@@ -1231,6 +1266,9 @@ for gold, silver, WTI crude, Brent crude, and natural gas. Explain the week's
 movement using only the supplied headlines. Separate observed data from
 possible explanations. If data or a headline is missing, say so clearly.
 Do not invent prices, causes, forecasts, or events.
+
+WEEKLY INDEX DATA (recent daily closes and calculated change):
+{market_data}
 
 COMMODITY FUTURES DATA (recent daily closes; USD quotes):
 {commodity_data}
@@ -1252,6 +1290,9 @@ headlines support the explanation. Then give a next-week watchlist of
 catalysts based only on supplied headlines; do not invent dates, events,
 prices, or predictions. Clearly separate confirmed information from
 uncertainty and avoid guaranteed market calls.
+
+WEEKLY INDEX DATA (recent daily closes and calculated change):
+{market_data}
 
 COMMODITY FUTURES DATA (recent daily closes; USD quotes):
 {commodity_data}
@@ -1351,7 +1392,7 @@ DESCRIPTION:
 HASHTAGS:
 """
 
-        return prompt + get_mode_instructions(script_mode, commodity_data or {})
+        return prompt + get_mode_instructions(script_mode, commodity_data or {}, market_data)
 
     # --------------------------------------------------------
     # LONG VIDEO
@@ -1479,7 +1520,7 @@ financial professional before making
 investment decisions."
 """
 
-    return prompt + get_mode_instructions(script_mode, commodity_data or {})
+    return prompt + get_mode_instructions(script_mode, commodity_data or {}, market_data)
 
 
 # ============================================================
