@@ -14,6 +14,10 @@ on:
         options:
           - video
           - short
+      generate_images:
+        description: "Generate 14 scene images"
+        type: boolean
+        default: true
       script_mode:
         description: "Choose a regular script or a Saturday/Sunday special"
         required: true
@@ -59,6 +63,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
           # Content type
+          SCRIPT_OUTPUT_PATH: ${{ runner.temp }}/market-script.txt
           CONTENT_TYPE: ${{ inputs.content_type || 'video' }}
           SCRIPT_MODE: ${{ inputs.script_mode || 'auto' }}
 
@@ -74,3 +79,19 @@ jobs:
           git commit -m "Add daily market post" || echo "No changes"
 
           git push
+
+      - name: Generate scene images
+        id: images
+        if: ${{ github.event_name == 'schedule' || inputs.generate_images }}
+        env:
+          GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+          CONTENT_TYPE: ${{ inputs.content_type || 'video' }}
+        run: python generate_images.py "$RUNNER_TEMP/market-script.txt" "$RUNNER_TEMP/scene-images" "$CONTENT_TYPE"
+
+      - name: Upload scene images
+        if: ${{ !cancelled() && (steps.images.outcome == 'success' || steps.images.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-script-images
+          path: ${{ runner.temp }}/scene-images/
+          if-no-files-found: ignore
