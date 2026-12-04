@@ -6,6 +6,16 @@
 
 The project brings together market information and financial headlines, then uses AI to prepare easy-to-read market updates. New posts are published to the website automatically through GitHub Actions.
 
+## Daily script schedule
+
+GitHub Actions generates a script every day at 4:16 PM India time:
+
+- Monday–Friday: regular daily Indian market script.
+- Saturday: weekly gold, silver, oil, and energy wrap.
+- Sunday: recap of the week and a next-week outlook.
+
+To change a weekend format, open **Actions → Daily Market Script → Run workflow**. The form has separate Saturday and Sunday choices; select **regular** for either day to use the regular market script instead. The defaults are Saturday **commodities** and Sunday **weekly recap**. The existing video/short choice remains available.
+
 ---
 
 ## ⚠️ Disclaimer
