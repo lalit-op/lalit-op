@@ -14,22 +14,15 @@ on:
         options:
           - video
           - short
-      saturday_mode:
-        description: "Saturday script format"
+      script_mode:
+        description: "Choose a regular script or a Saturday/Sunday special"
         required: true
-        default: "commodities"
+        default: "regular"
         type: choice
         options:
-          - commodities
           - regular
-      sunday_mode:
-        description: "Sunday script format"
-        required: true
-        default: "weekly"
-        type: choice
-        options:
-          - weekly
-          - regular
+          - saturday
+          - sunday
 
 jobs:
   market-news:
@@ -67,8 +60,7 @@ jobs:
 
           # Content type
           CONTENT_TYPE: ${{ inputs.content_type || 'video' }}
-          SATURDAY_MODE: ${{ inputs.saturday_mode || 'commodities' }}
-          SUNDAY_MODE: ${{ inputs.sunday_mode || 'weekly' }}
+          SCRIPT_MODE: ${{ inputs.script_mode || 'auto' }}
 
         run: python main.py
 
