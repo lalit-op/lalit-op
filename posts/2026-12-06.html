@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 6 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">6 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        <h2 class="tagline">Sunday — Weekly Recap and Outlook</h2>
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25698.900390625</dd></div>
+        <div><dt>Sensex</dt><dd>83796.9375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YOUTUBE VIDEO SCRIPT
+
+**Video Title:** Weekly Market Update — RBI Rate Hike, AI Sell-Off, Gold Surge &amp; Nifty Outlook  
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Conversational Hindi (with Standard English Financial Terms)  
+**Date of Recording:** 06 December 2026 (Sunday)  
+
+---
+
+### [00:00 - 01:15] SECTION 1: OPENING HOOK
+
+**[CAMERA ON HOST]**
+
+**Host:** Namaskar dosto! Welcome back to our channel. Aaj 6 December 2026 hai, Sunday ka din, aur pichhla hafta Indian stock market ke saath-saath global markets ke liye behad uthal-puthal bhara raha hai. 
+
+Agar aapne pichhle 5-6 dino me market ko dekha hai, to aapko samajh aa gaya hoga ki market me ek taraf jahan central banks ke bade decisions ka pressure hai, wahan doosri taraf global tech aur crypto markets me ek zordar halke fulke jhatke nahi, balki heavy sell-off dekhne ko mila hai.
+
+Pichhle hafte Reserve Bank of India (RBI) ne poore market ko hairan karte hue pichhle 4 saalo ka sabse bada — yani ek **50-basis points (0.50%) ka outsized interest rate hike** announce kar diya! Is faisle ke baad bond yields aur Indian Rupee me kya halchal hui, aur Nifty ne is jhatke ko kaise sambhala, is par hum vistaar se baat karenge.
+
+Lekin kahani yahan khatam nahi hoti. Global market me AI chip giant Nvidia ke shares me zordar giravat aayi hai. Company ke CEO Jensen Huang ko US Senate ke samne kadke sawalo ka samna karna pada, jahan unhone 138 baar keh diya — *&quot;I do not recall&quot;*. Doosri taraf, Bitcoin crasht ho kar $50,000 ke level ko test kar raha hai, jabki Gold yaani sone me ek shandar rally dekhi gayi hai aur COMEX Gold $3,783 ke par pahunch gaya hai!
+
+Kya 2027 me Nifty 28,500 tak pahunch sakta hai jaisa ki Goldman Sachs predict kar raha hai? Aur 7 December yaani kal se SEBI ke konse naye rules lagoo ho rahe hain? 
+
+Aaj ke is 18-minute ke detailed weekly review video me hum in sabhi sawalo ka factual analysis karenge. To video ko bina skip kiye ant tak zaroor dekhiye!
+
+---
+
+### [01:15 - 02:45] SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW
+
+**[GRAPHIC ON SCREEN: Weekly Market Summary Dashboard - Nifty 50: 25,698.90 | Sensex: 83,796.94]**
+
+**Host:** Sabse pehle baat karte hain pichhle hafte ke overall market performance ki. 
+
+Friday, 4 December 2026 ke trading session ke ant me, hamara benchmark index **Nifty 50** 25,698.90 ke level par band hua. Poore hafte ke dauran Nifty me **-0.72% ki weekly decline** yaani giravat dekhi gayi.
+
+Wahan doosri taraf, **BSE Sensex** 83,796.94 ke level par close hua, jisme poore hafte ke dauran **-0.63% ki weekly decline** darj ki gayi.
+
+Bhaley hi hafte ke ant me Friday ko market ne lower levels se halka rebound dikhaya, lekin weekly basis par dono major indices laal nishaan me band hue hain. Market me volatility aisi rahi ki ek taraf RBI ke rate hike ke bawajood equities ne resilience dikhayi, par global tech sell-off ne upside ko cap kar diya.
+
+Aaiye ab dono indices ke movement ko step-by-step samajhte hain.
+
+---
+
+### [02:45 - 04:15] SECTION 3: NIFTY 50 ANALYSIS
+
+**[GRAPHIC ON SCREEN: Nifty 50 Daily Closes (26 Nov - 04 Dec 2026)]**
+
+**Host:** Nifty 50 ke pichhle hafte ke daily closing data par nazar daalein to market ki poori movement saaf samajh aati hai:
+
+- **26 November 2026:** Nifty band hua tha **25,884.50** par.
+- **27 November 2026:** Halka correction dekha gaya aur index **25,607.20** par aaya.
+- **30 November 2026 (Monday):** Hafta shuru hote hi ek zordar bounce aaya aur Nifty ne pichhle hafte ka highest close **26,150.55** touch kiya.
+- **01 December 2026:** Profit booking ke saath Nifty **25,893.25** par slip hua.
+- **02 December 2026:** Index neeche aakar **25,670.00** par band hua.
+- **03 December 2026:** Consolidate hote hue **25,648.50** par aaya.
+- **04 December 2026 (Friday):** Friday ko halka recovery dikhate hue Nifty final close **25,698.90** par dene me kamyab raha.
+
+Overall, 30 November ke 26,150 ke peak se Nifty lagbhag 450 points neeche fisla hai, lekin 25,600-25,650 ki range me filhaal ek strong support base banata hua dikh raha hai.
+
+---
+
+### [04:15 - 05:30] SECTION 4: SENSEX ANALYSIS
+
+**[GRAPHIC ON SCREEN: BSE Sensex Daily Closes (26 Nov - 04 Dec 2026)]**
+
+**Host:** Ab aaiye dekhte hain BSE Sensex ka weekly trajectory kesa raha:
+
+- **26 November 2026:** Sensex 84,328.59 par closed tha.
+- **27 November 2026:** Lower levels par 83,339.26 par slip hua.
+- **30 November 2026:** Strong buying ke saath Sensex ne 85,000 ka psychological mark cross karke **85,021.02** ka weekly high touch kiya.
+- **01 December 2026:** Pullback dekha gaya aur closing 84,483.08 par hui.
+- **02 December 2026:** Market slide hua 83,630.69 tak.
+- **03 December 2026:** Sensex 83,367.37 par aaya.
+- **04 December 2026 (Friday):** Friday ko smart recovery ke saath Sensex **83,796.94** par final close hua.
+
+Weekly change me Sensex -0.63% down raha. Dono indices me 30 November ko peak banne ke baad hafte ke baaki dino me consolidation aur pressure dekhne ko mila.
+
+---
+
+### [05:30 - 08:00] SECTION 5: TOP IMPORTANT MARKET NEWS
+
+**[B-ROLL / GRAPHIC: Headlines of RBI Policy, Goldman Sachs Report, and SEBI Rules]**
+
+**Host:** Aaiye ab baat karte hain un top news headlines ki jinhone pichhle hafte domestic market ka direction tay kiya hai.
+
+#### 1. RBI's Outsized 50-bps Rate Hike
+Sabse badi khabar rahi RBI ki Monetary Policy Committee (MPC) ki meeting se. RBI ne surprise dete hue **50 basis points (0.50%) ka rate hike** kar diya hai. Pichhle 4 saalo me RBI dwara kiya gaya yeh pehla itna bada outsized rate hike hai. 
+- Is decision ka immediate impact dekha gaya Indian Bond market par, jahan initial reaction me bond prices gire aur yields me uchhal aaya.
+- Lekin US dollar ki majbooti ke bawajood, is outsized rate hike ne **Indian Rupee ko hold karne me madad ki**.
+- Ek aur bada decision yeh raha ki RBI ne **FPIs (Foreign Portfolio Investors) ke liye Corporate Debt Market ko khol diya hai**, jisse foreign capital inflow ko support mil sake.
+- Intraday volatility ke bawajood, stock market ne is hike ko kafi hadd tak absorb kiya aur Friday ko weekly gains recover kiye.
+
+#### 2. Goldman Sachs Forecast: Nifty at 28,500 by 2027
+Global brokerage firm Goldman Sachs ne Indian equities par ek optimistic report release ki hai. Goldman Sachs ka kehna hai ki corporate earnings growth me accelerate hone ki wajah se **2027 me Indian equities me ek bada rebound dekha ja sakta hai, aur Nifty 50 28,500 ke level tak pahunch sakta hai**. 
+
+#### 3. SEBI's New CAS &amp; F&amp;O Rules Effective Dec 7
+Regulatory front par, Securities and Exchange Board of India (SEBI) ke naye Consolidated Account Statement (CAS) aur Derivatives (F&amp;O) framework **7 December 2026 (Monday)** se lagu hone ja rahe hain. Isme F&amp;O trading hours, expiry-day settlement mechanism, aur investor disclosures par sakht guideline shamil hain, jo sabhi F&amp;O traders ko dhyan me rakhni chahiye.
+
+#### 4. Foreign Investors Tax Treaty Simplification
+Tax Department ne foreign investors (FPIs/FIIs) ke liye tax treaty benefits claim karne ke liye uniform aur clear procedures issue kiye hain, jisse administrative hurdles kam hone ki ummeed hai.
+
+---
+
+### [08:00 - 10:30] SECTION 6: SECTOR-WISE DISCUSSION &amp; COMMODITIES
+
+**[GRAPHIC ON SCREEN: Commodity Trends &amp; Defence Sector Charts]**
+
+**Host:** Aaiye ab nazar daalte hain alag-alag sectors aur commodity markets par jahan pichhle hafte zordar action dekha gaya.
+
+#### Gold &amp; Silver (Precious Metals Rally)
+Gold aur Silver me pichhle hafte global uncertainty ke karan zabardast तेजी rahi:
+- **COMEX Gold Futures:** 27 November ke $3,639.60 se badhakar 4 December ko **$3,783.30 per ounce** par pahunch gaye. Yeh poore hafte me **+3.95% ki weekly gain** hai!
+- **Domestic Impact:** Local markets me Kerala me gold rate jumps hokar ₹96,800 per sovereign tak pahunch gaya. MCX Gold ne day's low se ₹3,300 ki recovery dikhayi. However, gold price fall ke karan banks dwara LTV (Loan-to-Value) limits breach hone par gold loan borrowers se sudden margin payments mange jaane ki khabrein bhi samne aayi hain.
+- **Price Predictions:** Analysts me mixed views hain. UBS ne 2026 target cut karke ₹1.27 lakh/10g kiya hai par long-term bullish hai. FXEmpire ne ₹1.45 lakh/10g ki potential rally ki baat ki hai, jabki market experts 2027 tak MCX gold ₹1.50 lakh touch karega ya ₹1 lakh tak aayega, ispar debate kar rahe hain.
+- **COMEX Silver Futures:** Silver me **+5.83% ki weekly jump** dekhi gayi, jo $43.167 se badhakar **$45.683** par close hui, halanki MCX par silver me high volatility rahi.
+
+#### Energy Market (Crude Oil &amp; Natural Gas)
+- **Brent Crude Oil:** International benchmark Brent crude me pichhle hafte **-3.99% ki giravat** aayi, jo $95.44 se fisalkar **$91.63 per barrel** par a gaya.
+- **WTI Crude Oil:** WTI flat raha, +0.08% ki minor change ke saath **$83.15 per barrel** par close hua. 
+- **Saudi Arabia Action:** Crude prices me giravat ki ek mukhya wajah yeh rahi ki Saudi Arabia ne January 2027 ke liye Asia ke liye apne sabhi oil prices cut kar diye hain. Iske ilawa US me employment decline aur crude inventory build up ke karan oil par pressure raha.
+- **Natural Gas:** Seasonal demand surge ke bawajood Natural Gas range-bound raha aur **$3.584** (+2.66% weekly) par close hua.
+
+#### Defence Sector Outlook
+PhillipCapital ne Defence stocks par ek bullish note zari kiya hai. Direct top picks me **HAL (Hindustan Aeronautics Ltd), BEL (Bharat Electronics Ltd), BDL (Bharat Dynamics Ltd), aur GRSE (Garden Reach Shipbuilders)** shamil hain. Unke mutabiq, is sector ke kuch stocks me 57% tak ka upside potential hai.
+
+#### Midcap &amp; Smallcap Picks
+Axis Securities ne 7 mid aur small-cap stocks par bullish view diya hai jisme **LG Electronics** aur **Dr Lal PathLabs** shamil hain, jinme 31% tak ke upside target dekhe ja rahe hain.
+
+---
+
+### [10:30 - 12:45] SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS
+
+**[GRAPHIC ON SCREEN: Stock Spotlight: Jio Platforms, IREDA, ITC, Divi's Lab]**
+
+**Host:** Pichhle hafte corporate news flow kafi heavy raha. Aaiye dekhte hain un prominent companies ko jo headlines me chhayi hui thi:
+
+1. **Jio Platforms:** Bumper IPO ke baad Wall Street giants Goldman Sachs, JPMorgan, Jefferies aur Morgan Stanley ne Jio Platforms par Buy ratings initiate ki hain. Jefferies aur Morgan Stanley ne stock me IPO price se 25% tak ke upside targets diye hain.
+2. **IREDA (Indian Renewable Energy Development Agency):** IREDA ke Board ne Qualified Institutional Placement (QIP) ke zariye **₹2,994 crore ka fundraise** approve kar diya hai.
+3. **ITC:** FMCG giant ITC premium tea brand **Vahdam ko ₹1,200 crore me acquire** karne ke liye advanced talks me hai.
+4. **Shalimar Paints:** Shalimar Paints ko Infra.Market ke saath merger ke liye stock exchanges se share-swap arrangement ki approval mil gayi hai.
+5. **Divi’s Laboratories:** Divi's Lab ke share ne 52-week high touch kiya hai. Is stock me pichhle ek mahine me **27% tak ka rally** dekha gaya hai.
+6. **High Dividend Yield Stocks:** High dividend dhoondhne wale investors ke liye Coal India, Infosys, ONGC, aur Vedanta jaise stocks news me rahe, jinme 4% se 7% tak ki attractive dividend yields mil rahi hain.
+7. **Real Estate Developments:** 
+   - Puravankara ne Bengaluru me naye housing project se ₹650 crore revenue eye kiya hai.
+   - Sattva Group ne Hyderabad luxury housing project se ₹900 crore revenue ka target rakha hai.
+8. **Momentum Stocks:** Shree Renuka Sugars ke shares me Friday ko 7% aur weekly basis par 10% ki tezi rahi.
+
+---
+
+### [12:45 - 14:45] SECTION 8: GLOBAL MARKET IMPACT &amp; TECH/CRYPTO CRISIS
+
+**[B-ROLL / GRAPHIC: US Senate Hearing Jensen Huang, Bitcoin Crash Chart]**
+
+**Host:** Ab aate hain hafte ki sabse badi international news par, jisne global sentiment ko hilakar rakh diya.
+
+#### 1. Jensen Huang &amp; Nvidia Grillings (US Senate Probe)
+AI boom ki poster child company Nvidia aur uske CEO Jensen Huang ke liye pichhle kuch din behad kathin rahe:
+- US Senators ne Jensen Huang ko chip smuggling aur national security questions par grilled kiya. 
+- Congressional probe ke dauran Jensen Huang ne **122 se 138 baar &quot;I do not recall&quot; ya &quot;I don't know&quot;** ke jawab diye, jisse unki memory lapses par severe sawal uth rahe hain.
+- Reports ke mutabiq, Jensen Huang ka Nvidia stake **$52.5 million se shrink hua hai**, jisme 345,748 shares unaccounted hain. 
+- Ab **10 December 2026** ko Jensen Huang ko US House Intelligence Committee ke samne dubara pesh hona hai.
+- Is controversy ke karan Nvidia, AMD, Broadcom, aur Intel ke shares me **14% tak ki bhari giravat** dekhi gayi hai, jisne overall US tech market ko drag kiya.
+
+#### 2. Crypto Meltdown &amp; Quantum Computing Fears
+Crypto market me ek bada crash dekha gaya:
+- **Bitcoin Crash:** Bitcoin crash hokar **$50,000 ke level ko test** kar raha hai aur sub-$52,000 par trade kar raha hai. Overall crypto market capitalization **$2 trillion ke neeche** fisal chuka hai.
+- **Quantum Fear:** Market drop ki mukhya wajah AI breakthroughs ke baad **&quot;Post-Quantum Cryptography&quot;** ke khatre hain. Investors ko darr hai ki future quantum computers current encryption ko crack kar sakte hain. Is sell-off ne Wall Street ke crypto buyers ke liye $35 billion ka hangover create kar diya hai.
+
+#### 3. US Fed Interest Rate Outlook &amp; Wall Street Shift
+- US me weak jobs report aane ke baad Dollar Index slip hua, lekin US Federal Reserve dwara **next week rate hike** hone ki sambhavna hai, jiske baad 2027 me do aur rate hikes dekhe ja sakte hain.
+- **Wall Street 23/5 Trading:** 6 December se Wall Street ke 5 US exchanges par 23-hour trading shift shuru ho rahi hai, jisse 24-hour global market exposure badhega.
+- Other Global Headlines: **Anthropic (Claude chatbot maker)** Nasdaq-100 index ko join karne ja raha hai. US SEC ne microcap IPO charges settlement ke liye Nasdaq par $8 million ka fine lagaya hai.
+
+---
+
+### [14:45 - 16:00] SECTION 9: FII / DII DISCUSSION &amp; FOREIGN INVESTMENTS
+
+**[GRAPHIC ON SCREEN: FII / DII Trends &amp; Foreign Policy Updates]**
+
+**Host:** Aaiye ab baat karte hain Institutional Money Flows yani FIIs aur DIIs ki position par.
+
+*(Note: Data availability statement: Provided daily updates me exact daily cash net FII/DII purchase figures available nahi hain, lekin available news headlines ke aadhar par trends bilkul clear hain).*
+
+#### FII Stake Reductions in Midcaps
+Headlines ke mutabiq, Foreign Institutional Investors (FIIs) ne pichhle **4 consecutive quarters se 19 midcap stocks me apni stake ghatayi (pare)** hai. Is FII selling ki wajah se in 19 midcap shares me ek saal ke andar **52% tak ka heavy crash** dekha gaya hai.
+
+#### Tax Rules &amp; Debt Market Opening
+FIIs ke outflow ko counter karne aur foreign capital ko attract karne ke liye do bade steps liye gaye hain:
+1. RBI ne FPIs ke liye **Corporate Debt Market ke dwar khol diye hain**.
+2. Income Tax Department ne foreign investors ke liye **Tax Treaty Benefits claim karne ki procedure ko uniform aur transparent** bana diya hai.
+
+Iske ilawa, famous global investor **Chris Wood** ne apne India portfolio me shake-up (badlav) kiya hai, jisme unhone apne top 10 stocks ki weightage ko re-align kiya hai.
+
+---
+
+### [16:00 - 17:15] SECTION 10: CORPORATE DEVELOPMENTS &amp; OTHER HEADLINES
+
+**[GRAPHIC ON SCREEN: Corporate News Highlights]**
+
+**Host:** Kuch aur important corporate aur startup announcements par nazar daal lete hain:
+
+- **Flipkart ESOP Liquidity:** Walmart ne Flipkart employees ko unke vested ESOPs ka 5% se 8% tak cash out karne ki anumati di hai at **₹713.40 per option**.
+- **Razorpay IPO Prep:** Fintech company Razorpay IPO ki taraf badh rahi hai aur unhone Airtel Payments Bank ke saath milkar **'UPI Switch'** launch kiya hai.
+- **Geojit Financial Services:** Geojit ne Non-Resident Indians (NRIs) ke liye digital account opening facility shuru ki hai.
+- **SpiceJet Crisis:** Council of Tourism and Investors (CTI) ne passengers ke paise protect karne ke liye SpiceJet ke liye **escrow account** aur full refunds ki 5 key demands rakhi hain.
+- **Tata Sons Controversy:** Finance Minister Nirmala Sitharaman ne Parsi elders se appeal ki hai ki Tata Sons ke prolonged internal dispute ko jaldi resolve karein, kyunki yeh feud brand image ko hurt kar sakta hai.
+- **Financial Performance:** Content creator Kusha Kapila ke innerwear brand 'Underneat' ne FY26 me **₹80 crore revenue par ₹1.3 crore profit** report kiya hai.
+- **Tech Layoffs:** California me LinkedIn aur Cisco dwara WARN filings ke mutabiq 252 employees ki chhantni (layoffs) ki ja rahi hai.
+
+---
+
+### [17:15 - 18:30] SECTION 11: IMPORTANT FACTORS FOR NEXT TRADING SESSION &amp; WATCHLIST
+
+**[GRAPHIC ON SCREEN: Next Week Watchlist &amp; Known Catalysts (Dec 7-11, 2026)]**
+
+**Host:** Aane wale trading week (7 December se 11 December 2026) me market ke liye konse catalysts aur events sabse crucial hone wale hain? Aaiye unhe dekhein:
+
+#### Confirmed Catalysts &amp; Events:
+1. **SEBI Rules Kick-in (Dec 7):** SEBI ke naye CAS rules aur F&amp;O framework (trading hours &amp; expiry settlement) Monday, 7 December se lagu ho rahe hain. Iska F&amp;O volumes par impact zaroor monitor karein.
+2. **US Fed Rate Decision (Next Week):** Next week US Fed ki interest rate meeting par poore global market ki naye rate hikes ke indication par nazar rahegi.
+3. **Jensen Huang Senate/House Hearing (Dec 10):** Nvidia CEO Jensen Huang ki 10 December ko US House Intelligence Committee ke samne hone wali hearing US tech stocks aur Indian IT sector ke sentiment ko affect kar sakti hai.
+4. **Corporate Actions Record Dates (Dec 7-11):** Next week Patanjali Foods, JOJO, aur CKK Retail jaise stocks ke dividend, stock split, ya bonus issue ki record dates hain.
+
+#### Uncertainty Factors to Watch:
+- Kya Bitcoin $50,000 ke support ko hold kar payega ya sell-off further gold aur safe-haven assets me capital shift karega?
+- Brent Crude $91.63 par hai, kya Saudi price cut se Indian OMCs (Oil Marketing Companies) ko relief milega?
+
+---
+
+### [18:30 - 19:30] SECTION 12: EDUCATIONAL MARKET LESSON
+
+**[GRAPHIC ON SCREEN: Educational Slide - Managing Risk in Rate Hike &amp; Tech Volatility Cycles]**
+
+**Host:** Aaiye ab aate hain hamare aaj ke **Educational Market Lesson** par.
+
+Aaj ka lesson hai: **&quot;Central Bank Rate Hikes aur Global Tech Sell-offs ke dauran Portfolio Risk kaise manage karein?&quot;**
+
+Jab RBI ya US Fed jaise central banks interest rates ko **out-sized manner (jaise 50 bps)** me badhate hain, to iska matlab hota hai ki economy me liquidity ko tight kiya ja raha hai. Iska teen jagah direct impact hota hai:
+
+1. **Borrowing Cost Badhna:** Capital-intensive companies aur high-debt firms ka interest cost badh jata hai, jisse unka profit margin dabta hai. Isiliye debt-heavy stocks se aise waqt door rehna chahiye.
+2. **Valuation Compression in High-PE Stocks:** Jab interest rates badhte hain, to high-valuation tech/growth stocks (jaise Nvidia ya AI sector) ke Future Cash Flows ki Present Value kam ho jati hai. Isiliye tech sector me PE multiple contraction dekhne ko milta hai.
+3. **Asset Allocation (Gold &amp; Debt vs Equities):** Jaisa ki humne dekha, market uncertainty me Gold ek safe-haven asset ki tarah emerge hota hai (COMEX Gold +3.95% is hafte). Aise phase me ek intelligent investor direct equity speculative bets kam karke **Dividend Yielding Stocks (jaise Coal India, Infosys, ONGC)** aur **Precious Metals** me portfolio ko diversify karta hai.
+
+---
+
+### [19:30 - 20:00] SECTION 13: CONCLUSION &amp; DISCLAIMER
+
+**[CAMERA ON HOST]**
+
+**Host:** To dosto, yeh tha 06 December 2026 tak ka poora weekly market recap aur aane wale hafte ka complete analysis. 
+
+Nifty filhaal 25,698 par hai, aur ek taraf RBI ke rate hikes aur global tech volatility ka pressure hai, to doosri taraf 2027 ke liye long-term bullish projections bhi samne hain. Aise volatile market me bina proper stop-loss aur thorough research ke trading karne se bachein.
+
+Agar aapko yeh video informative aur factual laga, to video ko **LIKE** zaroor karein, channel ko **SUBSCRIBE** karein, aur apne investor dosto ke saath **SHARE** karein. Aapka koi sawal ho to comments me zaroor poochein!
+
+**Financial Disclaimer:**
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+Milte hain agle video me. Tab tak ke liye Happy Investing aur Jai Hind!
+
+---
+
+# METADATA &amp; ADDITIONAL REQUIREMENTS
+
+### SEO TITLE:
+Nifty &amp; Sensex Weekly Analysis | RBI 50 bps Rate Hike Impact | Nvidia &amp; Bitcoin Crash | Gold Rally Update | Stock Market Today Hindi
+
+### THUMBNAIL TEXT:
+- RBI 50 Bps Hike! 🚨
+- Market Crash or Bounce? 📈📉
+- Nvidia &amp; Bitcoin Meltdown!
+- Nifty 28,500 Target?
+
+### VIDEO DESCRIPTION:
+Welcome to our weekly stock market recap for Sunday, 06 December 2026. In this video, we analyze the complete Indian and global market dynamics following the Reserve Bank of India’s (RBI) outsized 50-bps interest rate hike. 
+
+Key Highlights Covered:
+- Nifty 50 (25,698.90) &amp; Sensex (83,796.94) Weekly Performance
+- RBI MPC Policy Outcome: 50 bps Hike &amp; Corporate Debt Opening for FPIs
+- Goldman Sachs Forecast: Nifty 50 at 28,500 by 2027
+- Global Tech &amp; AI Meltdown: Nvidia CEO Jensen Huang Senate Hearing &amp; $52.5M Stake Shrink
+- Bitcoin Crash towards $50,000 &amp; Quantum Cryptography Concerns
+- Commodities Surge: Gold Futures at $3,783, Kerala Gold at ₹96,800, Brent Crude at $91.63
+- Corporate Buzz: Jio Platforms Upgrades, IREDA ₹2,994 Cr QIP, ITC Vahdam Acquisition Talks
+- SEBI New CAS &amp; F&amp;O Rules starting December 7, 2026
+- Educational Lesson: Risk Management during Rate Hike Cycles
+
+DISCLAIMER:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+### HASHTAGS:
+#StockMarketHindi #Nifty50 #Sensex #RBIRateHike #Nvidia #BitcoinCrash #GoldPriceToday #SEBIRules #InvestingForBeginners #ShareMarketNews
+
+### PINNED COMMENT:
+&quot;📌 **Important Disclaimer &amp; Timestamps Below!**  
+Is video me discuss kiye gaye sabhi facts aur levels Market Data (as of 06 Dec 2026) par aadharit hain. Kisi bhi stock me buying ya selling decision lene se pehle apne financial advisor se consult zaroor karein.
+
+Aapka is hafte market par kya view hai? Kya Nifty yahan se rebound karega? Comment karke zaroor batayein! 👇&quot;
+
+### CHAPTER TIMESTAMPS:
+00:00 - Opening Hook &amp; Market Intro  
+01:15 - Weekly Market Summary (06 Dec 2026)  
+02:45 - Nifty 50 Technical &amp; Price Breakdown  
+04:15 - Sensex Analysis &amp; Range  
+05:30 - RBI 50-Bps Rate Hike &amp; SEBI New Rules (Dec 7)  
+08:00 - Sector Discussion: Gold Surge, Crude Drop &amp; Defence  
+10:30 - Company News: Jio Platforms, IREDA, ITC, Divi's Lab  
+12:45 - Global Market Crisis: Nvidia Senate Grill &amp; Bitcoin $50K Crash  
+14:45 - FII/DII Trends &amp; Midcap Stake Reduction  
+16:00 - Corporate Updates: Flipkart ESOP, Razorpay, Tata Sons  
+17:15 - Next-Week Watchlist &amp; Key Catalysts (Dec 7-11)  
+18:30 - Educational Market Lesson: Rate Hike Risk Management  
+19:30 - Conclusion &amp; Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
