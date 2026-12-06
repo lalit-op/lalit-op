@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 7 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">7 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25698.900390625</dd></div>
+        <div><dt>Sensex</dt><dd>83796.9375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**यूट्यूब वीडियो स्क्रिप्ट: भारतीय शेयर बाजार दैनिक विश्लेषण**
+**दिनांक:** 07 दिसंबर 2026  
+**अनुमानित समय:** 18-20 मिनट  
+**भाषा:** हिंदी (संवादात्मक और व्यावसायिक)  
+
+---
+
+### **[00:00 - 01:30] 1. OPENING HOOK (प्रारंभिक आकर्षण)**
+
+**होस्ट:**  
+&quot;नमस्कार दोस्तों! 'फाइनेंस और स्टॉक मार्केट अपडेट्स' के एक बेहद खास और जरूरी एपिसोड में आप सभी का स्वागत है। आज है **07 दिसंबर 2026**। 
+
+आज का दिन भारतीय शेयर बाजार के लिए कई मायनों में ऐतिहासिक और अत्यंत महत्वपूर्ण साबित हो रहा है। एक तरफ बाजार में निफ्टी और सेंसेक्स एक नए मोड़ पर खड़े हैं, वहीं दूसरी तरफ आज 7 दिसंबर से भारतीय प्रतिभूति और विनिमय बोर्ड यानी **SEBI** के कई नए नियम लागू हो चुके हैं। ये नियम आपके डिमैट अकाउंट, F&amp;O ट्रेडिंग अवधियों और कंसोलिडेटेड अकाउंट स्टेटमेंट (CAS) को पूरी तरह बदलने वाले हैं।
+
+इतना ही नहीं, जहां अंतरराष्ट्रीय ब्रोकरेज फर्म **Goldman Sachs** ने 2027 तक निफ्टी के 28,500 के स्तर तक पहुंचने की एक बहुत ही तेजी भरी (Bullish) भविष्यवाणी की है, वहीं वैश्विक मोर्चे पर यूएस फेड (US Fed) की आगामी ब्याज दरों की घोषणा से पहले क्रिप्टो मार्केट में हाहाकार मचा हुआ है। बिटकॉइन 3 साल के निचले स्तर, यानी $42,000 के भी नीचे चला गया है। 
+
+घरेलू मोर्चे पर, **SpiceJet** के Q4 के नतीजों ने निवेशकों की चिंता बढ़ा दी है, जहां नेट लॉस बढ़कर ₹705 करोड़ हो गया है और ऑडिटर्स ने कंपनी के भविष्य पर सवाल खड़े कर दिए हैं। वहीं **IREDA** ने ₹2,994 करोड़ के QIP फंडरेज को मंजूरी दे दी है।
+
+आज के इस 20 मिनट के डिटेल्ड वीडियो में हम निफ्टी, सेंसेक्स, सेबी के नए नियमों, ग्लोबल मार्केट के सेंटीमेंट्स, एक्सपर्ट रिकमेंडेशंस और टॉप स्टॉक्स का पूरा कच्चा-चिट्ठा खोलेंगे। इसलिए इस वीडियो को बिना स्किप किए अंत तक जरूर देखें! अगर आप चैनल पर नए हैं, तो सब्सक्राइब बटन दबाएं और बेल आइकॉन को क्लिक करना न भूलें।&quot;
+
+---
+
+### **[01:30 - 03:00] 2. TODAY'S INDIAN STOCK MARKET OVERVIEW (भारतीय शेयर बाजार का आज का हाल)**
+
+**होस्ट:**  
+&quot;चलिए दोस्तों, सबसे पहले आज 07 दिसंबर 2026 के भारतीय शेयर बाजार के मुख्य आंकड़ों और मौजूदा स्थिति पर नजर डालते हैं।
+
+आज के कारोबार में भारतीय बेंचमार्क इंडेक्स एक सीमित दायरे से लेकर संभलने की कोशिश करते हुए नजर आ रहे हैं। 
+- **Nifty 50** का मौजूदा स्तर **25,698.90** पर बना हुआ है। 
+- वहीं, **BSE Sensex** इस समय **83,796.94** के स्तर पर कारोबार कर रहा है।
+
+बाजार में हाल ही में रिज़र्व बैंक ऑफ इंडिया (RBI) द्वारा की गई ब्याज दर बढ़ोतरी के फैसले के बाद से बॉन्ड मार्केट और इक्विटी मार्केट में नए सिरे से री-एलाइनमेंट देखा जा रहा है। आरबीआई ने न केवल ब्याज दरों में अप्रत्याशित कदम उठाया है, बल्कि कॉरपोरेट डेट मार्केट को विदेशी पोर्टफोलियो निवेशकों (FPIs) के लिए खोल दिया है, जिससे भारतीय रुपये को अमेरिकी डॉलर के मुकाबले मजबूती मिली है।
+
+आज बाजार की नजर पूरी तरह से सेबी के नए मार्केट फ्रेमवर्क लागू होने पर और इस हफ्ते के अंत में होने वाली यूएस फेडरल रिजर्व की बैठक पर टिकी हुई है। यही वजह है कि व्यापारी आज के सेशन में बेहद सतर्कता के साथ पोजीशन बना रहे हैं।&quot;
+
+---
+
+### **[03:00 - 04:30] 3. NIFTY 50 ANALYSIS (निफ्टी 50 का विश्लेषण)**
+
+**होस्ट:**  
+&quot;अब बात करते हैं **Nifty 50** के विस्तृत तकनीकी और मौलिक विश्लेषण की। 
+
+निफ्टी इस समय **25,698.90** के आसपास ट्रेड कर रहा है। हालिया उतार-चढ़ाव के बावजूद, मध्यम से लंबी अवधि के दृष्टिकोण से बड़े ग्लोबल इंस्टीट्यूशंस का रुख भारत को लेकर काफी सकारात्मक है।
+
+हाल ही में आई **Goldman Sachs** की एक प्रमुख रिपोर्ट के अनुसार, 2027 में भारतीय इक्विटी बाजार में एक बड़ा रिबाउंड देखने को मिल सकता है। गोलमैन सैक्स ने अनुमान जताया है कि कंपनियों की अर्निंग्स ग्रोथ में आ रही तेजी (Accelerating Earnings Growth) के बल पर **Nifty 50 वर्ष 2027 तक 28,500 के स्तर** को छू सकता है।
+
+हालांकि, शॉर्ट-टर्म में निफ्टी के लिए 25,500 का स्तर एक मजबूत सपोर्ट जोन का काम कर रहा है, जबकि ऊपरी स्तरों पर 25,850 और 26,000 का स्तर एक कड़ा रेजिस्टेंस बना हुआ है। यदि निफ्टी 25,850 के ऊपर मजबूती से टिकता है, तो ही नई तेजी की उम्मीद की जा सकती है। 
+
+लेकिन ध्यान रहे, F&amp;O मार्केट में आज से लागू हुए नए सेटलमेंट और ट्रेडिंग टाइमिंग रूल्स के कारण इंट्राडे वोलेटिलिटी में बदलाव देखने को मिल सकता है।&quot;
+
+---
+
+### **[04:30 - 06:00] 4. SENSEX ANALYSIS (सेंसेक्स का विश्लेषण)**
+
+**होस्ट:**  
+&quot;आइए अब रुख करते हैं **BSE Sensex** का। सेंसेक्स **83,796.94** के स्तर पर बना हुआ है। 
+
+सेंसेक्स के 30 शेयरों वाले बास्केट में आज मिला-जुला रुझान देखने को मिल रहा है। जहां बैंकिंग और आईटी हैवीवेट्स बाजार को संभालने का प्रयास कर रहे हैं, वहीं ग्लोबल अनिश्चितताओं और एआई-संबंधित चिंताओं के कारण टेक आधारित सेंटिमेंट पर दबाव देखा जा रहा है।
+
+सेंसेक्स में शामिल प्रमुख स्टॉक्स जैसे **HDFC Bank**, **Axis Bank**, और हाल ही में लिस्ट हुई **Jio Platforms** में वॉल्यूम आधारित एक्शन दिखाई दे रहा है। जियो प्लेटफॉर्म्स के बम्पर आईपीओ के बाद Wall Street दिग्गज जैसे Goldman Sachs और JPMorgan इसमें आगे और तेजी की संभावना देख रहे हैं और स्टॉक अपने आईपीओ प्राइस से लगभग 25% ऊपर कारोबार कर रहा है।
+
+सेंसेक्स के लिए 83,200 का स्तर एक बहुत ही महत्वपूर्ण बेस या सपोर्ट का काम कर रहा है, जबकि 84,200 के पार जाना एक नए बुलिश चरण की शुरुआत कर सकता है।&quot;
+
+---
+
+### **[06:00 - 09:00] 5. TOP IMPORTANT MARKET NEWS (आज की सबसे महत्वपूर्ण बाजार खबरें)**
+
+**होस्ट:**  
+&quot;दोस्तों, अब आते हैं आज के दिन की उन 6 सबसे बड़ी खबरों पर, जो सीधे आपके पोर्टफोलियो और ट्रेडिंग रणनीतियों को प्रभावित कर रही हैं:
+
+**1. SEBI के नए नियम आज (7 दिसंबर) से लागू:**
+SEBI का नया संशोधित फ्रेमवर्क आज से लागू हो गया है। इसमें कंसोलिडेटेड अकाउंट स्टेटमेंट (CAS), F&amp;O ट्रेडिंग आवर्स, और एक्सपायरी-डे सेटलमेंट की प्रक्रिया में बदलाव शामिल हैं। F&amp;O ट्रेडर्स को सलाह दी जाती है कि वे मार्जिन और सेटलमेंट की नई समय-सीमाओं को अच्छी तरह समझ लें।
+
+**2. Goldman Sachs का Nifty पर बड़ा टारगेट:**
+वैश्विक निवेश बैंक Goldman Sachs ने कहा है कि भारत में अर्निंग्स ग्रोथ तेज होने के साथ 2027 में भारतीय शेयर बाजार में बड़ा रिबाउंड होगा और Nifty 50 28,500 के लेवल तक पहुंच सकता है।
+
+**3. SpiceJet के Q4 नतीजे और ऑडिटर्स का संशय:**
+स्पाइसजेट (SpiceJet) ने अपने Q4 के नतीजे घोषित कर दिए हैं, जिसमें उसका शुद्ध घाटा बढ़कर ₹705 करोड़ हो गया है। पूरे FY26 के लिए एयरलाइन का कुल घाटा ₹1,843 करोड़ रहा है। मैनेजिंग डायरेक्टर अजय सिंह का कहना है कि फंड जुटाने की योजना से एयरलाइन स्थिर होगी, लेकिन ऑडिटर्स ने एयरलाइन के अस्तित्व और सर्वाइवल पर गंभीर सवाल खड़े किए हैं।
+
+**4. IREDA का ₹2,994 करोड़ का QIP प्लान:**
+सरकारी नवीकरणीय ऊर्जा कंपनी IREDA (Indian Renewable Energy Development Agency) के बोर्ड ने Qualified Institutional Placement (QIP) के जरिए ₹2,994 करोड़ रुपये तक जुटाने की मंजूरी दे दी है।
+
+**5. Crypto Crash और Bitcoin में भारी गिरावट:**
+बिटकॉइन में भयानक गिरावट आई है और यह $42,000 के नीचे चला गया है, जो 3 वर्षों का इसका सबसे निचला स्तर है। एआई-ड्रिवेन एन्क्रिप्शन (AI-driven encryption fears) के खतरों और क्वांटम कंप्यूटिंग चिंताओं के कारण क्रिप्टो निवेशकों में हड़कंप है।
+
+**6. Wall Street का 23-घंटे (23/5) ट्रेडिंग शिफ्ट:**
+अमेरिका का वॉल स्ट्रीट बाजार अब हफ्ते में 5 दिन और दिन में 23 घंटे ट्रेडिंग फ्रेमवर्क की ओर बढ़ रहा है। 5 अमेरिकी एक्सचेंज इस नए टाइमिंग मॉडल को अपना रहे हैं, जिसका असर वैश्विक तरलता (Global Liquidity) पर देखने को मिलेगा।&quot;
+
+---
+
+### **[09:00 - 11:30] 6. SECTOR-WISE DISCUSSION (सेक्टर अनुसार चर्चा)**
+
+**होस्ट:**  
+&quot;चलिए अब अलग-अलग सेक्टर्स के प्रदर्शन और उनमें बन रहे अवसरों पर नजर डालते हैं:
+
+**A. टेलीकॉम एवं टेक्नोलॉजी सेक्टर (Telecom &amp; Tech):**
+- **Bharti Airtel:** Axis Securities ने भारती एयरटेल को अपनी लार्जकैप पिक में शामिल किया है और इसमें 23% तक की तेजी का अनुमान जताया है।
+- **Jio Platforms:** आईपीओ के बाद Jefferies और Morgan Stanley जैसे ग्लोबल ब्रोकरेज इस शेयर पर 'Buy' की रेटिंग दे रहे हैं।
+- **IT Sector:** Narayana Murthy ने भारतीय आईटी इंडस्ट्री को सलाह दी है कि वे AI को जॉब खत्म करने वाले के बजाय जॉब क्रिएटर में बदलें। वहीं Infosys और TCS में लाभांश (Dividend) निवेशकों का रुझान बना हुआ है।
+
+**B. फार्मा और हेल्थकेयर (Pharma &amp; Healthcare):**
+- **Divi's Laboratories:** यह स्टॉक 52-वीक हाई पर पहुंच गया है और पिछले एक महीने में इसमें 27% की शानदार रैली देखने को मिली है।
+- Axis Securities ने **Dr. Lal PathLabs** और **LG Electronics** जैसे मिडकैप स्टॉक्स में 31% तक की तेजी की संभावना जताई है।
+
+**C. एनर्जी, कमोडिटी और पीएसयू (Energy &amp; PSU):**
+- **Coal India और ONGC:** ये दोनों स्टॉक्स भारत में सबसे ज्यादा डिविडेंड यील्ड (Dividend Yield) देने वाले शेयरों की सूची में टॉप पर बने हुए हैं।
+- **Saudi Aramco / Crude Oil:** साउदी अरब ने जनवरी 2027 के लिए एशिया के लिए अपनी तेल की सभी कीमतें घटा दी हैं। नेचुरल गैस की कीमतें मौसमी मांग के बावजूद एक सीमित दायरे (Range-bound) में बनी हुई हैं।
+
+**D. रियल एस्टेट और ऑटो (Real Estate &amp; Auto):**
+- **Puravankara:** बेंगलुरु में अपने नए हाउसिंग प्रोजेक्ट से कंपनी ₹650 करोड़ के राजस्व की उम्मीद कर रही है।
+- **Sattva Group:** हैदराबाद में अपने लग्जरी प्रोजेक्ट से ₹900 करोड़ के रेवेन्यू का लक्ष्य रख रहा है।
+- Anand Rathi के एक्सपर्ट गणेश डोंगरे ने रियल एस्टेट सेक्टर से **DLF** को खरीदने की सिफारिश की है।&quot;
+
+---
+
+### **[11:30 - 13:30] 7. IMPORTANT COMPANIES MENTIONED IN THE NEWS (खबरों में रहे प्रमुख शेयर्स)**
+
+**होस्ट:**  
+&quot;आइए अब उन विशेष कंपनियों पर बात करते हैं जो आज की ताजा खबरों के कारण सुर्खियां बटोर रही हैं:
+
+1. **Adani Ports:** 
+अडानी पोर्ट्स ने करंजा टर्मिनल (Karanja Terminal) का ₹682 करोड़ में अधिग्रहण किया है। कंपनी की योजना अगले एक दशक में इस टर्मिनल में ₹2,000 करोड़ का अतिरिक्त निवेश करने की है।
+
+2. **Tata Sons:** 
+मीडिया रिपोर्ट्स के अनुसार, टाटा संस अगस्त 2027 तक अपने बहुप्रतीक्षित आईपीओ (IPO) की तैयारी कर रही है। हालांकि, टाटा ट्रस्ट्स के आंतरिक मतभेदों के कारण इस लिस्टिंग प्रक्रिया में कुछ देरी हो सकती है।
+
+3. **Brainbees Solutions (FirstCry):** 
+फर्स्टक्राई की पैरेंट कंपनी Brainbees Solutions ने घोषणा की है कि उसकी सहयोगी स्वरा बेबी प्रोडक्ट्स (Swara Baby Products) के IPO का आकार ₹800 करोड़ से घटाकर ₹631 करोड़ कर दिया गया है।
+
+4. **Penny Stocks Alert:** 
+पेनी स्टॉक्स में बहुत भारी जोखिम देखा जा रहा है। आंकड़े बताते हैं कि **Empower India** उन 4 पेनी स्टॉक्स में शामिल है जो पिछले 6 महीनों में 71% तक टूट चुके हैं। इसलिए पेनी स्टॉक्स में बिना पूरी रिसर्च के पैसा लगाने से बचें।&quot;
+
+---
+
+### **[13:30 - 15:00] 8. GLOBAL MARKET IMPACT (वैश्विक बाजारों का असर)**
+
+**होस्ट:**  
+&quot;अंतरराष्ट्रीय बाजारों में हो रही हलचलों का सीधा असर हमारे घरेलू बाजार पर पड़ रहा है। आइए वैश्विक परिदृश्य को समझें:
+
+- **US Fed Meeting &amp; Rate Cut/Hike Outlook:** 
+अगले हफ्ते अमेरिकी फेडरल रिजर्व की बैठक होने वाली है। बाजार में ऐसी उम्मीदें हैं कि फेड ब्याज दरों में बढ़ोतरी या यथास्थिति पर कड़ा फैसला ले सकता है, जिससे वॉल स्ट्रीट में एक नाजुक रिबाउंड टेस्ट हो रहा है।
+
+- **AI Worries &amp; Tech Stocks:** 
+Nvidia के सीईओ Jensen Huang से अमेरिकी सीनेटरों ने चिप स्मगलिंग और एआई सेफ्टी से जुड़े कड़े सवाल पूछे, जिसके बाद टेक शेयरों में घबराहट देखी गई। हालांकि, **Anthropic** को Nasdaq-100 में शामिल किया जा रहा है और **IBM** के शेयरों में एन्क्रिप्शन चिंताओं के बीच बढ़त दर्ज की गई है।
+
+- **Gold and Bullion Market:** 
+सोने और चांदी की कीमतों में निचले स्तरों से सुधार देखा गया है। MCX पर सोने की कीमतें फिर से संभली हैं। लेकिन सोने की कीमतों में हालिया गिरावट के कारण बैंकों ने गोल्ड लोन उधारकर्ताओं से अतिरिक्त मार्जिन की मांग की है क्योंकि LTV (Loan-to-Value) सीमाएं पार हो गई थीं। UBS ने 2026 के लिए सोने का टारगेट घटाकर ₹1.27 लाख/10 ग्राम किया है, लेकिन लंबी अवधि के लिए दृष्टिकोण अभी भी बुलिश रखा है।&quot;
+
+---
+
+### **[15:00 - 16:00] 9. FII / DII DISCUSSION (FII और DII गतिविधियों की समीक्षा)**
+
+**होस्ट:**  
+&quot;अब बात करते हैं विदेशी संस्थागत निवेशकों (FIIs) और घरेलू संस्थागत निवेशकों (DIIs) के रुख की।
+
+*नोट: आज 07 दिसंबर के लिए FII और DII के विशिष्ट नेट खरीद/बिक्री के दैनिक आंकड़े रिपोर्ट उपलब्ध न होने के कारण शामिल नहीं हैं।*
+
+हालांकि, ट्रेंड के नजरिए से देखें तो हाल ही में जारी रिपोर्टों से पता चलता है कि FIIs ने लगातार 4 तिमाहियों से 19 मिडकैप स्टॉक्स में अपनी हिस्सेदारी घटाई है, जिसके कारण उन शेयर्स में एक साल के भीतर 52% तक की बड़ी गिरावट आई है।
+
+दूसरी ओर, भारत के आयकर विभाग (Tax Dept) ने विदेशी निवेशकों के लिए टैक्स ट्रीटी के लाभों का दावा करने की प्रक्रियाओं को पूरी तरह पारदर्शी और आसान बना दिया है। साथ ही RBI द्वारा कॉर्पोरेट डेट मार्केट को FPIs के लिए खोलने के फैसले से लंबी अवधि में विदेशी पूंजी का प्रवाह भारत में सुधरने की पूरी उम्मीद है। प्रख्यात निवेशक Chris Wood ने भी अपने इंडिया पोर्टफोलियो में फेरबदल किया है।&quot;
+
+---
+
+### **[16:00 - 17:00] 10. CORPORATE DEVELOPMENTS (कॉरपोरेट घोषणाएं और नतीजे)**
+
+**होस्ट:**  
+&quot;कॉरपोरेट जगत की कुछ और महत्वपूर्ण घोषणाओं पर एक नजर डालते हैं:
+
+- **Dividend and Split Record Dates:** 
+अगले हफ्ते (7 से 11 दिसंबर के दौरान) कई कंपनियों की डिविडेंड, स्टॉक स्प्लिट और बोनस इश्यू की रिकॉर्ड डेट्स हैं। इनमें **Patanjali Foods**, **JOJO**, और **CKK Retail** मुख्य रूप से शामिल हैं।
+- **Razorpay IPO Plans:** 
+पेमेंट दिग्गज Razorpay अपनी लाभदायक मुख्य सेवाओं और नए व्यावसायिक विस्तार के लिए फंड जुटाने हेतु IPO की दिशा में कदम बढ़ा रहा है।
+- **Geojit Financial Services:** 
+जियोजीत ने अनिवासी भारतीयों (NRIs) के लिए एक डिजिटल अकाउंट ओपनिंग सुविधा शुरू की है।&quot;
+
+---
+
+### **[17:00 - 18:00] 11. IMPORTANT FACTORS FOR THE NEXT TRADING SESSION (अगले ट्रेडिंग सेशन के लिए जरूरी ट्रिगर्स)**
+
+**होस्ट:**  
+&quot;कल के ट्रेडिंग सेशन में जाने से पहले आपको किन 4 मुख्य ट्रिगर्स पर ध्यान देना चाहिए?
+
+1. **SEBI Rules Adjustments:** आज 7 दिसंबर से लागू हुए नए SEBI F&amp;O नियमों और सेटलमेंट टाइमिंग के कारण ट्रेडर्स के व्यवहार और मार्केट लिक्विडिटी पर क्या प्रभाव पड़ता है।
+2. **US Fed Meeting Countdown:** इस हफ्ते होने वाली यूएस फेड की पॉलिसी बैठक से पहले वैश्विक बाजारों का मूड और बॉन्ड यील्ड्स की चाल।
+3. **Crude Oil Price Movement:** साउदी अरब द्वारा एशिया के लिए क्रूड ऑयल की कीमतों में कटौती के बाद ऑयल मार्केटिंग कंपनियों (BPCL, HPCL, IOC) के शेयरों में रिएक्शन।
+4. **Dollar vs Rupee:** RBI की दरों के बाद भारतीय रुपये की मजबूती और FII के रुख में संभावित बदलाव।&quot;
+
+---
+
+### **[18:00 - 19:00] 12. WHAT INVESTORS SHOULD MONITOR (निवेशकों को किन बातों पर नजर रखनी चाहिए)**
+
+**होस्ट:**  
+&quot;एक समझदार निवेशक के तौर पर आपको इस समय किन बातों का ध्यान रखना चाहिए?
+
+- **क्वालिटी बनाम सट्टा (Quality vs Penny Stocks):** 
+जैसा कि हमने देखा, **Empower India** जैसे पेनी शेयर 6 महीने में 71% गिर गए, जबकि **Coal India** और **Infosys** जैसे फंडामेंटली मजबूत शेयर 52-वीक हाई के पास हैं और बेहतरीन डिविडेंड दे रहे हैं। अपने पैसे को पेनी स्टॉक्स के जोखिम में न फंसाएं।
+- **F&amp;O ट्रेडर सावधानी बरतें:** 
+नए CAS और सेटलमेंट नियमों के बाद इंट्राडे ट्रेडिंग के लिए ओवर-लीवरेजिंग (Over-leveraging) से बचें और हमेशा सख्त स्टॉप-लॉस का पालन करें।&quot;
+
+---
+
+### **[19:00 - 20:30] 13. EDUCATIONAL MARKET LESSON (शिक्षात्मक बाजार पाठ)**
+
+**होस्ट:**  
+&quot;आज के इस एजुकेशनल सेगमेंट में हम समझेंगे: **'Going Concern Warning' और QIP (Qualified Institutional Placement) का असल मतलब क्या होता है?**
+
+आज की खबरों में हमने दो कंपनियों के उदाहरण देखे—**SpiceJet** और **IREDA**।
+
+1. **Going Concern Warning (ऑडिटर की चेतावनी):** 
+जब किसी कंपनी की बैलेंस शीट में घाटा इतना बढ़ जाता है (जैसे स्पाइसजेट का FY26 में ₹1,843 करोड़ का घाटा) कि कंपनी के दैनिक संचालन को जारी रखना मुश्किल हो जाए, तो ऑडिटर्स अपनी रिपोर्ट में यह चेतावनी देते हैं। इसका मतलब है कि कंपनी दिवालिया होने या बंद होने के क जोखिम से जूझ रही है। निवेशकों को ऐसी चेतावनियों को बेहद गंभीरता से लेना चाहिए।
+
+2. **QIP (Qualified Institutional Placement):** 
+जब कोई स्थापित कंपनी (जैसे IREDA) बाजार से नया फंड जुटाना चाहती है, तो वह आम जनता के पास जाने के बजाय बड़े संस्थागत निवेशकों (जैसे म्यूचुअल फंड, बैंक या विदेशी निवेशक) को नए शेयर जारी करती है। इसे QIP कहते हैं। यह कंपनी के लिए अपनी बैलेंस शीट को मजबूत करने और नए प्रोजेक्ट्स को फंड करने का एक बहुत ही पारदर्शी और तेज तरीका है।&quot;
+
+---
+
+### **[20:30 - 21:30] 14. CONCLUSION (निष्कर्ष)**
+
+**होस्ट:**  
+&quot;संक्षेप में कहें तो, आज 07 दिसंबर 2026 को भारतीय बाजार निफ्टी 25,698 और सेंसेक्स 83,796 के स्तरों पर एक मजबूत आधार बनाने की कोशिश कर रहे हैं। 
+
+जहाँ Goldman Sachs जैसे बड़े संस्थान भारत के दीर्घकालिक अर्निंग्स ग्रोथ को लेकर बुलिश हैं और 2027 तक निफ्टी के 28,500 जाने की उम्मीद कर रहे हैं, वहीं वैश्विक अनिश्चितताओं, फेड की बैठक, और सेबी के नए F&amp;O नियमों को देखते हुए निकट भविष्य में सतर्कता बरतना ही बुद्धिमानी होगी। 
+
+हमेशा अच्छी बैलेंस शीट वाली, उच्च डिविडेंड देने वाली और पारदर्शी प्रबंधन वाली कंपनियों में ही एसआईपी (SIP) या आंशिक खरीदारी के जरिए निवेश करें।&quot;
+
+---
+
+### **[21:30 - 22:00] 15. FINANCIAL DISCLAIMER (वित्तीय अस्वीकरण)**
+
+**होस्ट:**  
+&quot;वीडियो समाप्त करने से पहले, कृपया हमारे वित्तीय अस्वीकरण को ध्यान से सुनें:
+
+*यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए बनाई गई है और यह कोई वित्तीय या निवेश सलाह नहीं है। शेयर बाजार में निवेश बाजार जोखिमों के अधीन है। कोई भी निवेश निर्णय लेने से पहले अपना स्वयं का शोध (Research) करें या अपने पंजीकृत वित्तीय सलाहकार (Certified Financial Advisor) से परामर्श अवश्य लें। हम किसी भी लाभ या हानि के लिए जिम्मेदार नहीं हैं।*
+
+अगर आपको आज का यह विस्तृत विश्लेषण पसंद आया हो, तो वीडियो को लाइक करें, अपने दोस्तों के साथ शेयर करें और चैनल को सब्सक्राइब करना न भूलें। मिलते हैं अगले वीडियो में, तब तक के लिए धन्यवाद और हैप्पी इन्वेस्टिंग!&quot;
+
+---
+
+### **यूट्यूब मेटाडेटा (METADATA)**
+
+#### **SEO TITLE:**
+Stock Market News Dec 7, 2026: Nifty 25,698, Sensex 83,796 | Goldman Sachs Nifty Target 28,500 | SEBI New Rules, SpiceJet Loss, IREDA QIP &amp; Bitcoin Crash
+
+#### **THUMBNAIL TEXT:**
+- 🔴 SEBI Rules Changed Today!
+- NIFTY 28,500 Target by 2027? 📈
+- SpiceJet Loss ₹1843 Cr | Crypto Crash! 📉
+- IREDA ₹2994 Cr Fundraise!
+
+#### **VIDEO DESCRIPTION:**
+Welcome to today's detailed Indian Stock Market analysis for 07 December 2026. 
+
+In this video, we cover:
+1. Market Levels: Nifty 50 at 25,698.90 &amp; Sensex at 83,796.94
+2. SEBI's New F&amp;O, Trading Hours, &amp; CAS Rules effective from Dec 7, 2026.
+3. Goldman Sachs' massive prediction: Nifty to reach 28,500 by 2027.
+4. Corporate Updates: SpiceJet Q4 loss widens to ₹705 Cr, IREDA ₹2,994 Cr QIP, Adani Ports acquires Karanja Terminal.
+5. Global Impact: US Fed rate decision, Bitcoin plunges below $42,000, Wall Street 23-hour trading shift.
+6. Top Stock Picks &amp; Sectoral Analysis (Bharti Airtel, Divi's Labs, Coal India, Infosys, Jio Platforms).
+
+#### **HASHTAGS:**
+#StockMarketIndia #Nifty50 #Sensex #SEBIRules #SpiceJet #IREDA #GoldmanSachs #CryptoCrash #ShareMarketNews #IndianStockMarket #December2026
+
+#### **PINNED COMMENT:**
+📌 **आज की मुख्य बातें (07 दिसंबर 2026):**
+क्या आपने SEBI के आज से लागू हुए नए F&amp;O और सेटलमेंट नियमों को समझ लिया है? Goldman Sachs के 2027 के 28,500 Nifty टारगेट पर आपकी क्या राय है? कमेंट्स में जरूर शेयर करें! 
+
+*डिस्क्लेमर: यह वीडियो केवल शैक्षणिक उद्देश्यों के लिए है। निवेश से पहले अपने वित्तीय सलाहकार से परामर्श लें।*
+
+#### **CHAPTER TIMESTAMPS:**
+- 00:00 - Introduction &amp; Key Highlights
+- 01:30 - Indian Market Overview (Dec 7, 2026)
+- 03:00 - Nifty 50 Analysis &amp; Goldman Sachs Target
+- 04:30 - Sensex Analysis &amp; Top Heavyweights
+- 06:00 - Top 6 Market News &amp; SEBI New Rules
+- 09:00 - Sector-wise Analysis (Tech, Pharma, PSU, Real Estate)
+- 11:30 - Key Stocks: Adani Ports, Tata Sons, FirstCry, Penny Stocks
+- 13:30 - Global Market Signals, US Fed &amp; Crypto Crash
+- 15:00 - FII / DII Trends &amp; Taxation Updates
+- 16:00 - Corporate Actions &amp; Upcoming Dividends
+- 17:00 - Triggers for Next Trading Session
+- 18:00 - Key Takeaways for Investors
+- 19:00 - Educational Lesson: Going Concern Warning &amp; QIP Explained
+- 20:30 - Conclusion &amp; Final Strategy
+- 21:30 - Mandatory Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
