@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 7 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">7 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25921.19921875</dd></div>
+        <div><dt>Sensex</dt><dd>84199.8515625</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">यहाँ **07 दिसंबर 2026** का विस्तृत हिंदी यूट्यूब वीडियो स्क्रिप्ट प्रस्तुत है। यह स्क्रिप्ट लगभग 18–20 मिनट के वीडियो (3000–3500 शब्द) के लिए तैयार की गई है। इसमें केवल दिए गए डेटा और समाचारों का उपयोग किया गया है।
+
+---
+
+# YOUTUBE VIDEO SCRIPT
+
+**TITLE:** Sensex &amp; Nifty Bull Run! 🚀 07 December 2026 Stock Market Analysis | Top News, IT Sector Jump &amp; Stock Picks  
+**VIDEO LENGTH:** Approx. 18–20 Minutes  
+**LANGUAGE:** Hindi (with standard English financial terms)
+
+---
+
+### [SECTION 1: OPENING HOOK (प्रारंभिक हुक)]
+
+**(Scene: Host in front of camera, professional setup, energetic and confident tone. Background visual shows stock market charts and ticker with Nifty &amp; Sensex levels.)**
+
+**HOST:**  
+नमस्कार दोस्तों! शेयर बाजार के एक और बेहद रोमांचक और एक्शन से भरपूर बुलेटिन में आपका स्वागत है। आज है **07 दिसंबर 2026**, और भारतीय शेयर बाजार में आज खरीदारों का दबदबा देखने को मिला है! 
+
+अगर आज के बाजार के मूड की बात करें, तो सेंसेक्स में 468 अंकों से ज्यादा की शानदार तेजी देखी गई, वहीं निफ्टी 50 भी 25,900 के स्तर के पार मजबूती से बंद हुआ है। आज आईटी सेक्टर (IT Sector) में जबरदस्त खरीदारी देखने को मिली, जहाँ TCS 4% उछला और निफ्टी आईटी इंडेक्स में 3% की बढ़त दर्ज की गई। 
+
+इसके अलावा, आज डॉलर के मुकाबले भारतीय रुपया 31 पैसे मजबूत होकर 92.72 पर बंद हुआ है। कमोडिटी मार्केट में सोने और चांदी की चाल, अमेरिका में शुरू हुई 23-घंटे की नॉन-स्टॉप ट्रेडिंग, SEBI के नए नियम, और SpiceJet, Indian Oil, Tata Motors जैसी बड़ी कंपनियों से जुड़ी चौंकाने वाली खबरें आज सुर्खियों में रही हैं।
+
+आज के वीडियो में हम Nifty 50, Sensex, सेक्टर-वाइज परफॉर्मेंस, ग्लोबल ट्रिगर्स और ऐसे शेयरों का इन-डेप्थ एनालिसिस करेंगे जिन्होंने आज मार्केट में धूम मचाई है। साथ ही, वीडियो के अंत में हम टेक्निकल एनालिसिस का एक बहुत ही महत्वपूर्ण लेसन भी सीखेंगे। तो इस वीडियो को बिना स्किप किए अंत तक जरूर देखें! चलिए शुरू करते हैं!
+
+---
+
+### [SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW (आज के भारतीय शेयर बाजार का अवलोकन)]
+
+**(Graphics on Screen: Sensex, Nifty 50, Rupee Rate, Gold &amp; Silver Prices Overview Cards)**
+
+**HOST:**  
+आइए सबसे पहले आज के ओवरऑल मार्केट सेंटीमेंट और ब्रॉड इंडिकेटर्स पर नज़र डालते हैं। 
+
+आज 07 दिसंबर 2026 को भारतीय शेयर बाजार ने पिछले कुछ सत्रों की अनिश्चितता को पीछे छोड़ते हुए एक मजबूत बढ़त दर्ज की है। 
+
+*   **भारतीय रुपया (Rupee):** शेयर बाजार में आई इस तेजी और अमेरिकी डॉलर में आई नरमी के कारण भारतीय रुपया आज डॉलर के मुकाबले 31 पैसे मजबूत होकर 92.72 के स्तर पर बंद हुआ। अमेरिकी फेडरल रिजर्व द्वारा ब्याज दरों में कटौती या ढील की उम्मीदों के चलते डॉलर इंडेक्स पर दबाव देखा गया, जिससे रुपये को सहारा मिला।
+*   **कमोडिटी मार्केट (Commodities):** 
+    *   **गोल्ड और सिल्वर:** सोने और चांदी में आज जबरदस्त उतार-चढ़ाव देखा गया। पिछले 4 दिनों में सोने में प्रति 10 ग्राम ₹6,000 की जोरदार तेजी दर्ज की गई है, जबकि चांदी ₹1.62 लाख प्रति किलोग्राम के स्तर पर ट्रेड कर रही है। हालांकि, ऊपरी स्तरों से मुनाफावसूली के कारण सोना दो हफ्ते के उच्चतम स्तर से थोड़ा पीछे भी हटा है। मॉर्गन स्टेनली, यूबीएस (UBS), CIBC और TD सिक्योरिटीज़ जैसे ग्लोबल ब्रोकरेज हाउसेस का अनुमान है कि 2027 तक भारत में सोने के भाव ₹1.60 लाख के स्तर तक जा सकते हैं।
+    *   **क्रूड ऑयल (Crude Oil):** कच्चे तेल की कीमतों में लगातार तीसरे दिन गिरावट दर्ज की गई। ग्लोबल मार्केट में सप्लाई बढ़ने की संभावनाओं और अमेरिकी अर्थव्यवस्था में सुस्ती की चिंताओं के कारण क्रूड ऑयल में यह नरमी देखी जा रही है, जो भारत जैसे आयातक देश के लिए एक राहत की खबर है।
+
+---
+
+### [SECTION 3: NIFTY 50 ANALYSIS (निफ्टी 50 का विश्लेषण)]
+
+**(Graphics on Screen: Nifty 50 Chart showing closing at 25,921.20)**
+
+**HOST:**  
+अब बात करते हैं हमारे बेंचमार्क इंडेक्स **Nifty 50** की। 
+
+आज निफ्टी 50 25,800 के स्तर को पार करते हुए **25,921.20** के स्तर पर बंद हुआ। बाजार में आज निचले स्तरों से बेहतरीन रिकवरी और निरंतर खरीदारी देखने को मिली। 
+
+**टेक्निकल और फंडामेंटल आउटलुक:**
+*   ग्लोबल ब्रोकरेज फर्म **Goldman Sachs** ने भारतीय शेयर बाजार पर एक बहुत ही सकारात्मक रिपोर्ट जारी की है। गोल्डमैन सैक्स का मानना है कि कॉरपोरेट अर्निंग्स (कमाई) की रफ्तार तेज होने के साथ 2027 में भारतीय शेयर बाजार में एक बड़ी रिकवरी आएगी और **Nifty 50 28,500** के स्तर तक पहुंच सकता है।
+*   आज के मार्केट एक्शन में कई स्टॉक्स में टेक्निकल ब्रेकआउट देखे गए। Tata Motors जैसे शेयरों में 'White Marubozu' कैंडलस्टिक पैटर्न देखा गया, जो मजबूत तेजी का संकेत देता है। 
+*   इसके अलावा, आज 7 प्रमुख शेयरों ने अपने 200-डे सिंपल मूविंग एवरेज (200 DMA) के ऊपर ब्रेकआउट देकर क्लोजिंग दी है, जो लंबी अवधि के निवेशकों के लिए एक पॉजिटिव सिग्नल है।
+
+---
+
+### [SECTION 4: SENSEX ANALYSIS (सेंसैक्स का विश्लेषण)]
+
+**(Graphics on Screen: Sensex Chart showing closing at 84,199.85 and top gainers)**
+
+**HOST:**  
+आइए अब **Sensex** के प्रदर्शन का विश्लेषण करते हैं।
+
+आज बीएसई का 30 शेयरों वाला प्रमुख इंडेक्स सेंसेक्स **468 अंक उछलकर 84,199.85** के स्तर पर मजबूती से बंद हुआ। 
+
+**सेंसैक्स के टॉप ड्राइवर्स:**
+*   आज सेंसेक्स की इस तेजी की अगुवाई आईटी दिग्गज **TCS (Tata Consultancy Services)** ने की, जिसमें अकेले 4% की शानदार बढ़त देखने को मिली।
+*   इसके अलावा, स्टील क्षेत्र की प्रमुख कंपनी **JSW Steel** में भी 3% का उछाल दर्ज किया गया।
+*   सेंसैक्स में आज आईटी और हैवीवेट शेयरों में हुई चौतरफा खरीदारी ने इंडेक्स को 84,200 के करीब पहुंचने में मदद की। बाजार की इस तेजी ने निवेशकों के सेंटीमेंट को काफी मजबूत किया है।
+
+---
+
+### [SECTION 5: TOP IMPORTANT MARKET NEWS (आज की मुख्य बाजार खबरें)]
+
+**(Graphics on Screen: News Headlines flashing with key bullet points)**
+
+**HOST:**  
+आइए अब नज़र डालते हैं आज की उन 5 बड़ी खबरों पर, जिन्होंने बाजार के मूड को तय किया है:
+
+1.  **अमेरिका में शुरू हुई 23-घंटे की नॉन-स्टॉप स्टॉक ट्रेडिंग:**
+    अमेरिकी स्टॉक एक्सचेंजों ने एक नए युग की शुरुआत करते हुए दिन में 23 घंटे ट्रेडिंग शुरू कर दी है। इससे वैश्विक निवेशकों को चौबीसों घंटे वॉल स्ट्रीट में ट्रेडिंग के मौके मिलेंगे, लेकिन साथ ही तरलता (liquidity) और रात के समय होने वाले उतार-चढ़ाव के जोखिम भी बढ़ेंगे।
+2.  **SEBI के नए CAS नियम लागू:**
+    आज यानी 7 दिसंबर 2026 से सेबी (SEBI) के नए Consolidated Account Statement (CAS) नियम प्रभावी हो गए हैं। फ्यूचर्स एंड ऑप्शंस (F&amp;O) ट्रेडर्स को अब अपनी पोजीशन और मार्जिन रिपोर्टिंग में अधिक पारदर्शिता का सामना करना होगा।
+3.  **SpiceJet की मुश्किलें बढ़ीं - ऑडिटर का इस्तीफा:**
+    एयरलाइन कंपनी स्पाइसजेट (SpiceJet) के लिए परेशानियां कम होने का नाम नहीं ले रही हैं। ऑडिटर ने कंपनी के भविष्य (going-concern) पर अनिश्चितता और FY26 के वित्तीय आंकड़ों में कमियों का हवाला देते हुए इस्तीफा दे दिया है। स्पाइसजेट का Q4 नेट लॉस बढ़कर ₹705 करोड़ हो गया है, और लेसर (Lessor) ने दिल्ली हाईकोर्ट में कंपनी के खिलाफ दिवालिया (Insolvency) प्रक्रिया की चेतावनी दी है।
+4.  **Atomberg IPO और Oyo IPO अपडेट:**
+    भारतीय होम एप्लायंस मेकर **Atomberg** 11 दिसंबर 2026 को अपना IPO लॉन्च करने जा रही है। हालांकि, कंपनी ने अपने इश्यू साइज में कटौती की है। वहीं ट्रैवल टेक प्लेटफॉर्म **Oyo** की पैरेंट कंपनी ने अपने IPO के लिए अपने वैल्यूएशन टारगेट को घटाकर $2.5 बिलियन कर दिया है।
+5.  **Indian Oil (IOC) का ₹16,649 करोड़ का बड़ा निवेश प्लान:**
+    इंडियन ऑयल कॉरपोरेशन (IOC) के बोर्ड ने ₹16,649 करोड़ की 4 प्रमुख परियोजनाओं को मंजूरी दे दी है। इसमें तमिलनाडु में ₹10,000 करोड़ की लागत से बनने वाला ग्रीन अमोनिया (Green Ammonia) प्लांट भी शामिल है।
+
+---
+
+### [SECTION 6: SECTOR-WISE DISCUSSION (सेक्टर अनुसार चर्चा)]
+
+**(Graphics on Screen: Sectoral Performance Chart - IT, Auto, Metals, Energy, Cement)**
+
+**HOST:**  
+आइए अब समझते हैं कि आज अलग-अलग सेक्टर्स का प्रदर्शन कैसा रहा:
+
+*   **IT Sector (आईटी सेक्टर):** आज के ट्रेडिंग सेशन का स्टार परफॉर्मर रहा आईटी सेक्टर! Nifty IT इंडेक्स में आज **3% का जोरदार उछाल** आया। TCS (4%), LTMindtree, Tech Mahindra और KPIT Technologies (7% उछाल) में भारी खरीदारी देखी गई।
+*   **Auto Sector (ऑटो सेक्टर):** ऑटो सेक्टर्स में मिला-जुला लेकिन पॉजिटिव एक्शन रहा। **Tata Motors** शॉर्ट-टर्म टेक्निकल चार्ट्स पर मजबूत दिख रहा है। **Ashok Leyland** ने घोषणा की है कि वह जनवरी 2027 से अपने कमर्शियल वाहनों की कीमतों में 2.5% तक की बढ़ोतरी करेगा। इसके साथ ही अशोक लेलैंड लगातार 5 वर्षों से अपना डिविडेंड पेआउट रेशियो बढ़ाने वाले मिडकैट शेयरों में शामिल हो गया है। **Ola Electric** का शेयर आज VWAP के ऊपर बंद हुआ, हालांकि पिछले 6 महीनों में यह शेयर 27% गिर चुका है।
+*   **Metal &amp; Mining (मेटल सेक्टर):** JSW Steel में 3% की बढ़त दर्ज की गई। सुप्रीम कोर्ट JSW स्टील की आयरन ओर (लौह अयस्क) वैल्यूएशन से जुड़ी याचिका पर सुनवाई के लिए सहमत हो गया है।
+*   **Energy &amp; PSU (एनर्जी और पीएसयू):** ONGC और Coal India आज भारत के टॉप 10 डिविडेंड-यील्ड शेयरों की सूची में बने रहे। Coal India और Infosys भी उच्च डिविडेंड देने वाले प्रमुख शेयरों में शामिल हैं।
+*   **Cement Sector (सीमेंट सेक्टर):** सीमेंट क्षेत्र में कमजोर प्राइसिंग पावर (कमजोर कीमतें तय करने की क्षमता) अभी भी कंपनियों के मार्जिन के लिए सबसे बड़ी चुनौती बनी हुई है।
+*   **Textile Sector (टेक्सटाइल सेक्टर):** विदेशी निवेशक (FIIs) टेक्सटाइल शेयरों से दूरी बना रहे हैं। एक्सपर्ट्स का मानना है कि आने वाले फ्री ट्रेड एग्रीमेंट्स (FTAs) ही इस सेक्टर के सेंटीमेंट को पुनर्जीवित कर सकते हैं।
+
+---
+
+### [SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS (खबरों में रहे प्रमुख शेयर्स)]
+
+**(Graphics on Screen: Company Logos and Stock performance numbers as reported)**
+
+**HOST:**  
+आइए अब उन चुनिंदा इंडिविजुअल स्टॉक्स की बात करते हैं जो आज खबरों और अपने मूवमेंट्स की वजह से चर्चा में रहे:
+
+1.  **Tata Motors &amp; Cohance:** टेक्निकल एनालिस्ट्स ने टाटा मोटर्स और कोहेंस (Cohance) सहित 5 शेयरों को शॉर्ट-टर्म में 20% तक के रिटर्न के लिए खरीदने की सलाह दी है। टाटा मोटर्स में वाइट मारुबोज़ू पैटर्न बना है।
+2.  **Black Box:** ब्लैक बॉक्स के शेयर में आज भारी वॉल्यूम के साथ **15% का उछाल** देखा गया। यह शेयर 2026 में अब तक 90% चढ़ चुका है।
+3.  **Sudarshan Pharma:** ₹50 से कम कीमत वाले इस स्मॉल-कैप शेयर में आज **20% का अपर सर्किट** लगा।
+4.  **PC Jeweller:** सोने की कीमतों में सुधार और Q2 के मजबूत नतीजों के चलते पीसी ज्वैलर का शेयर आज 5% चढ़ा। पिछले 6 महीनों में यह शेयर 72% का रिटर्न दे चुका है।
+5.  **Cupid Ltd:** यह मल्टिबैगर स्टॉक आज अपने 52-सप्ताह के नए उच्चतम स्तर (52-week high) पर पहुंचा। 2026 में यह शेयर 331% चढ़ चुका है और पिछले 5 सालों में इसने 21,000% का अविश्वसनीय रिटर्न दिया है।
+6.  **H.G. Infra:** मध्य प्रदेश प्रोजेक्ट के लिए L-1 बिडर घोषित होने के बाद एच.जी. इन्फ्रा का शेयर आज **12% उछला**।
+7.  **Reliance Industries (RIL):** रिलायंस इंडस्ट्रीज का शेयर बाजार की इस तेजी के बावजूद उतार-चढ़ाव भरा रहा। 2026 में रिलायंस का शेयर अब तक 15% नीचे चल रहा है।
+8.  **Defence Stocks (Apollo Micro Systems &amp; others):** डिफेंस सेक्टर में हलचल जारी है। अपोलो माइक्रो सिस्टम्स अपने ऑल-टाइम हाई से 8% नीचे आया है, जबकि एलारा कैपिटल ने एक अन्य डिफेंस शेयर में 36% अपसाइड का टारगेट दिया है जो 2026 में 220% चढ़ चुका है।
+9.  **Saksoft:** यह साइबर सिक्योरिटी स्टॉक आज 13% उछला और लगातार तीसरे दिन अपनी रैली को जारी रखा।
+10. **Vedanta Power:** अनिल अग्रवाल की यह कंपनी पिछले 6 महीनों में 11% टूट चुकी है, जिस पर विश्लेषक सतर्क रुख अपना रहे हैं।
+
+---
+
+### [SECTION 8: GLOBAL MARKET IMPACT (ग्लोबल मार्केट का प्रभाव)]
+
+**(Graphics on Screen: Global Markets Graphic - US Fed, Asian Markets, Crypto Data)**
+
+**HOST:**  
+भारतीय बाजारों पर ग्लोबल संकेतों का हमेशा बड़ा असर होता है। आइए देखें कि दुनिया भर के बाजारों से आज क्या संकेत मिल रहे हैं:
+
+*   **US Fed &amp; Bond Yields:** अमेरिकी फेडरल रिजर्व (Fed) की आगामी बैठक पर पूरी दुनिया की नजरें टिकी हुई हैं। कमजोर अमेरिकी आर्थिक आंकड़ों के कारण अमेरिकी ट्रेजरी यील्ड (Treasury Yields) में गिरावट आई है, जिससे भारतीय बॉन्ड मार्केट को मजबूती मिली है। हालांकि, ट्रेडर्स इस बात पर विभाजित हैं कि फेड ब्याज दरों पर क्या रुख अपनाता है।
+*   **Asian Markets:** एशियाई शेयर बाजारों में शुरुआती बढ़त के बाद मिला-जुला रुख देखने को मिला। AI बबल (Artificial Intelligence Bubble) के डर और वैश्विक ब्याज दरों के आउटलुक के कारण निवेशक सतर्क हैं। मार्केट एक्सपर्ट मनीषि रायचौधुरी का कहना है कि एशियाई इक्विटीज में मौजूदा समय में काफी ज्यादा नकारात्मकता पहले से ही प्राइस्ड-इन है।
+*   **US Tech &amp; Corporate Headlines:** 
+    *   Nvidia के CEO जेन्सन हुआंग (Jensen Huang) को अमेरिकी सीनेटरों के सवालों का सामना करना पड़ा, जहाँ चिप तस्करी और प्रतिस्पर्धी चिंताओं पर सवाल पूछे गए।
+    *   ऑरेकल (Oracle) का 5-ईयर CDS (क्रेडिट डिफॉल्ट स्वैप) नए रिकॉर्ड स्तर पर पहुंच गया है और इसके बॉन्ड यील्ड्स भी ऑल-टाइम हाई पर हैं।
+    *   नास्डैक (Nasdaq) माइक्रोकैप IPO आवेदनों की जांच के मामले में US SEC को $8 मिलियन का जुर्माना देने पर सहमत हुआ है।
+*   **Crypto Market Update:** क्रिप्टोकरेंसी मार्केट में भारी उथल-पुथल देखने को मिली है। बिटकॉइन (Bitcoin) भारी गिरावट के साथ 3 साल में पहली बार $42,000 के नीचे चला गया था, हालांकि बाद में इसमें 7.5% की रिकवरी आई और यह $47,000 पर ट्रेड करने लगा। फिर भी, पिछले एक महीने में बिटकॉइन 37% नीचे है। AI-संचालित एन्क्रिप्शन खतरों को इस गिरावट की प्रमुख वजह माना जा रहा है।
+
+---
+
+### [SECTION 9: FII/DII DISCUSSION (FII और DII की चर्चा)]
+
+**(Graphics on Screen: Institutional Flows Graphic / Market Expert Quotes)**
+
+**HOST:**  
+दोस्तों, संस्थागत निवेशकों (FIIs और DIIs) के रुख की बात करें, तो **आज के उपलब्ध डेटा सेट में FII और DII के सटीक नेट बाइंग या सेलिंग के आंकड़े (Crore figures) उपलब्ध नहीं हैं।** 
+
+हालांकि, बाजार के जानकारों और विश्लेषकों (जैसे मधु नायर) का मानना है कि विदेशी संस्थागत निवेशक (FIIs) अब भारत पर अपनी अंडरवेट (Underweight) स्थिति को और अधिक गहरा नहीं करेंगे। इसके पीछे दो मुख्य कारण हैं:
+1. अंतर्राष्ट्रीय बाजार में कच्चे तेल (Crude Oil) की कीमतों में कमी आना।
+2. भारतीय कंपनियों की अर्निंग्स (कमाई) में सुधार के स्पष्ट संकेत दिखना।
+
+रुपये में आई आज की 31 पैसे की मजबूती यह दर्शाती है कि विदेशी मुद्रा प्रवाह (Foreign Capital Flows) में स्थिरता आ रही है, जो भारतीय शेयर बाजार के लिए मध्यम से लंबी अवधि में बेहद फायदेमंद है।
+
+---
+
+### [SECTION 10: CORPORATE DEVELOPMENTS (कॉर्पोरेट अपडेट्स)]
+
+**(Graphics on Screen: Corporate Logos - Air India, Kalpataru, Stellantis, Startups)**
+
+**HOST:**  
+आइए अब नज़र डालते हैं आज के कुछ अन्य प्रमुख कॉर्पोरेट घटनाक्रमों और बिज़नेस जगत की खबरों पर:
+
+*   **Air India Group Audit:** एयर इंडिया एक्सप्रेस के एक वरिष्ठ अधिकारी को बर्खास्त कर दिया गया है। इंटरनल ऑडिट के दौरान इंजीनियरिंग कॉन्ट्रैक्ट्स और ट्रैवल पॉलिसी के दुरुपयोग के मामले सामने आए थे। इसके अलावा, एयर इंडिया ने जापान की ऑल निप्पॉन एयरवेज (ANA) के साथ कोडशेयर समझौता भी किया है।
+*   **Kalpataru Projects:** कल्पतरु अपने रेलवे और वाटर बिज़नेस को पुनर्जीवित करने के लिए अब अंतरराष्ट्रीय बाजारों (Overseas) का रुख कर रही है।
+*   **Stellantis India:** वाहन निर्माता कंपनी स्टेलांटिस इंडिया ने लागत में वृद्धि के कारण 30 अप्रैल से अपने वाहनों की कीमतों में ₹17,000 तक की बढ़ोतरी करने का ऐलान किया है।
+*   **WHI IPO Disrupted:** बेन-बैक (Bain-backed) सॉफ्टवेयर फर्म WHI का IPO प्लान एक साइबर हमले (Cyberattack) के कारण प्रभावित हो गया है।
+*   **Trading Talent War &amp; IIT Salaries:** भारतीय ट्रेडिंग फर्न्स और वॉल स्ट्रीट बैंकों के बीच टैलेंट को लेकर जंग छिड़ गई है। भारतीय प्रोप-ट्रेडिंग फर्म्स नए IIT स्नातकों (Graduates) को ₹2 करोड़ तक के सैलरी पैकेज ऑफर कर रही हैं!
+*   **Startup Corner:** मलियाली इंजीनियर विष्णु मोहनदास ने गूगल फोटोज का प्राइवेसी-फोकस्ड विकल्प बनाने के लिए Google छोड़ दिया है। वहीं, अभिनेत्री माधुरी दीक्षित के बेटे रयान नेने के AI स्टार्टअप 'Interlatent' को Y Combinator का समर्थन मिला है।
+
+---
+
+### [SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION (अगले ट्रेडिंग सेशन के लिए महत्वपूर्ण फैक्टर्स)]
+
+**(Graphics on Screen: Checklist for Tomorrow's Session)**
+
+**HOST:**  
+कल के ट्रेडिंग सेशन में जाने से पहले आपको किन-किन फैक्टर्स पर ध्यान रखना चाहिए? आइए नोट कर लेते हैं:
+
+1.  **US Fed Decision &amp; Treasury Yields:** अमेरिकी फेड रिजर्व का ब्याज दरों पर आने वाला फैसला और US 10-Yr बॉन्ड यील्ड्स की चाल पर नजर रखें।
+2.  **Rupee Movement:** 92.72 के स्तर पर बंद होने के बाद क्या रुपया अपनी बढ़त को बरकरार रख पाता है या डॉलर दोबारा रिकवर करता है।
+3.  **Crude Oil Prices:** कच्चे तेल की कीमतों में गिरावट का जारी रहना पेंट, टायर और तेल विपणन (OMCs) कंपनियों के लिए पॉजिटिव रहेगा।
+4.  **SEBI CAS Rules Impact:** F&amp;O सेगमेंट में सेबी के नए रिपोर्टिंग नियमों के लागू होने के बाद मार्केट वॉल्यूम पर क्या असर पड़ता है।
+5.  **IT Index Sustainability:** क्या आज की 3% की तेजी के बाद IT शेयर्स (TCS, LTMindtree) अपनी बढ़त को आगे बढ़ा पाते हैं।
+
+---
+
+### [SECTION 12: WHAT INVESTORS SHOULD MONITOR (निवेशकों को किन बातों पर नजर रखनी चाहिए)]
+
+**(Graphics on Screen: Caution &amp; Warning Icons, Investor Guidelines)**
+
+**HOST:**  
+दोस्तों, एक समझदार निवेशक के तौर पर आपको इस समय किन बातों का ध्यान रखना चाहिए?
+
+*   **सोशल मीडिया 'टिप्स' से सावधान रहें:** आज आई एक रिपोर्ट (Headline 77) के अनुसार, TV चैनल्स, व्हाट्सएप (WhatsApp) और टेलीग्राम (Telegram) ग्रुप्स पर मिलने वाली अनधिकृत स्टॉक टिप्स के कारण छोटे निवेशकों को भारी नुकसान उठाना पड़ रहा है। बिना अपनी रिसर्च के किसी भी पेनी स्टॉक या टिप पर भरोसा न करें!
+*   **डिविडेंड स्टॉक्स पर फोकस:** अगर आप वोलेटाइल मार्केट में स्थिर आय चाहते हैं, तो ONGC, Coal India, Infosys और Ashok Leyland जैसी मजबूत डिविडेंड-पेइंग कंपनियों का विश्लेषण करें।
+*   **IPO में सावधानी:** Atomberg और Oyo जैसे IPOs में दांव लगाने से पहले उनके कट-डाउन इश्यू साइज और बदले हुए वैल्यूएशन का गहराई से अध्ययन करें।
+
+---
+
+### [SECTION 13: EDUCATIONAL MARKET LESSON (एजुकेशनल मार्केट लेसन)]
+
+**(Graphics on Screen: Educational Graphic explaining 'White Marubozu' and 'VWAP')**
+
+**HOST:**  
+आइए अब चलते हैं हमारे सबसे पसंदीदा सेगमेंट - **Educational Market Lesson** में! आज हम सीखेंगे दो महत्वपूर्ण टेक्निकल इंडिकेटर्स के बारे में, जिनका जिक्र आज की खबरों में हुआ है: **'White Marubozu'** और **'VWAP'**।
+
+1.  **White Marubozu (वाइट मारुबोज़ू) क्या है?**
+    *   आज Tata Motors के चार्ट पर वाइट मारुबोज़ू कैंडल देखी गई। 
+    *   मारुबोज़ू एक जापानी शब्द है जिसका अर्थ है &quot;मुंडित&quot; या &quot;गंजा&quot;। वाइट (या ग्रीन) मारुबोज़ू कैंडल में ऊपर या नीचे कोई शैडो (Wick) नहीं होती या बहुत ही छोटी होती है।
+    *   इसका मतलब है कि जिस प्राइस पर शेयर खुला (Open), वही उसका लो (Low) था, और जिस प्राइस पर बंद हुआ (Close), वही उसका हाई (High) था। यह यह दर्शाता है कि पूरे सेशन में खरीदार (Buyers) पूरी तरह से हावी थे। जब यह पैटर्न बनता है, तो इसे एक बहुत ही मजबूत बुलिश सिग्नल माना जाता है।
+
+2.  **VWAP (Volume Weighted Average Price) क्या है?**
+    *   आज Ola Electric उन शेयरों में शामिल था जो अपने VWAP के ऊपर बंद हुए।
+    *   VWAP का मतलब है - वॉल्यूम वेटेड एवरेज प्राइस। यह इंट्राडे ट्रेडर्स के लिए एक जादुई रेखा की तरह काम करता है। यह दिन भर में हुए कुल वॉल्यूम और कीमत के आधार पर शेयर की औसत कीमत बताता है।
+    *   अगर किसी शेयर की कीमत VWAP लाइन के ऊपर ट्रेड कर रही है, तो माना जाता है कि स्टॉक में इंट्राडे मजबूती है और खरीदार हावी हैं। अगर कीमत VWAP के नीचे है, तो स्टॉक में कमजोरी मानी जाती है।
+
+इन दोनों इंडिकेटर्स का उपयोग करके आप अपनी ट्रेडिंग एक्यूरेसी को काफी बढ़ा सकते हैं!
+
+---
+
+### [SECTION 14: CONCLUSION (निष्कर्ष)]
+
+**(Graphics on Screen: Summary Highlights and Channel Subscribe Button)**
+
+**HOST:**  
+तो दोस्तों, यह था आज यानी **07 दिसंबर 2026** के शेयर बाजार का पूरा लेखा-जोखा! 
+
+आज बाजार में 468 अंकों की तेजी के साथ सेंसेक्स 84,199 और निफ्टी 25,921 के स्तर पर पहुंचे हैं। आईटी सेक्टर की शानदार वापसी, रुपये में मजबूती और 2027 के लिए गोल्डमैन सैक्स का निफ्टी पर 28,500 का लक्ष्य यह दिखाता है कि लंबी अवधि के लिए भारतीय अर्थव्यवस्था और शेयर बाजार की बुनियादी स्थिति काफी मजबूत है।
+
+बाजार में उतार-चढ़ाव आते रहेंगे, लेकिन सही रिसर्च, अनुशासन और जोखिम प्रबंधन (Risk Management) के साथ आप अपनी वेल्थ क्रिएशन की यात्रा को सफल बना सकते हैं।
+
+अगर आपको आज का यह एनालिसिस और एजुकेशनल कंटेंट पसंद आया हो, तो इस वीडियो को **लाइक** जरूर करें, अपने दोस्तों के साथ **शेयर** करें, और हमारे चैनल को **सब्सक्राइब** करके बेल आइकन दबाना न भूलें!
+
+---
+
+### [SECTION 15: FINANCIAL DISCLAIMER (फाइनेंशियल डिस्क्लेमर)]
+
+**(Graphics on Screen: Full Disclaimer Text displayed clearly on screen)**
+
+**HOST:**  
+कृपया ध्यान दें! 
+
+*(Disclaimer Readout)*  
+&quot;यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए है और इसे किसी भी प्रकार की वित्तीय सलाह नहीं माना जाना चाहिए। शेयर बाजार में निवेश जोखिमों के अधीन है। कोई भी निवेश निर्णय लेने से पहले कृपया अपना स्वयं का शोध (Research) करें या किसी योग्य वित्तीय सलाहकार (SEBI Registered Financial Advisor) से परामर्श लें।&quot;
+
+आज के लिए बस इतना ही! कल फिर मिलेंगे एक नए अपडेट के साथ। तब तक के लिए धन्यवाद और हैप्पी इन्वेस्टिंग!
+
+---
+
+# ADDITIONAL REQUIRED MATERIALS
+
+### SEO TITLE:
+Sensex Crosses 84,000! 🚀 07 Dec 2026 Stock Market Analysis | Nifty, IT Rally, Tata Motors &amp; Top News
+
+### THUMBNAIL TEXT:
+*   Sensex +468 Pts! 📈
+*   Nifty @ 25,921 🔥
+*   TCS &amp; IT Jump 3%
+*   Top Stock News Today!
+
+### VIDEO DESCRIPTION:
+Welcome to today's daily Stock Market Analysis for 07 December 2026! 
+
+In this video, we break down today's strong rally in the Indian stock market where Sensex jumped over 468 points and Nifty 50 comfortably crossed 25,900. We cover IT sector performance, Rupee appreciation to 92.72, Gold &amp; Silver volatility, US 23-hour trading news, and major corporate updates regarding Tata Motors, SpiceJet, Indian Oil, and Atomberg IPO.
+
+Key Highlights of Today's Video:
+1. Indian Stock Market Overview (07 Dec 2026)
+2. Nifty 50 &amp; Sensex Technical Analysis
+3. Goldman Sachs' 28,500 Nifty target prediction for 2027
+4. Sectoral Analysis: IT, Auto, Metals, Cement, Textile
+5. Corporate News: SpiceJet auditor resigns, IOC ₹16,649 cr plans, Atomberg IPO
+6. Global Market Cues, Fed rate stance &amp; US 23-hour trading shift
+7. Educational Lesson: White Marubozu &amp; VWAP Pattern explained
+
+Don't forget to Like, Share, and Subscribe for daily stock market insights!
+
+#StockMarket #Nifty50 #Sensex #TCS #TataMotors #SpiceJet #IndianStockMarket #MarketNews #Investing #07Dec2026
+
+### HASHTAGS:
+#StockMarketIndia #Nifty50 #Sensex #StockMarketNews #ShareMarketHindi #ITStocks #TataMotors #SpiceJet #GoldPrice #TradingTips
+
+### PINNED COMMENT:
+📌 **आज की सबसे बड़ी बात:** क्या आपको लगता है कि IT सेक्टर की यह तेजी Nifty को जल्द ही 26,000 के पार ले जाएगी? और आप Tata Motors या TCS में से किस शेयर पर दांव लगाना पसंद करेंगे? अपनी राय नीचे कमेंट्स में जरूर शेयर करें! 
+
+*Disclaimer: यह वीडियो केवल एजुकेशन के लिए है। निवेश से पहले अपने एडवाइजर से सलाह लें।*
+
+### CHAPTER TIMESTAMPS:
+* 00:00 - Introduction &amp; Market Highlights
+* 01:30 - Today's Market Overview &amp; Rupee Status
+* 03:00 - Nifty 50 Deep Analysis &amp; Goldman Sachs Target
+* 04:30 - Sensex Breakdown &amp; Top Gainers
+* 06:00 - Top 5 Market Headlines (07 Dec 2026)
+* 08:30 - Sector-wise Analysis (IT, Auto, Metals, Energy)
+* 10:45 - Key Stocks in News (Tata Motors, SpiceJet, IOC, Cupid)
+* 13:00 - Global Market Impact &amp; Bitcoin Recovery
+* 14:30 - FII &amp; DII Outlook
+* 15:30 - Corporate Developments &amp; Startups
+* 16:30 - Important Factors for Next Trading Session
+* 17:30 - Educational Lesson: White Marubozu &amp; VWAP
+* 19:00 - Conclusion &amp; Disclaimer
+
+---
+
+### DISCLAIMER TEXT (As Required):
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
