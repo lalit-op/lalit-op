@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 9 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">9 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25921.19921875</dd></div>
+        <div><dt>Sensex</dt><dd>84478.1328125</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YOUTUBE VIDEO SCRIPT: DAILY INDIAN STOCK MARKET ANALYSIS
+
+**Date of Recording:** 09 December 2026  
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Hindi (Conversational Financial Devanagari)
+
+---
+
+### [00:00 - 01:30] SECTION 1: OPENING HOOK (मजबूत शुरुआत)
+
+**[Host Face to Camera - Energetic &amp; Professional Tone]**
+
+Namaskar Dosto! Swagat hai aapka humare channel par. Aaj hai **9 December 2026**, aur Bharatiya share bazar mein aaj ka din utar-chhadav aur tezi-mandi ke ek zabardast sangam ke saath beeta hai. 
+
+Aaj jahan ek taraf Nifty expiry day par 100 points se zyada ki tezi dikhane mein kamyab raha, wahi Sensex mein Closing Auction Session यानी CAS ke dauran kareeb 600 points ki badi girawat dekhne ko mili. Dalal Street par ek taraf global markets se mil rahe signals—jaise US Fed ki aane wali policy decision aur rate hike ki aashanka—ka asar dikh raha hai, toh doosri taraf domestic market mein IPO market ki hulchul aur corporate deals ka bolbala hai.
+
+Aaj ke is video mein hum har us khabar aur data point ka baarikise vishleshan karenge jo aapke portfolio ko seedhe prabhavit karte hain:
+
+*   **Adani Group ki do badi khabrein:** GQG Partners dwara Adani Power mein $1.35 billion ke shares beche jaane ki khabar aur Adani Green ka Khavda mein 10.14 GWh ka mega battery storage expansion!
+*   **Global Shockwaves:** Elon Musk ki Tesla aur SpaceX ki mega-merger deal tutne se $168 billion wape out hone ke baad US tech stocks mein kyabade badlav ho rahe hain?
+*   **US Fed Meeting &amp; Gold Strategy:** Kya US Fed ek baar phir 25-bps rate hike karne ja raha hai? Gold Rs 1.30 lakh ke pas trade kar raha hai—kya yahan se Rs 1.50 lakh jaayega ya Rs 1 lakh ki taraf girega?
+*   **Tata Group &amp; Corporate Big Moves:** Tata Steel ka APL Apollo ke liye Rs 16,756 crore ka Open Offer, aur Infosys ADRs mein 4% se zyada ka uchhal!
+*   **IPO Super Wave:** Oyo ka Rs 3,350 crore ka IPO, Fibe IPO, Atomberg, aur $94 billion ke share lock-in expiries ka pura aakda!
+
+Iske alawa hum discuss karenge sectoral trends, technical breakouts, FII/DII activity, aur aaj ka special Educational Lesson: *&quot;Kyun har price movement ek naye trend ka sanket nahi hota?&quot;*
+
+Agar aap share bazar mein active trader ya long-term investor hain, toh yeh video aapke liye atyant mahatvapurna hai. Video ko end tak zaroor dekhein aur agar channel par naye hain toh subscribe karke bell icon zaroor daba dein. Aaye, shuru karte hain!
+
+---
+
+### [01:30 - 03:00] SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW (आज के बाजार का हाल)
+
+**[Screen shows Market Summary Graphics &amp; Charts]**
+
+Dosto, sabse pehle aaj ke benchmark indices ke closing numbers par nazar dalate hain:
+
+*   **Nifty 50:** Aaj Nifty 50 Index **25,921.20** ke level par band hua hai.
+*   **Sensex:** Wahi BSE Sensex **84,478.13** ke level par close hua hai.
+
+Aaj ke trading session ki sabse khash baat yeh rahi ki market mein volatility kafi high dekhne ko mili. Expiry day ke din Nifty ne aakhirat tak apni grip banaye rakhi aur 100 points se zyada ki barat darj ki. Lekin doosri taraf, Sensex mein Closing Auction Session (CAS) ke waqt achanak bikwali aayi, jisne index ko kareeb 600 points neeche dhakela.
+
+Sectors ki baat karein toh aaj jewellery stocks, defence stocks aur select IT counters mein achha buying interest dekha gaya, jabki power aur metal counters mein mila-jula karobaar raha. Currency market se aaj kafi relief milne wali khabar aayi hai, jahan Rupee 1-week high par close hua aur 31 paise majboot hokar 92.72 per US Dollar par pahunch gaya. Bond yield mein bhi girawat dekhi gayi kyunki crude oil ke damon mein soft trend bana hua hai.
+
+Aaye, ab Nifty aur Sensex ke technical structure aur aane wale saal 2027 ke targets par vistaar se baat karte hain.
+
+---
+
+### [03:00 - 04:30] SECTION 3: NIFTY 50 ANALYSIS (निफ्टी 50 का विश्लेषण)
+
+**[Screen Graphics: Nifty Chart &amp; Institutional Targets]**
+
+Nifty 50 filhaal **25,921.20** par trade kar raha hai. November mein aayi sharp recovery ke baad, Nifty ab saal 2026 ko ek positive note par close karne ke liye poori tarah taiyar dikh raha hai. Market analysts aur global research houses ke mutabiq, Dalal Street ek shandar comeback ki taraf badh raha hai.
+
+Global brokerages jaise Nomura, Goldman Sachs, aur JPMorgan ne saal 2027 ke liye Nifty ke naye targets set kiye hain:
+*   Nomura saal 2027 ke liye 10 key sectors par kafi bullish hai aur unhone Nifty ke liye high upside projections diye hain.
+*   Goldman Sachs aur JPMorgan ne bhi Indian equities par apna structural long-term stance maintain rakha hai, jisme unka manna hai ki domestic earnings growth aur infrastructure spend Nifty ko naye all-time highs ki taraf le ja sakta hai.
+
+Technically, Nifty ke liye 25,800–25,850 ek strong immediate support zone ban chuka hai, jabki 26,000–26,100 ke pas ek immediate psychological resistance hai. Agar Nifty 26,000 ke upar hold karne mein kamyab hota hai, toh saal ke aakhri kuch hafton mein humein ek naya santa rally ya year-end momentum dekhne ko mil sakta hai.
+
+---
+
+### [04:30 - 06:00] SECTION 4: SENSEX ANALYSIS (सेंसैक्स का विश्लेषण)
+
+**[Screen Graphics: Sensex Intraday Trend &amp; CAS Impact]**
+
+Ab baat karte hain Sensex ki, jo aaj **84,478.13** par band hua. 
+
+Aaj Sensex mein intraday level par kafi badiya momentum tha, lekin Closing Auction Session (CAS) ke waqt achanak institutional selling ke kaaran index lagbhag 600 points neeche slip kar gaya. Yeh is baat ka sanket hai ki traders aur lagatardharak aane wale global events, khas kar US Federal Reserve ke interest rate decision se pehle apne positions ko hedge kar rahe hain ya profit booking kar rahe hain.
+
+Sensex ke liye ab 84,000 ka level ek mahatvapurna support ke roop mein kaam karega. Agar yeh support tut-ta hai toh 83,500 agla support zone hoga. Wahi upar ki taraf 85,000–85,200 ek bada hurdle bana hua hai. Large-cap stocks mein heavy institutional flows na hone ke kaaran Sensex abhi thoda range-bound behavior dikha raha hai, lekin broad market index ke indicators abhi bhi bullish bias suggest kar rahe hain.
+
+---
+
+### [06:00 - 09:30] SECTION 5: TOP IMPORTANT MARKET NEWS (आज की सबसे बड़ी खबरें)
+
+Aaye ab nazar dalte hain aaj ki un paanch badi khabron par jinhone aaj pure market ka sentiment drive kiya hai:
+
+#### 1. GQG Partners Offloads Adani Power Stake vs Bernstein Outperform Rating
+Adani Power par aaj do badi khabrein aayi hain. Reports ke mutabiq, veteran investor GQG Partners ne Adani Power ke lagbhag $1.35 billion worth ke shares open market mein sell kiye hain. Is badi block deal ke bawajood, brokerage firm Bernstein ne Adani Power par 'Outperform' rating di hai aur kaha hai ki saal 2026 mein yeh stock ab tak 26% up ho chuka hai aur iske fundamentals kafi strong hain. Power demand mein badhotari aur expansion plans ko dekhte hue Bernstein stock par long-term bullish hai.
+
+#### 2. Tesla-SpaceX Mega-Merger Breakdown ($168 Billion Wiped Out)
+Global markets se ek kafi badi khabar aayi hai. Months of high-level talks ke baad Elon Musk ki Tesla aur SpaceX ke beech hone wala mega-merger officially collapse ho gaya hai. Is deal ke tutne ke kaaran Tesla ke stock mein jabardast rout dekha gaya, jisse stock pehle 11% gir gaya aur uske baad aage 4.3% aur slip ho gaya. Is collapse ke karan lagbhag $168 billion ki market cap wipe out ho gayi hai. Wall Street par investors ab Elon Musk ke next move ko lekar kafi cautious dikh rahe hain.
+
+#### 3. US Federal Reserve Rate Decision: 25-bps Hike Expectations
+US Federal Reserve ki aane wali meeting ko lekar poor duniya ke markets mein sansani hai. Fed dwara saal ki apni aakhri meeting mein 25-bps rate hike karne ki sambhavna जतायी ja rahi hai. Persistent inflation worries, US Bond yields mein fluctuations, aur Donald Trump ke political pressure ke beech Fed Chairman aur FOMC Committee par kafi दबाव hai. Agar Fed rate hike karta hai, toh iska direct impact global equities, emerging market currencies, aur bullion markets par padega.
+
+#### 4. Tata Steel’s ₹16,756 Crore Open Offer for APL Apollo
+Tata Group se ek badi corporate announcement aayi hai. Tata Steel ne APL Apollo ke liye Rs 16,756 crore ke mega Open Offer ki ghoshna ki hai. Is open offer ki dates aur price details aa chuki hain. Analyst community ke mutabiq, yeh acquisition Tata Steel ke downstream value-added products portfolio ko majboot karega aur tube &amp; pipe segment mein unki market dominance ko badhayega.
+
+#### 5. Infosys ADRs Jump 4% on TITAN AI Deal
+IT major Infosys ke ADRs (American Depository Receipts) US market mein 4% se zyada chhal gaye. Iska mukhya kaaran Infosys dwara TITAN ke saath ki gayi ek mega AI-led technology deal hai. Is strategic partnership se Infosys ke AI capability and enterprise services portfolio ko kafi bada boost milega, jo Indian IT sector ke liye ek kafi positive signal hai.
+
+---
+
+### [09:30 - 12:00] SECTION 6: SECTOR-WISE DISCUSSION (सेक्टर अनुसार चर्चा)
+
+Aaye ab alag-alag sectors ke performance aur news flow par baat karte hain:
+
+*   **IT Sector (आईटी सेक्टर):**  
+    Infosys ki TITAN ke saath AI deal aur ADRs mein tezi ke alawa, Tech Mahindra ne bhi apne AI pivot ko lekar announcements kiye hain, halanki analysts ka manna hai ki Tech Mahindra ke liye transformation ka rasta thoda challenging ho sakta hai. Wahi Coforge ke chart par 'White Marubozu' pattern banta hua dikha hai jo short-term bullish momentum ka sanket hai.
+
+*   **Defence Sector (डिफेंस सेक्टर):**  
+    Indian Defence sector ke liye ek garv ki khabar aayi hai. Global SIPRI data ke mutabiq, Hindustan Aeronautics Limited (HAL), Bharat Electronics Limited (BEL), aur Mazagon Dock Shipbuilders—yeh teeno Indian companies duniya ki Top 100 Arms Producers ki list mein shamil ho gayi hain. Brokerages ne in sabhi stocks par positive outlook aur revised price targets diye hain.
+
+*   **Jewellery &amp; Consumer Discretionary (ज्वेलरी और कंज्यूमर):**  
+    US Fed meeting aur Gold prices ke movement ke beech aaj jewellery stocks mein achhi buying dekhi gayi. Titan Company, Kalyan Jewellers, PC Jeweller, aur Thangamayil Jewellery sabhi greens mein trade karte hue dekhe gaye. Festive season ke baad wedding demand aur global gold price stability in stocks ko support kar rahi hai.
+
+*   **Real Estate &amp; Logistics (रियल एस्टेट):**  
+    Propstack ne Knight Frank India ke saath ek strategic agreement sign kiya hai jiske tehat woh commercial office aur warehousing assets ka data provide karenge. Isse Indian logistics aur real estate sector mein transparency aur institutional investment ko bada bhasha milega.
+
+*   **Smallcap &amp; Midcap Highlights:**  
+    Smallcap space mein Cupid aur Kaynes Technology jaise 19 stocks aisi hain jinhone lagataar 4 quarters se rising net profits report kiye hain. Special mention: Cupid ke CMD Aditya Kumar Halwasiya ke Rs 159 crore ka valuation pichle 3 saalon mein badhkar Rs 20,000 crore pahunch gaya hai! Ashok Leyland midcap space mein ek aisa stock ubhar kar aaya hai jiska dividend payout ratio lagataar 5 saalon se badh raha hai.
+
+---
+
+### [12:00 - 14:00] SECTION 7: IMPORTANT COMPANIES IN NEWS (खबरों में प्रमुख कंपनियां)
+
+Aaye ab kuch specific companies par nazar dalte hain jo aaj news headline ka hissa rahi hain:
+
+1.  **Adani Group Companies:**
+    *   **Adani Ports:** Jefferies ne Adani Ports par 18% ka upside target diya hai aur unka target price raise kiya hai, bawajood iske ki stock pichle 5 saalon mein 150% rally kar chuka hai. Company ab inorganic growth ke liye acquisitions par focus kar rahi hai.
+    *   **Adani Green Energy:** Company ne Gujarat ke Khavda mein apne battery energy storage facility ko double karte hue 10.14 GWh capacity tak pahuncha diya hai, jo India ke green energy transition ke liye ek landmark step hai.
+    *   **Adani Enterprises:** Adani Enterprises ka Rs 1,000 crore ka NCD (Non-Convertible Debenture) issue kal se khul raha hai, jisme investors ko up to 9.25% yield ka offer diya ja raha hai.
+
+2.  **Jio Platforms:** Jio Platforms ke shares apne IPO price se 25% up trade kar rahe hain. HDFC Securities ne stock par 'BUY' rating dete hue additional 20% upside target price set kiya hai.
+
+3.  **Vedanta:** Vedanta ke liye ek negative update hai. Odisha Mining Corporation (OMC) dwara Odisha se bauxite supply mein cut kiye jaane ke kaaran company ke aluminum plant ke paas sirf 1 din ka bauxite inventory bacha hai, jisse unke production par asar pad sakta hai.
+
+4.  **HDFC Bank:** HDFC Bank mein senior management level par ek bada exit dekha gaya hai. Senior executive Rakesh Singh ne bank se resign kar diya hai, jo ki Anup Bagchi ke leadership ke andar pehla bada senior management exit hai.
+
+5.  **Godrej Consumer Products:** GCPL ne Unilever aur Jubilant ke veteran Suman Hegde ko apna naya Chief Financial Officer (CFO) appoint kiya hai.
+
+6.  **Castrol India:** Castrol India ke Open Offer mein SEBI dwara Rs 11.50 dividend deduction case par dhyan khincha gaya hai. Investors eye kar rahe hain ki kya SEBI is mamle mein intervene karega.
+
+---
+
+### [14:00 - 16:00] SECTION 8: GLOBAL MARKET IMPACT &amp; COMMODITIES (ग्लोबल मार्केट और कमोडिटी)
+
+Global markets ka setup aaj kafi mixed aur eventful raha hai:
+
+*   **US Markets &amp; Big Tech:** US stocks ne pichle do dino ke sell-off ke baad recovery dikhayi, halanki AI trade ko lekar scrutiny bani hui hai. Nvidia ke CEO Jensen Huang ne estate tax liability kam karne ke liye apne $26 billion worth ke shares trusts ko transfer kiye hain, jabki Nvidia ko AI growth mein harsh competition aur supply challenges ka samna karna pad raha hai. US Wall Street ne ab 23-hour trading day start kiya hai, jisse global investors ke liye opportunities aur overnight liquidity tests dono badh gaye hain.
+*   **Cryptocurrency:** Bitcoin ne apne 3-year low se sharp recovery dikhayi hai aur Anthropic ke move ke baad losses ko pare kiya hai, halanki $35,000 Puts par abhi bhi bidding dekhi ja rahi hai.
+*   **Gold &amp; Commodities (सोना और कमोडिटी):**  
+    Gold filhaal **Rs 1.30 lakh** ke aas-pas hold kar raha hai. Investors US Fed meeting outcome ka intezar kar rahe hain. Market experts ka manna hai ki agar Fed hawkish stance leta hai toh MCX Gold Rs 1.00 lakh ki taraf dip ho sakta hai, lekin long-term bullish structural trend mein yeh Rs 1.50 lakh tak bhi ja sakta hai.
+*   **Crude Oil &amp; Currency:** Global Crude Oil prices slipping line par hain, jiska seedha fayda Indian economy, Sovereign Bond yields, aur Indian Rupee ko mila hai. Foreign inflows aur exporter hedging ke chalte Rupee 92.72 par strong close hua hai. RBI ne bhi apne offshore short dollar bets ko $20 billion tak cut kiya hai, jisse Rupee ko additional stability mili hai.
+
+---
+
+### [16:00 - 17:30] SECTION 9: FII / DII DISCUSSION (एफआईआई और डीआईआई का रुख)
+
+Dosto, ab baat karte hain Institutional Capital Flows ki:
+
+*(Important Note: Aaj ke trading session ke exact daily net FII aur DII buying/selling figures numerical format mein available data mein uplabdh nahi hain, isliye hum data par aadharit overall trends ki baat karenge.)*
+
+*   **Foreign Institutional Investors (FIIs):**  
+    Overall market trend ko dekhein toh recent weeks mein foreign inflows mein recovery dekhi gayi hai, jisne Rupee ko 1-week high tak pahunchane mein help kiya hai. However, Q2 data ke mutabiq, FIIs ne Swiggy, ixigo aur 8 anya new-age tech stocks mein apni equity holding sharpely reduce ki hai. Investors new-age tech valuation ko lekar cautious hain.
+*   **Domestic Institutional Investors (DIIs) &amp; Mutual Funds:**  
+    Domestic liquidity Bharat ke bazar ka sabse bada pillar bani hui hai. Venture Catalysts ne aaj ek Rs 300-crore ka listed equities investment fund launch karne ki ghoshna ki hai, jo midcap aur smallcap space mein domestic capital participation ko aur badhayega.
+
+---
+
+### [17:30 - 19:30] SECTION 10: CORPORATE DEVELOPMENTS &amp; IPO ACTION (आईपीओ और कॉर्पोरेट एक्शन)
+
+Primary Market yani IPO space mein is waqt jabardast hulchul chal rahi hai:
+
+#### Upcoming &amp; Ongoing IPOs:
+1.  **Oyo (Oravel Stays):** Oyo ka Rs 3,350 crore ka mega IPO is hafte D-Street par hit hone wala hai. Retail aur HNI investors is issue par bariki se nazar banaye hue hain.
+2.  **Fibe IPO:** Fibe ka IPO 10 December ko khul raha hai. Chiratae Ventures aur Piramal Finance jaise marquee early-stage investors is IPO ke zariye bada return eye kar rahe hain.
+3.  **Atomberg Technologies:** Appliance maker Atomberg 11 December ko apna IPO launch karega. Company ne apne issue size ko thoda cut kiya hai.
+4.  **InCred Holdings &amp; AssetGro Fintech:** InCred Holdings ne apne IPO plans ke saath strong loan growth highlights share kiye hain. Wahi StockGro ki parent company AssetGro Fintech ko SEBI se IPO float karne ke liye approval (Nod) mil gaya hai.
+5.  **Aditya Creative Ornaments:** Is company ka IPO 9 December ko open ho raha hai, jisme price band aur bidding details release kar di gayi hain.
+
+#### Private Funding &amp; Lock-In Expiry Alert:
+*   Fintech startup **Navi** ne Elevation Capital aur Prosus ke leadership mein $100 million ki funding raise ki hai kyunki woh apne IPO plans ko fast-track kar rahe hain.
+*   **Bada Market Alert:** March 2027 tak lagbhag 119 companies ke $94 billion worth ke shares ka Mandatory Lock-in Expiry hone wala hai! Isme NSE aur Hero Motors jaise bade naam focus mein rahenge, jo secondary market supply par asar dal sakta hai.
+
+---
+
+### [19:30 - 21:00] SECTION 11: TECHNICAL PATTERNS &amp; TRADING GUIDE (टेक्निकल पैटर्न और ट्रेडिंग कॉल्स)
+
+Aaye ab un stocks ki baat karte hain jo technical charts par strong breakout ya indicators dikha rahe hain:
+
+*   **White Marubozu Pattern:** Tata Motors aur Coforge jaise stocks ke daily charts par White Marubozu candlestick pattern dekha gaya hai, jo strong buying pressure ko darshata hai.
+*   **RSI Trending Up:** Dixon Technologies samet 6 stocks mein Relative Strength Index (RSI) up trend darsha raha hai, jo positive momentum ka sanket hai.
+*   **VWAP Breakout:** Karur Vysya Bank aur Ola Electric Mobility un stocks mein shamil hain jo apne Volume Weighted Average Price (VWAP) ke upar close hue hain. Options trading mein VWAP ki return se options volume mein bhari badhotari dekhi gayi hai.
+*   **200 DMA Breakout:** 5 paanch prominent stocks ne apne 200-day Daily Moving Average (200 DMA) ke upar breakout diya hai.
+*   **Short-Term Technical Picks:** Technical analysts ne Wednesday ke session ke liye Voltas, Gabriel India, Tata Motors, aur Cohance ko short-term trading ke liye highlight kiya hai, jahan 15% se 20% tak ke potential returns dekhe ja sakte hain.
+*   **52-Week High/Low:** Divis Laboratories ne pichle ek mahine mein 25% rally ke saath 52-week high hit kiya, jabki Piccadily Agro Industries un 8 stocks mein shamil rahi jo 52-week low par slip hue aur ek mahine mein 20% tak gire.
+
+---
+
+### [21:00 - 22:30] SECTION 12: FACTORS FOR NEXT SESSION &amp; WHAT TO MONITOR (अगले सत्र के मुख्य कारक)
+
+Kal ke trading session mein jaane se pehle, investors aur traders ko in 5 mukhya factors par dhyan dena chahiye:
+
+1.  **US Fed Rate Decision:** Global markets ka poora focus US Federal Reserve ke Interest Rate Decision aur Chair Jerome Powell ke commentary par rahega.
+2.  **Dollar Index &amp; Rupee Movement:** Rupee jo abhi 92.72 par hai, us par RBI ki offshore dollar bets position cut karne ke baad nazar rakhni hogi.
+3.  **Crude Oil Prices:** Brent Crude ke ghat-badh se Indian bond market aur logistics sector ke stocks ko direction milegi.
+4.  **IPO Subscription Trends:** Open hone wale IPOs—Aditya Creative Ornaments aur aane wale Fibe &amp; Oyo IPOs ke grey market premiums (GMP) aur bidding response par dhyan dein.
+5.  **Technical Support/Resistance Levels:** Nifty ke liye 25,800 ka support zone aur 26,000 ka psychological resistance point crucial rahega.
+
+---
+
+### [22:30 - 24:30] SECTION 13: EDUCATIONAL MARKET LESSON (आज का मार्किट सबक)
+
+**[Host directly addresses audience with thoughtful graphics]**
+
+Aaye dosto, ab waqt hai humare special **Educational Market Lesson** ka. 
+
+Aaj ka lesson do mahatvapurna vishayon par aadharit hai: **&quot;Kyun har price movement ek naye trend ka sanket nahi hota?&quot;** aur **&quot;Warren Buffett ke timeless investing rules.&quot;**
+
+1.  **Noise vs Signal (प्राइस मूवमेंट और ट्रेंड का अंतर):**  
+    Bazar mein daily basis par kitne hi price breakouts, news spikes, ya CAS sessions mein dramatic moves hote hain. Lekin ek safal investor ko *Price Noise* aur *True Trend* ke beech ka antar samajhna chahiye. Jab tak koi stock apne long-term moving averages (jaise 200 DMA) aur higher volume confirmation ke saath breakout na kare, tab tak har short-term jump ko naya bull trend nahi manna chahiye. False breakouts se bachne ke liye hamesha volume aur macroeconomic context ka dhyan rakhein.
+
+2.  **Warren Buffett’s Lessons in Volatile Markets:**  
+    Legendary investor Warren Buffett ne humesha sikhaya hai ki: *&quot;Be fearful when others are greedy, and greedy when others are fearful.&quot;* Jab Adani Power ya Tesla jaise high-profile stocks mein news-driven volatility aati hai, ya US Fed ke interest rates ko lekar dar ka mahol banta hai, toh panic mein aakar apne well-researched fundamental stocks ko nahi bechna chahiye. Market short term mein ek voting machine hai, lekin long term mein ek weighing machine hai. Fundamentals aur earnings growth hamesha winner bante hain.
+
+---
+
+### [24:30 - 25:30] SECTION 14: CONCLUSION (निष्कर्ष)
+
+Dosto, aaj ke market setup se yeh saaf hai ki Indian Stock Market mein underlying strength abhi bhi bani hui hai. November recovery ke baad Nifty 25,921 ke level par 2026 ko positive mode mein end karne ke liye taiyar hai. Global uncertainty aur US Fed decisions short-term volatility zaroor la sakte hain, lekin IPO market ka boom, strong domestic institutional flows, aur infrastructure growth Long-Term India Growth Story ko intact rakhte hain.
+
+Aapka aaj ke market move par kya manna hai? Kya aapko lagta hai Nifty saal ke aakhri hafte mein 26,000 ka mark cross kar payega? Mujhe niche comments mein zaroor batayein!
+
+Agar aapko yeh detailed video analysis pasand aaya ho, toh video ko LIKE zaroor karein, apne trader dosto ke saath SHARE karein, aur channel ko SUBSCRIBE karna na bhulein.
+
+Miltay hain agle video mein. Tab tak ke liye Happy Investing aur apna khyal rakhein!
+
+---
+
+### [25:30 - 26:00] SECTION 15: STATUTORY FINANCIAL DISCLAIMER
+
+**[On Screen &amp; Spoken by Host]**
+
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+====================================================================
+# METADATA &amp; ADDITIONAL DELIVERABLES
+====================================================================
+
+### SEO TITLE:
+Stock Market Today: Nifty Expiry Analysis | Sensex CAS Dip | GQG Adani Power Deal | US Fed Meeting &amp; IPO Alert | 09 Dec 2026
+
+### THUMBNAIL TEXT:
+* NIFTY 25,921! 🚀
+* Sensex CAS Crash 📉
+* Adani Power: GQG Sell Off? 💥
+* Oyo &amp; Fibe IPO Boom!
+* US Fed Rate Hike Alarm! ⚠️
+
+### VIDEO DESCRIPTION:
+Welcome to today's Indian Stock Market Analysis for 09 December 2026! 
+
+In this comprehensive market episode, we analyze the sharp expiry day movements in Nifty 50 (25,921.20) and Sensex (84,478.13), highlighting the impact of Closing Auction Sessions (CAS). We cover major corporate news including GQG Partners' $1.35 billion stake sale in Adani Power alongside Bernstein's bullish Outperform rating, Tata Steel's ₹16,756 crore open offer for APL Apollo, Infosys ADR surge following its TITAN AI deal, and the collapse of the Tesla-SpaceX mega-merger wiping out $168 billion.
+
+We also examine key global macros such as the US Fed rate hike expectations, Gold prices around ₹1.30 lakh, Rupee strengthening to 92.72 per USD, and the mega IPO rush featuring Oyo (₹3,350 cr), Fibe, Atomberg, InCred, and AssetGro. Additionally, discover technical stock setups (Tata Motors, Dixon, Coforge) and our educational lesson on distinguishing price noise from real trend reversals.
+
+Key Topics Covered:
+- Market Closing Highlights: Nifty &amp; Sensex Breakdown
+- Adani Group Updates: Adani Power, Adani Ports, Adani Green 10.14 GWh Capacity
+- Global Market Signals: US Fed Meeting, Tesla-SpaceX Collapse, Nvidia AI challenges
+- IPO Tracker: Oyo, Fibe, Atomberg &amp; $94B Lock-in Expiry Alert
+- Technical Breakouts &amp; Educational Lesson on Market Volatility
+
+#StockMarketIndia #Nifty50 #Sensex #AdaniPower #OyoIPO #GlobalMarkets #TechnicalAnalysis #Investing
+
+---
+
+### HASHTAGS:
+#StockMarketToday #Nifty50 #Sensex #AdaniGroup #USFed #OyoIPO #IndianShareMarket #TechnicalAnalysis #GoldPriceToday #GlobalMarkets #InvestingTips
+
+---
+
+### PINNED COMMENT:
+&quot;📌 **Today's Key Market Question:** Nifty expiry day par 25,921.20 ke pas band hua hai aur saal 2026 ko positive note par close karne ki taraf badh raha hai. US Fed ke 25-bps rate decision ke beech, kya aapko lagta hai ki Nifty saal ke aakhri dino mein 26,000 ka level cross karega? Aapka portfolio aaj green tha ya red? Niche comments mein apni rai zaroor share karein! 👇
+
+*Disclaimer: Video sirf educational purpose ke liye hai. Koi bhi investment karne se pehle apne financial advisor se salah zaroor lein.*&quot;
+
+---
+
+### CHAPTER TIMESTAMPS:
+00:00 - Opening Hook &amp; Headlines
+01:30 - Today's Indian Stock Market Overview
+03:00 - Nifty 50 Deep Dive &amp; 2027 Brokerage Targets
+04:30 - Sensex Analysis &amp; CAS Impact
+06:00 - Top 5 Market News (GQG Adani, Tesla-SpaceX, US Fed Rate Hike)
+09:30 - Sector-Wise Analysis (IT, Defence, Jewellery, Real Estate)
+12:00 - Important Companies in News (Adani Group, Jio Platforms, Vedanta, HDFC Bank)
+14:00 - Global Markets, Crude Oil, Rupee &amp; Gold Strategy
+16:00 - FII / DII Trends &amp; Institutional Flows
+17:30 - Primary Market &amp; IPO Wave (Oyo, Fibe, Lock-in Expiry Alert)
+19:30 - Technical Patterns &amp; Stock Breakouts (Marubozu, RSI, VWAP)
+21:00 - Key Triggers for Next Trading Session
+22:30 - Educational Lesson: Price Noise vs True Trend &amp; Warren Buffett Rules
+24:30 - Conclusion &amp; Final Outlook
+25:30 - Statutory Financial Disclaimer
+
+---
+
+### DISCLAIMER:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
