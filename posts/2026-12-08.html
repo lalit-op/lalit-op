@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 8 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">8 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25698.900390625</dd></div>
+        <div><dt>Sensex</dt><dd>83796.9375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**[YouTube Video Script]**
+
+**Title:** Indian Share Market Update: Nifty, Sensex, AI Stocks Crash, Global 23-Hour Trading, IPO Buzz &amp; Top Stock News (08 December 2026)  
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Conversational Hindi (Hinglish Financial Terms)
+
+---
+
+### [SECTION 1: OPENING HOOK]
+
+**[Visual: Dynamic Market Intro Animation, Indices Ticker scrolling at the bottom, Flashy Graphics showing Nifty, Sensex, Tesla, Nvidia, and Gold symbols]**
+
+**[Presenter - On Camera (Energetic and Professional)]**
+
+&quot;Namaskar Dosto! Swagat hai aapka humare channel par. Aaj hai **8 December 2026**, aur Indian stock market ke sath-sath global markets me bhi zabardast halchal dekhne ko mil rahi hai. 
+
+Ek taraf jahan Bharatiya bazar me nayi closing auction rules yaani SEBI ke nayi CAS guidelines ke lagoo hone se Sentiment me badlav aya hai, wahi doosri taraf Global level par AI stocks me ek bada sell-off dekhne ko mil raha hai. Wall Street par Nvidia aur Tesla ke shares me bhari girawat aayi hai. Tesla ka share 11% tak fisla hai SpaceX deal collapse hone ke karan, jabki Nvidia me 9% ki badi girawat darj ki gayi hai.
+
+Iske alawa, IPO market me garma-garmi bani hui hai! Oyo ka 3,350 crore rupees ka IPO is hafte D-Street par dastak dene ja raha hai, jabki Atomberg aur AssetGro Fintech yani StockGro ki parent company ko le kar bhi badi khabrein aayi hain. 
+
+Ajj ke is video me hum Nifty 50 aur Sensex ke taaza levels ki barikiyon se analysis karenge. Saath hi, IT sector me aayi tezi, Defence stocks ki hulchul, Gold-Silver ke record rate aur Global market se milne wale triggers par vistar se baat karenge. 
+
+Video ko bina skip kiye ant tak zaroor dekhiye, kyunki ant me hum ek bahut hi mahatvapurna **Educational Market Lesson** bhi share karenge jo aapko Telegram aur WhatsApp tips ke jaal se bachne me madad karega. Toh chaliye, shuru karte hain aaj ka Market Update!&quot;
+
+---
+
+### [SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW]
+
+**[Visual: Chart showing Nifty 50 and Sensex closing numbers with green/red indicator animations]**
+
+**[Presenter - On Camera]**
+
+&quot;Dosto, sabse pehle baat karte hain aaj ke Bharatiya share bazar ke overall performance aur market breadth ki. 
+
+Aaj ke trading session me Indian benchmark indices me ek mila-jula lekin mazboot daayre me kaamkaaj dekhne ko mila. Market me underlying strength bani hui hai, halanki global cues ke chalte beech-beech me thodi volatility bhi mehsoos ki gayi.
+
+Market ke mukhya aakdon par nazar daalein:
+* **Nifty 50** aaj **25,698.90** ke level par karobar karta hua nazar aya. Benchmark index ne pichle kuch sessions me 25,800 ke oopri levels ko touch kiya tha, jahan se halki profit booking ke baad ab bazar is level ke aas-paas consolidate kar raha hai.
+* Wahi **Sensex** ki baat karein toh Sensex **83,796.94** ke sthar par trade kar raha hai. 
+
+Market breadth ki baat karein toh Nifty IT index aur select Defence stocks ne market ko accha support diya. Halanki, Reliance Industries aur kuch heavyweights me dubaav ke karan oopri stharon par tezi thodi simit rahi. 
+
+SEBI ke naye Closing Auction Session (CAS) rules jo 7 December se pehli baar lagu hue hain, uske baad se closing volatility me thoda badlav dekha gaya hai, jiska asar bazaar ke final closing prices par saaf dikhai de raha hai.&quot;
+
+---
+
+### [SECTION 3: NIFTY 50 ANALYSIS]
+
+**[Visual: Technical Chart of Nifty 50 showing key levels, moving averages, and support/resistance zones]**
+
+**[Presenter - Voiceover / Screen Share]**
+
+&quot;Aaiye ab Nifty 50 ka technical structure aur momentum samajhte hain.
+
+Nifty 50 filhal **25,698.90** par trade kar raha hai. Technical charts par agar dekhein toh Nifty apne crucial moving averages ke oopar bana hua hai. Kuch specific momentum indicators aur chart patterns market me stock-specific tezi ka ishara de rahe hain.
+
+* **Technical Indicators &amp; Patterns:** 
+  Pichle trading sessions me Nifty 500 ke kayi stocks ne 200-day DMA (Daily Moving Average) ke oopar breakout diya hai. Iske alawa Tata Motors jaise heavyweights me 'White Marubozu' candlestick pattern formations dekhe gaye hain, jo is baat ka sanket hain ki buyers filhal dips par accumulate karne me interested hain.
+  
+* **Key Levels to Watch:**
+  Nifty ke liye immedite resistance **25,800** se **25,850** ke zone me bana hua hai. Agar Nifty is level ke oopar sustained breakout deta hai, toh hume aage aur tezi dekhne ko mil sakti hai. Goldman Sachs ki haaliyan report ke mutabiq, lambe daur me earnings acceleration ke chalte 2027 tak Nifty 28,500 tak jane ke kalpanik targets bhi diye ja rahe hain, par short-term me 25,800 ek strong hurdle hai.
+  
+  Wahi downside support ki baat karein, toh **25,500** aur **25,400** ke levels Nifty ke liye ek strong demand zone ke roop me kaam karenge. Jab tak Nifty 25,500 ke oopar hai, tab tak market ka structure 'buy on dips' ka hi nazar aata hai.&quot;
+
+---
+
+### [SECTION 4: SENSEX ANALYSIS]
+
+**[Visual: Sensex Chart with key index constituents highlighted like TCS, JSW Steel, and Reliance]**
+
+**[Presenter - Voiceover / Screen Share]**
+
+&quot;Ab baat karte hain BSE Sensex ki. Sensex aaj **83,796.94** ke level par trade kar raha hai. 
+
+Sensex me aaj tezi ko lead kiya Nifty IT aur Steel stocks ne. TCS me lagbhag 4% ka jump aur JSW Steel me 3% ki tezi ne Sensex ko niscle stharon se recover karne me madad ki.
+
+* **Constituent Performance:**
+  Sensex ki rally me IT majors ka bada yogdan raha hai. Halanki, Reliance Industries jo ki 2026 me lagbhag 15% neeche chal raha hai, uski suste ne Sensex ke momentum par thoda ankush lagaya hai. 
+
+* **Sensex Range &amp; Momentum:**
+  Sensex ke liye **84,000** ka psychological mark ek bada resistance hai. Is level ko wapas reclaim karne ke liye banking sector aur RIL jaise heavyweights ka support hona behad zaroori hai. Downside par, **83,200** aur **83,000** Sensex ke liye mahatvapurna support zones hain. 
+
+Bazaar filhal global monetary policy decisions aur US Federal Reserve ke upcoming interest rate stance par tikka hua hai, jiska seedha asar Sensex ke agle move par padega.&quot;
+
+---
+
+### [SECTION 5: TOP IMPORTANT MARKET NEWS]
+
+**[Visual: News Cards popping up on screen with Headlines and Highlights]**
+
+**[Presenter - On Camera]**
+
+&quot;Chaliye ab nazar daalte hain aaj ki top market-moving news aur headlines par, jinhone investors aur traders ka dhyan sabse zyada kheencha hai.
+
+1. **Oyo IPO hitting D-Street:** 
+   Oravel Stays (Oyo) ka ₹3,350 crore ka IPO is hafte D-Street par aane wala hai. Company ne apna valuation target घटकर $2.5 billion kar diya hai, jo pehle ke targets se kaafi kam hai. Is IPO me Anchor book ₹1,000 crore ki hone ki khabar hai, jisme GIC, Khazanah aur LIC jaise bade marquee investors dilchasp dikha rahe hain.
+
+2. **AssetGro Fintech (StockGro) gets SEBI Nod:**
+   StockGro ki parent company AssetGro Fintech ko SEBI se IPO laane ki manzoori mil gayi hai. Isse fintech space me ek aur naya listing dekhne ko mil sakta hai.
+
+3. **US AI Stocks &amp; Big Tech Crash:**
+   Wall Street par AI trade par sawal uthne ke baad tech stocks me bhari girawat darj ki gayi. Elon Musk ki Tesla ka share 11% toot gaya jab SpaceX ke sath unki merger/deal baatcheet collapse ho gayi. Wahi Nvidia ka share 9% gira kyunki SEC filing me deri aur CEO Jensen Huang par US Senators ke sawalon ke baad scrutiny badh gayi hai.
+
+4. **Wall Street Starts 23-Hour Trading Era:**
+   US stock market me ek naye yug ki shuruaat hui hai jahan 23-hour trading shift chalu ho gayi hai. Isse global investors ke liye 24/7 liquidity ke maouke toh bane hain, lekin saath hi risks aur volatility bhi badh gayi hai.
+
+5. **Atomberg IPO Date &amp; Issue Size Cut:**
+   Home appliance maker Atomberg ne apne IPO ki tareekh 11 December tay ki hai. Company ne apne overall issue size me kataoti (cut) ki hai.
+
+6. **Tata Sons IPO Plan Updates:**
+   Tata Sons ki taraf se khabar aayi hai ki wo apne group companies se keh rahe hain ki wo Tata Sons ke proposed IPO plan ke tehat apne stakes ko sell-down karne par vichar karein.&quot;
+
+---
+
+### [SECTION 6: SECTOR-WISE DISCUSSION]
+
+**[Visual: Sector performance heatmap showing IT, Defence, Banking, Auto, and Metals]**
+
+**[Presenter - Voiceover / Screen Share]**
+
+&quot;Aaiye ab alag-alag sectors ka detailed analysis karte hain aur samajhte hain ki aaj kahan tezi thi aur kahan dubaav.
+
+#### **1. IT Sector (Nifty IT):**
+Nifty IT index me aaj lagbhag 3% ki shandar tezi dekhi gayi. 
+* **Top Performers:** TCS (up 4%), Tech Mahindra, LTIMindtree aur Saksoft (up 13%) me achhi buying dekhi gayi. 
+* **Sector Driver:** US market me tech rout ke bawajood, Indian IT services firms me valuation comfort aur Y2K-style cybersecurity opportunities ke chalte interest bada hai. Halanki, Accenture dwara unke Americas CEO John Walsh ko hataye jaane ke baad global management level par halchal zaroori hai.
+
+#### **2. Defence &amp; Engineering Sector:**
+Defence aur Engineering space me zabardast stock-specific action dekhne ko mila.
+* Elara Capital ne ek multibagger defence stock par 36% upside ka target diya hai, jisse wo 52-week high par pahuncha.
+* Apollo Micro Systems record high se 8% retrace hua hai, jise analysts buying opportunity ke roop me dekh rahe hain.
+* H.G. Infra Engineering ka share 12% uchhla kyunki company Madhya Pradesh ke ek project ke liye L-1 bidder ban kar ubhari hai.
+
+#### **3. Banking &amp; Financial Services (BFSI):**
+* **AU Small Finance Bank:** Bank ne QIP (Qualified Institutional Placement) ke zariye ₹6,000 crore jutane ki shuruaat ki hai.
+* **Bajaj Finance:** Company ne FY27 ke liye apna growth outlook badha diya hai aur FY31 tak ₹16 trillion (₹16 Lakh Crore) AUM ka ambitious target rakha hai.
+* **SBI Cards:** High interest rate environment me margins par pressure ke karan SBI Cards par analysts cautiously watch kar rahe hain.
+
+#### **4. Auto Sector:**
+* **Tata Motors:** Short-term technical picks me shamil hai, jahan White Marubozu pattern bana hai aur 20% tak ke short-term returns ke targets diye ja rahe hain.
+* **Ashok Leyland:** Pichle 5 salon se continuous dividend payout ratio badhane waale midcap stocks me shamil hai.
+* **Ola Electric:** Halanki ye stock VWAP ke oopar close hua, par pichle 6 mahino me ye share 27% gir chuka hai.
+
+#### **5. Gems, Jewellery &amp; Commodities:**
+* **PC Jeweller:** Gold prices me rebound aur Q2 profit surge ke chalte pichle 6 mahino me 72% chadne ke baad aaj fir 5% jump hua.
+* **MCX:** Gold aur Silver ki high volatility ne MCX ko support diya hai.&quot;
+
+---
+
+### [SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS]
+
+**[Visual: Company Logos and Stock performance cards]**
+
+**[Presenter - On Camera]**
+
+&quot;Aaiye ab un mukhya companies par baat karte hain jo kisi na kisi vishesh khabar ke karan aaj news headlines me chhayi hui hain:
+
+1. **Reliance Industries Limited (RIL):**
+   Reliance ka share aaj bhi volatile raha. Baazar me tezi ke bawajood RIL ka stock year 2026 me ab tak lagbhag 15% down hai. Investors ko abhi isme long-term consolidation ke baad breakout ka intezar hai.
+
+2. **SpiceJet:**
+   SpiceJet ke Q4 results aaye hain jahan company ka Net Loss badh kar ₹705 crore ho gaya hai. MD Ajay Singh ke mutabiq fundraise airline ko 'stable footing' par layega, lekin Kingfisher se Go First tak ke history ko dekhte hue aviation graveyard ke beech SpiceJet ka struggle jari hai.
+
+3. **Black Box Limited:**
+   Massive volume spike ke saath Black Box ka stock 15% jump hua hai. Year 2026 me ye stock ab tak 90% ke returns de chuka hai.
+
+4. **Cupid Limited:**
+   Is multibagger stock ne fir se naya 52-week high chhua hai. Year 2026 me Cupid 331% soars hua hai aur 5 saal me 21,000% ke multibagger returns de chuka hai.
+
+5. **Sudarshan Pharma:**
+   Under ₹50 waala ye small-cap stock aaj 20% ke upper circuit par lock hua.
+
+6. **Tips Films:**
+   Company ke promoters ne public shareholders ko buyout karne ke liye ₹400 per share par delisting offer diya hai, jo ki floor price se 18% premium par hai.
+
+7. **Encube Ethicals:**
+   Radhakishan Damani-backed is issue ki listing 10 December ko honi tay hui hai.&quot;
+
+---
+
+### [SECTION 8: GLOBAL MARKET IMPACT]
+
+**[Visual: World Map with Global Indices (US, Asia, Europe) and Gold/Bitcoin/Oil prices]**
+
+**[Presenter - Voiceover / Screen Share]**
+
+&quot;Bazaar ke liye Global cues samajhna sabse mahatvapurna hota hai. Aaiye dekhte hain duniya bhaar ke bazaron se kya sanket mil rahe hain:
+
+* **US Markets (Wall Street Scrutiny):**
+  US stocks me ek bada dubaav dekha gaya. AI Trade aur AI bubble fears ke chalte investors cautious ho gaye hain. Nvidia me 9% ki girawat SEC filing delay aur Jensen Huang par US Senate ki scrutiny ke karan aayi. SpaceX aur Tesla ka deal tootne se Tesla 11% fisla. 
+  Iske alawa, Wall Street me **23-Hour Trading Shift** shuru ho chuka hai, jisse round-the-clock trading ke opportunities aur risks dono badh gaye hain.
+
+* **SoftBank Credit Risk:**
+  OpenAI ki growth slow hone aur massive AI investments par chintaon ke karan SoftBank ka credit risk 16-year high par pahunch gaya hai.
+
+* **Fed Interest Rate Decision:**
+  Traders aur investors is hafte US Federal Reserve ke interest rate decision ka intezar kar rahe hain. Weak US economic data ke baad Treasury yields dip hue hain, jisse rate hike bets aur bond markets par asar pada hai.
+
+* **Commodities (Gold, Silver &amp; Crude Oil):**
+  * **Gold &amp; Silver:** Gold rates 2-week high se thoda retreat hue hain par 4 dinon me ₹6,000/10 gram ki rally ke baad Silver ₹1.62 lakh/kg par trade kar rahi hai. Morgan Stanley, UBS aur CIBC jaise global brokerages ka manna hai ki 2027 tak India me Gold rates ₹1.60 lakh tak pahunch sakte hain.
+  * **Crude Oil:** Rising supplies aur US economy ki chintaon ke karan Crude Oil me tisre session me bhi narmi rahi.
+
+* **Crypto Market:**
+  Bitcoin AI-driven encryption fears ke chalte ₹42,000 dollar se neeche fisal gaya tha, lekin fir 7.5% rebound hokar $47,000 par aya. Halanki ek mahine me Bitcoin ab bhi 37% down hai.&quot;
+
+---
+
+### [SECTION 9: FII / DII DISCUSSION]
+
+**[Visual: Institutional Investment Flow chart with clear labels]**
+
+**[Presenter - On Camera]**
+
+&quot;Dosto, jab bhi hum daily market updates karte hain, Institutional Flows yaani FIIs (Foreign Institutional Investors) aur DIIs (Domestic Institutional Investors) ke data par nazar daalna zaruri hota hai. 
+
+* **Data Availability Note:** 
+  Aaj ke specific daily FII aur DII buy/sell net turnover figures hamare paas uplabdha factual data me majood nahi hain. Isliye hum koi bhi fictitious ya fabricated figures aapke samne pesh nahi karenge.
+
+* **Regulatory Updates Impacting Foreign Flows:**
+  Halanki, FII flows ko le kar ek bada regulatory update zaroor aaya hai. Government ne Tax Treaty Benefits ke liye naye rules lagu kiye hain. Naye niyam ke tehat foreign investors ko Tax Residency Certificate (TRC) submit karna hoga aur ultimate beneficial ownership disclose karni hogi. Is compliance ke karan short-term me FII flows me thodi caution dekhi ja sakti hai.&quot;
+
+---
+
+### [SECTION 10: CORPORATE DEVELOPMENTS]
+
+**[Visual: Corporate logos - Oyo, StockGro, AU SFB, Atomberg, Tata Sons]**
+
+**[Presenter - Voiceover / Screen Share]**
+
+&quot;Aaiye ab Corporate Corner me aayi kuch badi announcements aur IPO activity ko detail me samajhte hain:
+
+1. **Oyo (Oravel Stays) IPO Details:**
+   Oyo ka ₹3,350 crore ka IPO D-Street par aane ko taiyar hai. Company ne apna valuation target reduced karke $2.5 billion kar diya hai. GIC, Khazanah aur LIC jaise anchor investors isme ₹1,000 crore ke anchor book me participate karne ki tayari me hain.
+
+2. **AssetGro Fintech (StockGro):**
+   StockGro ki parent company ko SEBI se IPO float karne ki green light mil gayi hai. 
+
+3. **Atomberg Technologies:**
+   Consumer appliance maker Atomberg ne apne IPO ki Date 11 December decide ki hai aur apne issue size ko pehle se kam (cut) kiya hai.
+
+4. **AU Small Finance Bank QIP:**
+   AU SFB ne capital base ko mazboot karne ke liye QIP ke zariye ₹6,000 crore raise karne ki prakriya shuru ki hai.
+
+5. **Propstack &amp; Knight Frank Deal:**
+   Propstack ne Knight Frank India ke sath office aur warehousing assets ka data provide karne ke liye ek agreement sign kiya hai.
+
+6. **Monomark Engineering IPO:**
+   Monomark Engineering IPO ka allotment status BSE, NSE aur Bigshare par online out ho chuka hai.&quot;
+
+---
+
+### [SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION]
+
+**[Visual: Calendar graphic showing upcoming triggers, Fed Meeting, Macro data]**
+
+**[Presenter - On Camera]**
+
+&quot;Kal yaani agle trading session ke liye kaun-se mukhya triggers hain jinpar har trader aur investor ko nazar rakhni chahiye? Aaiye points me samajhte hain:
+
+1. **US Fed Rate Outcome:**
+   US Federal Reserve ki meeting aur unka interest rate stance pure global market ki direction tay karega. Is outcome par Dollar Index aur US Treasury yields ka reaction dekhna hoga.
+
+2. **Closing Auction Session (CAS) Reaction:**
+   SEBI ke naye CAS rules ke lagoo hone ke baad closing prices par kya impact pad raha hai, is par institutional traders ki gehri nazar rahegi.
+
+3. **US Tech Market Continuation:**
+   Nvidia, Tesla aur US Tech giants me aayi girawat kya sambhalne ka naam leti hai ya sell-off aage badhta hai, iska asar kal Indian IT stocks par pad sakta hai.
+
+4. **Crude Oil &amp; Currency Levels:**
+   Rupee dollar ke mukable 92.72 par chala hai. Oil prices me aayi narmi India ke macro-fundamentals ke liye achhi khabar hai.&quot;
+
+---
+
+### [SECTION 12: WHAT INVESTORS SHOULD MONITOR]
+
+**[Visual: Warning Icon graphic, Portfolio Risk Management text]**
+
+**[Presenter - Voiceover / Screen Share]**
+
+&quot;Is market environment me investors ko kin baton ka dhyan rakhna chahiye aur kin risks se bachna chahiye?
+
+* **Beware of Fraudulent Tips &amp; Channels:**
+  Hal hi me aayi reports ke mutabiq TV channels, Telegram groups aur WhatsApp tips ke chakkar me aakar retail investors ko bhari nuksan uthana padta hai. Kisi ke kehne par blind buying na karein.
+
+* **Avoid High-Valuation Penny Stocks:**
+  Empower India jaise 4 penny stocks pichle 6 mahino me 71% tak crash ho chuke hain. Bina fundamentals dekhe multibagger ke laalach me penny stocks me na phasein.
+
+* **Focus on Quality &amp; Dividend Yield:**
+  Coal India, ONGC aur Infosys jaise high dividend yield dene waale stocks aur continuous dividend payout badhane waali achhi midcap companies (jaise Ashok Leyland) par focus rakhein jo volatile markets me portfolio ko stability pradan karti hain.&quot;
+
+---
+
+### [SECTION 13: EDUCATIONAL MARKET LESSON]
+
+**[Visual: Educational infographic explaining &quot;SEBI's New Closing Auction Session (CAS)&quot; and &quot;Dividend Payout Ratio&quot;]**
+
+**[Presenter - On Camera]**
+
+&quot;Dosto, ab waqt hai hamare **Educational Market Lesson** ka! Aaj hum do zaruri concepts ko aasan bhasha me samajhenge:
+
+#### **Lesson 1: What is SEBI's CAS (Closing Auction Session)?**
+Closing Auction Session wo 10-15 minute ka window hota hai jahan market ke closing price ko determine kiya jata hai. Pehle closing price me last 30 minutes ka weighted average liya jata tha, jisme aakhiri ke kuch minuts me manipulation ki sambhavna rehti thi. Naye CAS rules ke tehat, System orders ko mathemetically match karke ekayat price spikes ko rokta hai, jisse volatility kam hoti hai aur retail traders ko fair market price milta hai.
+
+#### **Lesson 2: What is Dividend Payout Ratio?**
+Aapne khabron me padha hoga ki Ashok Leyland ka Dividend Payout Ratio pichle 5 salon se badh raha hai. Its simple meaning:
+$$\text{Dividend Payout Ratio} = \frac{\text{Total Dividend Paid}}{\text{Net Income (Profit)}}$$
+Agar koi company ₹100 kama rahi hai aur usme se ₹40 dividend ke roop me baant rahi hai, toh payout ratio 40% hua. Agar ye ratio saal-dar-saal consistently badh raha hai, toh iska matlab hai ki company cash-generative hai aur apne profits ko shareholders ke sath imaandari se share kar rahi hai.&quot;
+
+---
+
+### [SECTION 14: CONCLUSION]
+
+**[Visual: Presenter on screen with Channel Subscribe &amp; Like animations]**
+
+**[Presenter - On Camera]**
+
+&quot;Toh Dosto, ye tha aaj **08 December 2026** ka complete Stock Market Update. 
+
+Bazaar me filhal global cues, US Fed meeting, aur IPO market me zabardast halchal hai. Aise me stock-specific rehna aur risk management ke sath trade karna hi sabse samajhdari ka kadam hoga.
+
+Agar aapko ye detailed aur factual analysis pasand aaya ho, toh is video ko **LIKE** zaroor karein aur apne dosto ke sath share karein. Market ki aisi hi accurate aur factual news ke liye hamare channel ko **SUBSCRIBE** karke bell icon zaroor daba dein.
+
+Aapka aaj ke market par kya nazar'riya hai? Oyo IPO me aap apply karenge ya nahi? Comment section me apni rai zaroor batayein!&quot;
+
+---
+
+### [SECTION 15: FINANCIAL DISCLAIMER]
+
+**[Visual: Text scroll of Disclaimer on dark background]**
+
+**[Voiceover]**
+
+&quot;**DISCLAIMER:** This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+### [METADATA &amp; SEO SECTION]
+
+#### **SEO TITLE:**
+Share Market Today 08 Dec 2026: Nifty 25698, Sensex | Oyo IPO Details | US AI Stocks Crash | Global 23-Hour Trading Impact
+
+#### **THUMBNAIL TEXT:**
+* NIFTY 25,698 &amp; SENSEX UPDATE 📈
+* OYO ₹3,350 Cr IPO This Week! 🔥
+* TESLA &amp; NVIDIA Plunge 💥
+* Global 23-Hour Trading Starts! 🌐
+
+#### **VIDEO DESCRIPTION:**
+Get the full stock market analysis for 08 December 2026. In this video, we cover Nifty 50 and Sensex closing analysis, the impact of US AI stocks crash (Tesla down 11%, Nvidia down 9%), Oyo's ₹3,350 Cr IPO launch details, StockGro SEBI approval, IT sector rally, and SEBI's new Closing Auction Session (CAS) rules. Learn about dividend payout ratios in our educational segment!
+
+Key Highlights Covered:
+- Nifty 50 &amp; Sensex Level Analysis
+- Top Stock News: Reliance, SpiceJet, Cupid, Black Box, HG Infra
+- Oyo &amp; Atomberg IPO Updates
+- Wall Street 23-Hour Trading Shift &amp; Fed Meeting Cues
+- Educational Lesson: Understanding SEBI CAS Rules
+
+#ShareMarket #Nifty50 #Sensex #StockMarketIndia #OyoIPO #Nvidia #Tesla #MarketUpdate #FinanceHindi
+
+#### **HASHTAGS:**
+#StockMarket #Nifty #Sensex #IndianShareMarket #OyoIPO #GlobalMarkets #ITStocks #InvestingHindi #StockMarketNews
+
+#### **PINNED COMMENT:**
+📌 **Aaj Ka Market Question:** Kya aap Oyo ke ₹3,350 Crore IPO me apply karne ki soch rahe hain ya Tesla/Nvidia ki girawat ke baad tech stocks me cautious hain? Apni rai niche comments me zaroor share karein! 
+
+*Disclaimer: Ye video sirf educational purpose ke liye hai. Koi bhi investment karne se pehle apne financial advisor se salah zaroor lein.*
+
+#### **CHAPTER TIMESTAMPS:**
+00:00 - Introduction &amp; Market Highlights
+01:30 - Today's Indian Stock Market Overview
+03:15 - Nifty 50 Technical Analysis &amp; Levels
+05:00 - Sensex Structure &amp; Key Constituents
+06:45 - Top Market News Headlines
+09:15 - Sector-Wise Performance (IT, Defence, BFSI, Auto)
+11:30 - Important Companies in News (RIL, SpiceJet, Cupid)
+13:15 - Global Markets Impact (US Tech Rout, 23-Hr Trading)
+14:45 - Regulatory &amp; FII Flow Updates
+16:00 - Corporate Corner &amp; IPOs (Oyo, StockGro, Atomberg)
+17:30 - Key Factors for Next Trading Session
+18:45 - Educational Market Lesson (SEBI CAS Rules &amp; Dividend Ratio)
+19:45 - Conclusion &amp; Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
