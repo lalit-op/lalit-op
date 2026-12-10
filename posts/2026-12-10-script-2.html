@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 10 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">10 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25719.44921875</dd></div>
+        <div><dt>Sensex</dt><dd>83968.2890625</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**[VIDEO TITLE]:** 🚨 Market Crash Warning! Sensex 694 Pts Down | Reliance Wipeout ₹64,800 Cr | SpiceJet Suspended | Daily Market Breakdown (10 Dec 2026)
+
+---
+
+### **[GRAPHIC / ON-SCREEN INTRO]**
+*(Dynamic studio background with financial charts, stock tickers showing Nifty 25,719.45 and Sensex 83,968.29. Host appears confident, wearing formal attire, speaking directly to the camera with high energy.)*
+
+---
+
+### **SECTION 1: OPENING HOOK**
+
+**[Host]:** 
+&quot;Namaskar dosto! Aaj 10 December 2026 hai, aur aaj Indian stock market mein zabardast hulchul aur heavy profit-booking dekhne ko mili hai. 
+
+Kya aapne aaj apne portfolio mein ek bada lal rang dekha? Agar haan, toh aap akele nahi hain! Aaj Dalal Street par sellers ka poora qabza raha. Sensex mein 694 points ki badi girawat aayi, aur Nifty 50 apna aham psychological level 25,750 tod kar neeche band hua hai.
+
+Lekin sabse bada jhatka laga hai Reliance Industries ke investors ko—ek hi din mein Reliance ka stock 3% se zyada phisla aur market se ₹64,800 crore saaf ho gaye! Doosri taraf, aviation sector se SpiceJet par ek bahut bada sankat Mandra raha hai—BSE par SpiceJet ke shares ka trading suspension, ₹705 crore ka Q4 loss, auditor ka resignation, aur ab company sarkar se $195 million ke bailout ki maang kar rahi hai!
+
+Udhar US Federal Reserve ke hawkish rate hike signals aur inflation data ke baad Dow Jones 500 points se zyada toot gaya, jisne pooray global market ka mood kharab kar diya. 
+
+Lekin kya is girawat mein bhi kuch multi-bagger opportunities chhipi hain? Defence giant HAL ne ₹650 crore ke naye order ke baad 52-week high ko chhua hai, jabki Mukul Agrawal ki entry ke baad Ola Electric mein 12% ki tezi aayi hai.
+
+Aaj ke is 18 se 20 minute ke comprehensive episode mein hum Nifty aur Sensex ki complete technical breakdown karenge, global markets ka asar samjhenge, Top News, Corporate Action, aur ek bahut hi important educational lesson cover karenge. Video ko bina skip kiye aakhiri tak zaroor dekhiye!&quot;
+
+---
+
+### **SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW**
+
+**[Host]:** 
+&quot;Sabse pehle aaj ke market overview par nazar daalte hain. 10 December 2026 ka trading session bulls ke liye kaafi nairashyajanak (disappointing) raha. Morning session se hi global cues weak the, aur jaise-jaise din aage badha, heavy sell-off ne market ko puri tarah apni zapt mein le liya.
+
+Aaj benchmark indices mein lagataar doosre din profit-booking ka d दबाव dekhne ko mila. Market mein advance-decline ratio bears ke favor mein raha. Sectorally, Metal, Energy, aur Oil &amp; Gas stocks mein sabse zyada selling pressure dekha gaya. Reliance Industries aur JSW Steel jaise heavyweights mein lagbhag 4% tak ki girawat ne pooray market sentiment ko demoralize kiya.
+
+Lekin doosri taraf, midcap aur smallcap space mein kuch stock-specific action zaroor dekhne ko mila—khas karke Textiles, Defence, aur Select Real Estate counters mein buyers active the. Multi-bagger stocks aur IPO listings jaise Encube Ethicals aur Glass Wall Systems mein majboot gain dekhne ko mile. Lekin overall, benchmark indices ke star par aaj ka din bears ke naam raha.&quot;
+
+---
+
+### **SECTION 3: NIFTY 50 ANALYSIS**
+
+**[Host]:** 
+&quot;Aaiye ab baat karte hain hamare benchmark index Nifty 50 ki.
+
+Aaj **Nifty 50 exact 25,719.45** ke level par band hua hai. 
+
+*(On-screen Chart Graphic: Nifty 50 Daily Chart showing 25,750 breakdown and RSI line dipping below 60)*
+
+Technically dekhein toh Nifty aaj 25,750 ke key support level ke neeche slide kar gaya hai. Market experts aur technical analysts ka kehna hai ki Nifty ka Relative Strength Index (RSI) ab 60 ke level se neeche phisal chuka hai, jo short-term momentum mein weakness ka sanket hai. 
+
+Short-term perspective se experts warn kar rahe hain ki market mein thodi aur profit-booking dekhne ko mil sakti hai. Nifty ke liye immediate support ab 25,600 se 25,650 ke zone mein dekha ja raha hai. Agar yeh level toot-ta hai, toh Nifty mein further correction aane ki sambhavna hai. Upward movement ke liye Nifty ko dobara 25,850 – 25,900 ke resistance zone ko nikalna hoga.
+
+Lekin long-term investors ke liye ek badi khabar bhi hai! Kotak Neo ke Shrikant Chouhan ke mutabiq, Nifty ka agla bada long-term target **29,000** ka hai, aur unka manna hai ki 2027 mein Indian market lagbhag 15% tak ka return de sakta hai. Lekin short-term traders ko filhaal strict stop-loss aur caution ke sath trade karne ki salah di ja rahi hai.&quot;
+
+---
+
+### **SECTION 4: SENSEX ANALYSIS**
+
+**[Host]:** 
+&quot;Ab aate hain Bombay Stock Exchange ke flagship index **Sensex** par.
+
+Aaj **Sensex 83,968.29** ke level par band hua, jismein din ke dauran **694 points** ki bari girawat darj ki gayi. 
+
+*(On-screen Graphic: Sensex heat map showing red heavily on RIL, JSW Steel, and index heavyweights)*
+
+Sensex ki is 694 points ki girawat mein sabse bada yogdan Reliance Industries (RIL) aur JSW Steel ka raha. RIL akela Sensex ki girawat mein sabse bada dragger tha, jismein 3% se adhik ka cut dekha gaya. Iske alawa banking aur metal counters mein aayi profit-booking ne Sensex ko 84,000 ke psychological support ke neeche dhakel diya.
+
+Market depth ki baat karein toh Sensex ke 30 mein se majority stocks red zone mein trade kar rahe the. Technical setup dikha raha hai ki jab tak Sensex dobara 84,500 ke upar sustain nahi karta, tab tak har rise par selling pressure bana reh sakta hai.&quot;
+
+---
+
+### **SECTION 5: TOP IMPORTANT MARKET NEWS**
+
+**[Host]:** 
+&quot;Aaiye ab nazar daalte hain aaj ki 5 sabse badi aur important market headlines par jinhone aaj ke session ko sabse zyada influence kiya hai:
+
+**1. Reliance Industries mein ₹64,800 Crore ka Wipeout:**
+Reliance Industries ke shares mein aaj 3% ki bhari girawat aayi. Ek hi trading session mein investors ke ₹64,800 crore saaf ho gaye. Oil-to-telecom conglomerate mein global crude dynamics aur market-wide profit booking ki wajah se yeh sharp fall dekha gaya.
+
+**2. SpiceJet Crisis Deepens — BSE Trading Suspended:**
+SpiceJet ke investors ke liye aaj ka din kisi nightmare se kam nahi raha. Company ko Q4 mein ₹705 crore ka bada loss hua hai, auditor ne resign kar diya hai, aur flights ki halt 17 December tak badha di gayi hai. BSE par SpiceJet ki trading suspend kar di gayi hai. Company ne ab sarakar se $195 million (approx ₹1,600+ crore) ke emergency bailout loan aur tax refund ki maang ki hai.
+
+**3. Motilal Oswal Wealth Creation Study – ₹300 Lakh Crore Wealth Creation:**
+Motilal Oswal ne apni 30th Wealth Creation Study release ki hai. Is report ke mutabiq Indian market agle kuch salon mein ₹300 lakh crore ki wealth create kar sakta hai. Report mein highlights kiya gaya hai ki market ek baar phir PSU (Public Sector Undertakings) ke comeback aur structural growth stories ki taraf shift ho raha hai.
+
+**4. Govt to Sell SAIL Stake via OFS (Offer for Sale):**
+Sarkar ne State Authority of India Limited (SAIL) mein apni stake sell karne ka elaan kiya hai. Reports ke mutabiq sarkar OFS ke zariye $462 million (lagbhag ₹3,800 crore) tak ka stake bechegi. Is khabar ke aate hi SAIL ke share price mein girawat darj ki gayi.
+
+**5. Mutual Fund Redemptions Hit Record High:**
+Aaj aayi ek report ke mutabiq retail aur institutional mutual fund investors ne heavy profit-booking ki hai, jisse redemptions record high level par pahunch gaye hain. Rising valuation aur global uncertainty ke beech investors cash holding badha rahe hain.&quot;
+
+---
+
+### **SECTION 6: SECTOR-WISE DISCUSSION**
+
+**[Host]:** 
+&quot;Aaiye ab alag-alag sectors ki performance par vistar se baat karte hain:
+
+**1. Metal Sector:**
+Metal sector aaj sabse zyada pressure mein raha. JSW Steel lagbhag 4% gira, jabki SAIL mein OFS ki news ke baad selling dekhi gayi. Global economic slowdown ke concerns aur China competition ki wajah se metal space mein weakness bane hone ki baat kahi ja rahi hai.
+
+**2. Textile Sector (Top Performer):**
+Girate market mein bhi Textile sector ne kamaal ka performance dikhaya hai! Kitex Garments, Gokaldas Exports, aur Trident jaise textile stocks ne picchle ek mahine mein **33% tak ke gains** deliver kiye hain. Aaj bhi Trident ka stock 2 sessions mein 19% jump karke apne 52-week high ke bilkul kareeb pahunch gaya hai. Small-cap textile space mein heavy buying dekhi gayi.
+
+**3. Real Estate &amp; Commercial Space:**
+Real estate sector se positive news aayi hai. Ashiana Housing ne Bengaluru mein Senior Living Homes banane ke liye pact sign kiya hai jismein ₹1,000 crore ki revenue potential hai. Udhar commercial space mein Simpliwork ne Tata Realty se 3.5 lakh sq ft office space rent par liya hai. Small-cap builder Kolte-Patil ke shares mein bhi aaj 11% ka strong jump dekha gaya.
+
+**4. Defence &amp; Capital Goods:**
+Defence space mein PSU major Hindustan Aeronautics Limited (HAL) shine kar raha hai. HAL ko ₹650 crore ka naya defence contract mila hai, jiske baad stock 5% uchhal kar apne **52-week high** par pahunch gaya. Last 6 months mein HAL 32% up ho chuka hai.&quot;
+
+---
+
+### **SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS**
+
+**[Host]:** 
+&quot;Ab baat karte hain un individual stocks aur companies ki jo aaj kisi khabar ya strong technical move ki wajah se limelight mein the:
+
+*   **Ola Electric:** Mukul Agrawal ki marquee entry ke baad Ola Electric mein zabardast buying dekhi gayi. Stock 2 dino mein 12% aur ek hafte mein 20% jump kar chuka hai. kya yeh turnaround ka signal hai? Investors is par bariki se nazar banaye huye hain.
+*   **Swiggy &amp; Quick Commerce:** Swiggy apne Instamart operations ko 10 chote shahron se exit kar raha hai taaki profitability par focus kiya ja sake. Meanwhile, dairy shortage ke chalte Blinkit aur Instamart ne butter aur ghee ki purchases par capping laga di hai. Iske baavjood Swiggy aur Eternal ke stocks mein recovery signs dikhe hain.
+*   **Quick Heal Technologies:** Yeh small-cap IT stock 1 week mein 55% skyrockey ho chuka hai! Strong momentum ke chalte stock high volume par trade kar raha hai.
+*   **HPL Electric &amp; Power:** Stock ne aaj 20% ka Upper Circuit hit kiya hai. Picchle 5 salon mein is stock ne 326% ke multibagger returns diye hain.
+*   **Mphasis:** Blackstone dwara stake sale ke reports ke baad Mphasis ka stock 3% phisla.
+*   **IPO &amp; Recent Listings:** Encube Ethicals apne IPO price se 48% up listing gains ke sath trade kar raha hai. Glass Wall Systems mein 17% ka jump dekha gaya (IPO price se 65% up).
+*   **Bonus &amp; Split Stocks:** Jojo aur Avenique ke liye aaj 6:1 bonus issue aur stock split ke liye record eligibility ka aakhiri din tha (stocks 140% - 240% multibagger return de chuke hain). Udhar Bosch mein bonus/split ki record date se pehle thodi profit booking dekhi gayi.&quot;
+
+---
+
+### **SECTION 8: GLOBAL MARKET IMPACT**
+
+**[Host]:** 
+&quot;Indian market par hamesha Global cues ka bada asar hota hai. Toh international markets mein kya ho raha hai?
+
+*(On-screen Graphic: Global Markets Overview – Dow Jones down 500+ pts, Gold down, US Dollar index up)*
+
+**1. US Markets &amp; Fed Decision:**
+Wall Street par heavy tension hai. US Inflation data expected se zyada aane ke baad US Federal Reserve ke hawkish rate hike signals aaye hain. Is wajah se **Dow Jones 500 points se zyada tumble** ho gaya. Halanki S&amp;P 500 aur Nasdaq mein mix trend raha, lekin rate hike bets ke badhne se global risk-on sentiment ko jhatka laga hai.
+
+**2. Commodities (Gold, Silver &amp; Crypto):**
+Fed ke hawkish stance ke baad Gold aur Silver rates mein sharp fall dekha gaya. MCX Gold lagbhag ₹400/10g phisla hai aur Silver ₹1,200/kg drop hui hai. Halanki long-term target par FXEmpire ne ₹1.36 lakh/10g tak ka forecast kiya hai, lekin short term mein pressure hai. 
+Crypto market mein Bitcoin **$48,953** ke level par trade kar raha hai, jahan Fed rate hike ka d दबाव saaf dekha ja sakta hai.
+
+**3. Global Tech &amp; Auto News:**
+Tech giant Nvidia ne delayed quarterly report file kar di hai aur Corporate Governance clarity late hue CEO Jensen Huang ki salary cut karke $1 kar di hai! 
+Global auto space mein Audi ke layoffs ke baad Ford aur Mercedes-Benz bhi high production costs aur China competition ke chalte pressure face kar rahe hain. 
+Biotech sector mein Inventiva stock 84% crash ho gaya jab unka MASH drug trial fail ho gaya.&quot;
+
+---
+
+### **SECTION 9: FII / DII DISCUSSION**
+
+**[Host]:** 
+&quot;Ab aate hain Institutional Activity yani FII (Foreign Institutional Investors) aur DII (Domestic Institutional Investors) ke flow par.
+
+*(Host Note: Factual stance)*
+Dosto, aaj yaani 10 December 2026 ke trading session ke exact FII aur DII Net Buying ya Selling figures official data feed mein filhaal **uplabdh nahi hain (Not Available)**. 
+
+Lekin, agar hum overall market trend aur currency markets ko dekhein, toh Institutional tension saaf jahir hoti hai. State-run lenders ki taraf se strong Dollar bids aayi hain, jisne Rupee ko pressure mein dala hai aur market mein RBI (Reserve Bank of India) ke intervention ki speculation ko badha diya hai. Rupee 92.46 se 92.61 ke range mein fluctuate kar raha hai. 
+
+Iske alawa, Indian Bond Market mein new 10-year note supply aane se pehle bond prices inch lower huye hain aur yields par pressure dekha gaya hai. Mutual fund redemptions record high par hone se DII flows par bhi short-term impact padte hue dekha ja sakta hai.&quot;
+
+---
+
+### **SECTION 10: CORPORATE DEVELOPMENTS**
+
+**[Host]:** 
+&quot;Aaiye ab nazar daalte hain kuch badi Corporate aur Regulatory developments par:
+
+**1. Adani Group Retail Bond Sale:**
+Adani Group ke latest Retail Bond Sale ko investors se jabardast response mila hai. First day par hi retail investors ne bond issue ko heavily subscribe kiya hai, jo group ki debt raising capacity par investor confidence darshata hai.
+
+**2. SEBI &amp; SAT Regulations:**
+*   **SEBI Merchant Banker Framework:** Market regulator SEBI ne merchant bankers ke liye SBU (Single Business Unit) framework implement karne ki deadline ko extend karke **June 2027** kar diya hai.
+*   **Jane Street Case:** Securities Appellate Tribunal (SAT) ne SEBI ko order diya hai ki woh High-Frequency Trading firm Jane Street ke sath additional documents share karein.
+
+**3. NSE Mileage &amp; F&amp;O Additions:**
+*   National Stock Exchange (NSE) ab **₹6 lakh crore market cap club** mein enter kar chuka hai aur yeh duniya ki 9th most valuable exchange company ban gayi hai (IPO price se 38% up).
+*   NSE ne elaan kiya hai ki 30 December 2026 se 7 naye individual securities par F&amp;O (Futures &amp; Options) contracts launch kiye jayenge.
+
+**4. TVS Family Dispute:**
+TVS Group ke promoter family mein legal dispute aur gehraya hai. Madras High Court mein Venu Srinivasan aur Sudarshan Venu ke shares ko freeze karne ki याचिका par hearing chal rahi hai, jis par market ki bariki se nazar hai.&quot;
+
+---
+
+### **SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION**
+
+**[Host]:** 
+&quot;Kal ke trading session mein jaane se pehle, har trader aur investor ko in 4 key factors par sabse zyada dhyan dena hoga:
+
+**1. Global Inflation &amp; Fed Fallout:** US inflation noise aur Fed Rate Hike bets ke baad kal morning mein SGX/Gift Nifty aur Asian markets ka reaction dekhna critical hoga.
+
+**2. Nifty 25,700 Support Level:** Nifty ke liye 25,700 - 25,650 ek crucial support zone hai. Agar kal iske neeche opening hoti hai ya yeh break hota hai, toh market mein 25,500 tak ke doors khul sakte hain.
+
+**3. Rupee &amp; Bond Yields:** Rupee 92.46–92.61 ke aas-paas hai. State banks ki dollar buying aur RBI ka koi step currency volatility ko drive kar sakta hai.
+
+**4. Reliance Industries Recovery:** RIL ka 3% girna aaj pure Nifty ko le dooba. Kal RIL mein recovery aati hai ya further breakdown hota hai, yeh poore market ka trend tay karega.&quot;
+
+---
+
+### **SECTION 12: WHAT INVESTORS SHOULD MONITOR**
+
+**[Host]:** 
+&quot;Is tarah ke volatile aur correction phase mein ek sensible investor ko kya karna chahiye? 
+
+*   **Panic Selling Se Bchein:** Jab benchmark indices 600-700 points girte hain, toh ghabrakar acche quality stocks ko sell mat kariye. Historical data dikhata hai ki aise dips long-term wealth creation ke mauke hote hain (jaise Motilal Oswal ki study ne bhi highlight kiya hai).
+*   **Stock-Specific vs Index Action:** Index abhi weak ho sakta hai, lekin Textile (Trident, Kitex), Defence (HAL), aur Select Real Estate mein strong momentum hai. Sectoral rotation ko samjhiye.
+*   **OFS Opportunities:** SAIL jaise PSU stocks mein jab OFS aata hai, toh short-term price drop hota hai. Agar company ke fundamentals solid hain, toh OFS discount price par entry ka mauka ho sakta hai.
+*   **Upcoming IPOs &amp; Valuations:** Atomberg (₹7,000 cr valuation fan maker IPO) aur Oyo/Prism IPO jaise upcoming issues mein valuation ko zaroor check karein.&quot;
+
+---
+
+### **SECTION 13: EDUCATIONAL MARKET LESSON**
+
+**[Host]:** 
+&quot;Aaiye ab aate hain hamare sabse favourite segment par—**Educational Market Lesson**. 
+
+Aaj hum do bahut hi important corporate terms ko samjhenge jo aaj ki news mein trending the:
+
+**Topic 1: Offer for Sale (OFS) kya hota hai aur isse Share Price kyu girta hai?** *(Case Study: SAIL)*
+
+Jab kisi company ke promoters (jaise Govt of India) apni existing holding ko stock exchange ke zariye open market mein bechte hain, toh use **OFS** kehte hain. 
+
+*   **Price Fall Kyu Hota Hai?** OFS hamesha current market price (CMP) se thode discount par laya jata hai taaki investors ko attract kiya ja sake. Is wajah se secondary market mein traders aur investors CMP ko OFS floor price ke paas laane ke liye stock ko sell karte hain. Isliye SAIL ke announcement ke baad price neeche aaya.
+
+**Topic 2: Auditor Resignation – A Massive Red Flag!** *(Case Study: SpiceJet)*
+
+Jab bhi kisi company ka Statutory Auditor tenure khatam hone se pehle resignation deta hai, toh yeh stock market mein sabse bada Danger Warning signal (Red Flag) mana jata hai. 
+Iska matlab hota hai ki Auditor ko company ke financial accounts, debt reporting, ya management integrity mein koi badi gadbadi (irregularity) mili hai. SpiceJet ke case mein auditor resignation, ₹705 crore loss aur trading suspension yeh dikhata hai ki retail investors ko troubled companies se door rehna chahiye jab tak complete structural clarity na aaye.&quot;
+
+---
+
+### **SECTION 14: CONCLUSION**
+
+**[Host]:** 
+&quot;Toh dosto, yeh tha 10 December 2026 ke Indian Stock Market ka complete, unbiased aur 360-degree analysis. 
+
+Market mein filhaal short-term volatility aur US Fed ka pressure zaroor hai, lekin long-term India growth story solid bani hui hai. AAPKA aaj ke market sell-off par kya maanna hai? Kya aapne aaj apne portfolio mein koi naya stock add kiya ya profit book kiya? Humey comment karke zaroor batayein!
+
+Agar aapko yeh video informative aur factual laga, toh video ko **LIKE** zaroor karein, apne trader dosto ke sath **SHARE** karein, aur hamare channel ko **SUBSCRIBE** karke bell icon dabana na bhulein taaki koi bhi daily market update miss na ho.
+
+Milte hain agle video mein, tab tak ke liye Happy Investing aur apna khayal rakhein!&quot;
+
+---
+
+### **SECTION 15: FINANCIAL DISCLAIMER**
+
+**[Host]:** 
+*(Speaking clearly with disclaimer graphic displayed on screen)*
+
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+### **[END OF SCRIPT - METADATA &amp; EXTRAS]**
+
+---
+
+### **SEO TITLE:**
+Market Crash Today! Sensex Drops 694 Pts | Reliance Down 3% | SpiceJet Trading Suspended | Nifty &amp; Global Cues Analysis (10 Dec 2026)
+
+---
+
+### **THUMBNAIL TEXT:**
+*   🚨 MARKET CRASH! (Bold Red)
+*   Sensex -694 Pts | Nifty Below 25,750
+*   RIL Loss: ₹64,800 Cr! 📉
+*   SpiceJet Suspended 🚫
+*   What Next for Tomorrow?
+
+---
+
+### **VIDEO DESCRIPTION:**
+In today's Indian Stock Market analysis (10 December 2026), we break down the heavy sell-off on Dalal Street where Sensex plunged 694 points and Nifty 50 broke below 25,750. 
+
+Key Highlights Covered in This Video:
+1. Nifty 50 &amp; Sensex Technical Chart Analysis &amp; Support Levels.
+2. Reliance Industries (RIL) shares tumble 3% wiping out ₹64,800 Crore.
+3. SpiceJet Crisis: Trading suspended on BSE, ₹705 Cr loss, Auditor resigns, seeking $195M bailout.
+4. Global Market Shakeup: US Inflation data, Dow Jones tumbles 500+ points on US Fed rate hike bets.
+5. Motilal Oswal 30th Wealth Creation Study: ₹300 Lakh Crore potential &amp; PSU Comeback.
+6. Sector Watch: Textiles surge (Trident, Kitex), HAL hits 52-week high, Ola Electric jumps 12%.
+7. Educational Lesson: What is an OFS (SAIL Case Study) &amp; Why Auditor Resignation is a Red Flag.
+
+Watch the full video to stay ahead in the market!
+
+Disclaimer: &quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+### **HASHTAGS:**
+#StockMarketIndia #Nifty50 #Sensex #RelianceIndustries #SpiceJet #MarketCrash #GlobalMarkets #HAL #OlaElectric #TextileStocks #TechnicalAnalysis #InvestingForBeginners #ShareMarketNews
+
+---
+
+### **PINNED COMMENT:**
+📌 **Question of the Day:** Aaj ke market sell-off mein aapne konsa stock buy kiya ya sell kiya? Kya aapko lagta hai Nifty 25,600 tak phislyega? Apni rai niche comments mein zaroor share karein! 👇
+
+*Disclaimer: This video is purely for educational purposes and not a buy/sell recommendation.*
+
+---
+
+### **CHAPTER TIMESTAMPS:**
+*   00:00 - Introduction &amp; Market Shockers
+*   01:30 - Today's Indian Stock Market Overview
+*   03:15 - Nifty 50 Technical Breakdown &amp; Target
+*   05:00 - Sensex Analysis &amp; Major Draggers
+*   06:45 - Top 5 Important Market Headlines
+*   09:30 - Sector-Wise Analysis (Metal, Textile, Real Estate, Defence)
+*   11:45 - Key Trending Stocks (Ola Electric, HAL, Swiggy, Quick Heal)
+*   13:30 - Global Market Cues (US Fed, Dow Jones 500 Pts Drop, Gold/Silver)
+*   15:10 - FII / DII &amp; Currency Updates
+*   16:20 - Important Corporate Developments &amp; NSE Milestone
+*   17:30 - Crucial Factors for Tomorrow's Session
+*   18:40 - Investor Strategy in Market Volatility
+*   19:30 - Educational Lesson: OFS Explained &amp; Auditor Resignation Red Flag
+*   21:00 - Conclusion &amp; Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
