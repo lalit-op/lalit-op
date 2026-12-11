@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 11 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">11 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25656.19921875</dd></div>
+        <div><dt>Sensex</dt><dd>83839.7734375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**YOUTUBE VIDEO SCRIPT**
+
+**TITLE/TOPIC:** Global AI Crash, US Fed Stance, Tata Sons Listing &amp; Indian Market Analysis (11 December 2026)  
+**TARGET DURATION:** ~18–20 Minutes  
+**LANGUAGE:** Hindi (with English Financial Terminology)
+
+---
+
+### **[00:00 - 01:30] SECTION 1: OPENING HOOK &amp; INTRODUCTION**
+
+**(Anchor in studio, serious and engaging tone. Visuals show global market tickers flashing red, Wall Street charts plunging, and Nifty/Sensex numbers on screen.)**
+
+**Anchor:**  
+Namaskar dosto! Stock Market ki ek aur behad important aur action-packed video me aapka swagat hai. Aaj hai **11 December 2026**, aur aaj global markets se lekar Indian stock market tak, ek zabardast halchal dekhne ko mil rahi hai.
+
+Agar aapne kal raat US markets ki taraf nazar dali ho, toh Wall Street par ek bada sell-off dekhne ko mila hai. Dow Jones me lagbhag 1,400 points ki bhari girawat darj ki gayi, jabki S&amp;P 500 2% se zyada phisla aur Nasdaq me 3% ki badi girawat aayi. Is poori girawat ke piche sabse bada karann raha US Federal Reserve ka hawkish stance aur Global AI Tech stocks me aaya ek bada sell-off! Nvidia 5% se zyada gir gaya, aur Micron, AMD jaise AI-linked stocks me 10% tak ki girawat dekhne ko mili hai.
+
+Iska seedha asar aaj Asian markets aur hamare Indian stock market par padta hua dikh raha hai. GIFT Nifty se ek gap-down start ke signals mile hain. Wahi kal ke trading session me hamare domestic markets me Sensex 694 points phisla tha aur Nifty 25,750 ke neeche band hua tha. Reliance Industries aur JSW Steel jaise heavyweights me 4% tak ki girawat dekhi gayi, jisse ak अकेले Reliance se lagbhag ₹64,800 crore ki market wealth wipeout ho gayi.
+
+Lekin sirf girenge ya sambhlenge? Market me sirf girawat ki khabar nahi hai. Aaj hamare paas Tata Sons ki IPO listing ko lekar ek behad mahatvapurna update hai, jaha unhone RBI ko letter likhkar 180 din ke andar listing ka promise kiya hai. Iske alawa, AU Small Finance Bank ka ₹6,000 crore ka QIP, Groww aur Paytm me bade institutional block deals, aur SAIL ka OFS retail investors ke liye khulna—aaj baat karne ke liye bahut kuch hai!
+
+Aaj ke is 18-20 minute ke comprehensive video me hum step-by-step har ek khabar ki meena-mudi karenge. Market ka technical analysis karenge, global cues ko samjhenge, aur seekhenge ki volatile market me risk ko kaise manage kiya jaye. Video ko ant tak zaroor dekhiye kyunki end me hum ek bahut hi important Educational Market Lesson bhi discuss karenge!
+
+Chaliye, shuru karte hain!
+
+---
+
+### **[01:30 - 03:30] SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW**
+
+**(Visuals: On-screen graphic displaying Nifty 50 and Sensex current closing prices and key statistics.)**
+
+**Anchor:**  
+Sabse pehle baat karte hain hamare bhartiya share bazar ke tazataren aakdon ki. 
+
+Aagke market level par nazar dalein toh:
+* **Nifty 50 Index:** **25,656.20** ke level par trade kar raha hai.
+* **Sensex:** **83,839.77** ke level par bana hua hai.
+
+Kal ke session me humne dekha tha ki bhartiya bazar apni uchaiyon ko hold karne me nakam rahe. Market me upri staron se munafakhori yaani profit-booking dekhne ko mili. Sensex me 694 points ki badi girawat aayi aur Nifty 50 index 25,750 ke ahem support level ke neeche phisalke 25,656 par aagaya. 
+
+Kal ke session me girenge toh piche heavyweights ka hi hath tha. Reliance Industries (RIL) aur JSW Steel dono me lagbhag 4-4% ki badi girawat darj ki gayi. Akole Reliance Industries ke share price me aaye is sharp drop se RIL ke market cap me lagbhag ₹64,800 crore ka nuksan hua, jisse poore Nifty index par bhari dabav ban gaya.
+
+Aaj subah ke trading indicators ki baat karein toh GIFT Nifty ne ek clear gap-down start ka ishara diya. Asian markets me Nikkei, Kospi aur Taiwan indices red zone me trade kar rahe hain. Market analysts ka manna hai ki Nifty ka Relative Strength Index (RSI) ab 60 ke neeche slip ho chuka hai, jo short-term me aur profit-booking ki sambhavna ko jatata hai. Technical experts ab Nifty ke liye agle support levels par bariki se nazar rakhne ki salah de rahe hain.
+
+---
+
+### **[03:30 - 05:30] SECTION 3: GLOBAL MARKET BLOODBATH &amp; THE AI CRISIS**
+
+**(Visuals: Charts of Dow Jones, S&amp;P 500, Nasdaq, and stock cards of Nvidia, AMD, Micron.)**
+
+**Anchor:**  
+Ab chaliye chalte hain international markets ki taraf, kyunki waha se aaye zatke hi aaj poore globe me shares ko gira rahe hain. 
+
+Wall Street par kal raat ek tarah ka wipeout dekhne ko mila.
+* **Dow Jones Industrial Average:** Lagbhag 1,400 points neeche gir gaya.
+* **S&amp;P 500:** 2% se adhik toot gaya.
+* **Nasdaq Composite:** 3% se zyada phisla.
+
+**Is girawat ke piche 2 sabse bade reason hain:**
+
+**Pehla Reason: Global AI Trade Turns Sour (AI Stocks me Hahakar)**  
+Pichle do saalon se global markets ko jo AI (Artificial Intelligence) ka boom aage le ja raha tha, ab us par sawaliya nishan lagne lage hain. Tech giant **Nvidia** ke shares me 5% ki badi girawat aayi. Uske sath-sath Micron, AMD aur Nebius jaise AI sector se jude shares 10% tak toot gaye. 
+
+AI trade me yeh girawat kyu aayi? Iske do mukhya karann hain:
+1. Anthropic ke sath hone wali $45 billion ki deal me funding risks ke chalte Nvidia-backed data center firm Nscale apna data center bechne par vichar kar rahi hai. Isne investors ke andar AI capex (capital expenditure) aur return on investment ko lekar darr paida kar diya hai.
+2. US Lawmakers ne Nvidia ke CEO Jensen Huang ko ek closed-door hearing ke baad kafi kadi fatkar lagayi hai. Kuch lawmakers ne toh yahan tak kah diya ki unhe CEO pad par nahi rehna chahiye. US government ke is strict attitude aur tight regulations ne AI tech space me panic failaya hai.
+
+Iske alawa, tech sector me aur bhi news aayi hain—Microsoft me lagbhag 60,000 employees ke voluntary buyout offer me se 3,000 se 4,800 logon ke chhodne ki khabar hai, aur Boeing ne Washington me 737 MAX production impact ke bich hundreds of jobs cut kiye hain.
+
+---
+
+### **[05:30 - 07:15] SECTION 4: MACROECONOMICS: FED HAWKISH STANCE, DOLLAR, GOLD &amp; COMMODITIES**
+
+**(Visuals: US Dollar Index graph, Gold &amp; Silver bullion prices, Commodity graphics.)**
+
+**Anchor:**  
+Global sell-off ka **Doosra bada karann hai US Federal Reserve ka Hawkish Stance.**
+
+US Fed ne aane wale samay me aur interest rate hikes ke sanket diye hain. Market pehle expect kar raha tha ki Fed interest rate cuts karega, lekin US me stubborn inflation yaani ziddi mehangai ke aakdon ke baad Fed ne clear kar diya hai ki woh 2027 me 50 basis points tak rate hike kar sakta hai. 
+
+Is hawkish commentary ka sidha asar currencies aur commodities par pada hai:
+
+* **King Dollar reigns supreme:** US Federal Reserve ke rate hike signals ke baad US Dollar me ek zabardast jump dekhne ko mila hai. Foreign currencies ke mukable Dollar Mazboot hua hai, khaskar Japanese Yen ke khilaf Dollar ne bada gain darj kiya hai. 
+* **Indian Rupee Update:** Rupee early trade me 12 paise sambhalkar 92.46 per US Dollar ke level par dekha gaya. Lekin state-run banks ki taraf se strong dollar demand ki wajah se Rupee par pressure bana hua hai, aur market me yeh charcha hai ki RBI currency ko stabilize karne ke liye intervene kar sakta hai.
+* **Gold &amp; Silver Crash:** US Rate hike expectations ke karann Gold aur Silver ke daam me tezi se girawat aayi hai. Gold weekly drop ki taraf badh raha hai. MCX par Gold ₹400 per 10 gram gir gaya hai, jabki Silver ₹1,200 per kg sasti hui hai. Bullion markets ab US Fed ke aage ke faislon par nazar tikaye hue hain.
+* **Crude Oil &amp; Agricultural Commodities:** Oil prices filhal macroeconomic signals par depend hokar rangebound movement kar rahi hain. Wahi, Soybeans me export demand ki wajah se tezi dekhi gayi, lekin Corn ke daam me girawat aayi kyunki USDA ne US export targets cut kar diye hain.
+
+---
+
+### **[07:15 - 09:30] SECTION 5: MAJOR INDIAN NEWS: TATA SONS IPO UPDATE &amp; TATA GROUP**
+
+**(Visuals: Tata Sons logo, Tata Group companies' stock cards, photos of Ratan Tata / Tata leadership.)**
+
+**Anchor:**  
+Ab baat karte hain aaj ki sabse badi domestic corporate news ki, jo judi hai **Tata Group** aur **Tata Sons** se.
+
+Tata Sons ne Reserve Bank of India (RBI) ko ek letter likha hai. Is letter me Tata Sons ne promise kiya hai ki shareholder approval milne ke 180 dino ke andar company apna Initial Public Offer (IPO) bring karegi aur stock exchanges par list hogi. December 11 ki deadline se thik pehle aaye is development ne poore stock market aur Tata Group investors ka dhyan apni taraf kheench liya hai.
+
+Lekin is poore maamle me ek twist bhi hai. Veteran financier **R. Thyagarajan** ne Tata Sons ki forced listing par warning dete hue kaha hai: *&quot;Don't kick a machine that works.&quot;* Unka manna hai ki Tata Sons jaisi well-functioning aur core investment company ko zabardasti public list karwane se uske operating structure par asar pad sakta hai.
+
+**Investors ke liye iska kya matlab hai?**
+Market experts aur brokerage houses ab un Tata Group stocks ko identify karne me lage hain jinhe Tata Sons ki is listing plan se sabse zyada fayda hoga. Tata Investment Corporation, Tata Motors, aur Tata Chemicals jaise stocks focus me rahenge. 
+
+Iske alawa Tata Group se judi kuch aur khabrein bhi hain:
+* **Tata Realty &amp; Simpliwork:** Simpliwork ne Tata Realty se 3.5 lakh sq ft office space rent par liya hai, jo commercial real estate me strong demand ko darshata hai.
+* **Tata Elxsi:** Long-term investors ke liye Tata Elxsi par analysts ke views aaye hain, jo aane wale 5 saalon me drives aur growth potential ka visheshleshan kar rahe hain.
+
+---
+
+### **[09:30 - 12:00] SECTION 6: MAJOR CORPORATE ACTIONS, BLOCK DEALS &amp; FUNDRAISING**
+
+**(Visuals: Company logos for Groww, Paytm, AU Small Finance Bank, SAIL, Mphasis.)**
+
+**Anchor:**  
+Dosto, aaj primary market aur secondary block deal space me behad bade transactions dekhne ko mile hain. Chaliye unhe detail me samajhte hain:
+
+**1. Groww Block Deal ($249 Million):**  
+Venture capital giants **Sequoia Capital** aur **Peak XV** ne Indian investment platform Groww me apni holding ka bada hissa becha hai. Unhone block deals ke zariye $249 million (lagbhag ₹2,000 crore se adhik) ke shares sell kiye hain. Private equity funds dwara yeh cash-out market liquidity aur valutuion shifts ko darshata hai.
+
+**2. Paytm Stake Sale (₹2,000 Crore):**  
+Fintech giant Paytm me bhi early investors **SAIF** aur **Elevation Capital** ne ₹2,000 crore ke shares sell karke apni holding aur kam ki hai. Stake trimming ka yeh ek aur bada round hai.
+
+**3. AU Small Finance Bank QIP (₹6,000 Crore):**  
+Banking sector me AU Small Finance Bank ne Qualified Institutional Placement (QIP) ke zariye ₹6,000 crore ka bada capital raise kiya hai. Is fundraise se bank ki balance sheet aur capital adequacy ratio ko kafi majbooti milegi.
+
+**4. Government to Sell Stake in SAIL (₹3,800 Crore / $462 Million):**  
+Public Sector Undertaking (PSU) giant Steel Authority of India Ltd (SAIL) me Bharat Sarkar Offer for Sale (OFS) ke zariye $462 million (lagbhag ₹3,800+ crore) tak ki hissedari bech rahi hai. Retail investors ke liye yeh OFS aaj open ho raha hai. Retailers ko isme subscribe karna chahiye ya nahi, ispar analysts mix views de rahe hain.
+
+**5. Mphasis Shares Drop on Blackstone Reports:**  
+IT services firm Mphasis ke shares me 3% ki girawat dekhi gayi jab promoter entity Blackstone dwara potential stake sale ki khabrein samne aayin.
+
+**6. NSE Enters ₹6 Lakh Crore M-Cap Club:**  
+National Stock Exchange (NSE) ne ek naya mestone haasil kiya hai. NSE ab ₹6 lakh crore market cap club me shamil ho gayi hai aur India ki 9th most valuable company ban chuki hai. Yeh apne IPO price se 38% upar trade kar rahi hai.
+
+---
+
+### **[12:00 - 14:15] SECTION 7: SECTORAL TRENDS &amp; INDIVIDUAL STOCKS IN FOCUS**
+
+**(Visuals: Heatmap of Indian stock sectors - Tech red, Textiles green, Real Estate stock cards.)**
+
+**Anchor:**  
+Aaiye ab alag-alag sectors aur unse jude specific stocks ka haal jaan lete hain:
+
+**A. Real Estate &amp; Infrastructure:**
+* **Ashiana Housing:** Ashiana Housing ne Bengaluru me senior living homes banane ke liye ek bada pact sign kiya hai, jisme lagbhag ₹1,000 crore ke revenue potential ka anuman hai.
+* **KEC International:** KEC International ke shares me 8% ki tezi dekhi gayi, halanki yeh stock 2026 me ab tak 57% gir chuka hai. Is me hue rebound par investors ki nazar hai.
+
+**B. Textile Sector Surge:**
+Pichle ek mahine me textile sector ke kuch selected stocks ne zabardast performance di hai. **Kitex Garments, Gokaldas Exports, aur Trident** jaise textile shares me ek mahine me 33% tak ke gains dekhe gaye hain. Export demand aur sectoral rotation ka fayda is sector ko mil raha hai.
+
+**C. Motilal Oswal Wealth Creation Study - PSU Comeback:**
+Motilal Oswal ki Wealth Creation Study ke mutabiq, Indian market ne ₹300 lakh crore ki wealth create ki hai aur ab bazaron me fir se **PSU Comeback** dekhne ko mil raha hai. Wealth creation me Public Sector Undertakings ab leadership position me wapas laut rahe hain.
+
+**D. Technical Stock Movers (Breakouts &amp; Breakdown):**
+* **Negative Breakout (200-DMA Breakdown):** Aaj 5 aise ahem stocks hain jinhone apne critical 200-Day Moving Average (200-DMA) ke neeche closing di hai. Isme Inox Wind jaise stocks shamil hain jo ek mahine me 24% tak phisal kar 52-week low par pahunch chuke hain.
+* **Positive Breakout:** Dusri taraf, Godrej Industries me RSI Trending Up ka pattern dekha gaya hai, aur JSW Infrastructure apne Volume Weighted Average Price (VWAP) ke upar close hone me kamyab raha hai. Bank of India ne bhi pichle ek mahine me 25% rally ke sath 52-week high hit kiya hai.
+
+---
+
+### **[14:15 - 15:45] SECTION 8: REGULATORY &amp; MARKET INFRASTRUCTURE UPDATES**
+
+**(Visuals: SEBI logo, SAT building visual, NSE screen.)**
+
+**Anchor:**  
+Chaliye ab baat karte hain capital market regulators SEBI, SAT aur Stock Exchanges ke kuch naye rules aur decisions ke baare me:
+
+**1. SAT Directive on Jane Street Case:**  
+Securities Appellate Tribunal (SAT) ne Market Regulator SEBI ko nirdesh diya hai ki woh Jane Street maamle me requested additional data unke sath share kare. High-frequency trading aur market manipulation algorithmic checks ke leke yeh maamla kafi important bana hua hai.
+
+**2. SEBI’s New ESG Framework &amp; SBU Extension:**  
+SEBI ne ESG (Environmental, Social, Governance) Rating Framework ko naye siras se propose kiya hai taaki new players ke liye entry barriers kam kiye ja sakein. Iske alawa, SEBI ne Merchant Bankers ke liye Strategic Business Unit (SBU) framework implement karne ki deadline ko extend karke **June 2027** kar diya hai.
+
+**3. NSE Introduces 7 New F&amp;O Stocks:**  
+National Stock Exchange (NSE) ne announcement ki hai ki **30 December** se Derivative (F&amp;O) segment me 7 naye individual securities ko add kiya jayega. Isse traders ko F&amp;O segment me nayi hedging aur trading opportunities milengi.
+
+---
+
+### **[15:45 - 17:00] SECTION 9: INSTITUTIONAL FLOWS &amp; FACTORS FOR NEXT TRADING SESSION**
+
+**(Visuals: FII/DII icon graphics, Trading desk setup, Key factors checklist.)**
+
+**Anchor:**  
+**FII / DII Institutional Discussion:**  
+*Note: Aaj ke official daily data sheet me FII aur DII ke exact Net Buy/Sell daily figures display nahi kiye gaye hain.* Lekin overall institutional activity aur rupee-bond market flows ko dekhte hue yeh spasht hai ki foreign institutional investors (FIIs) Dollar strengthen hone aur US Treasury yields badhne ki wajah se emerging markets se cautious stance apnaye hue hain. Mass block deals (jaise Groww aur Paytm me VC/PE firms ka exit) yeh darshata hai ki private aur public institutions profit lock-in kar rahe hain.
+
+**Agle Trading Session Ke Liye Sabse Important Factors:**
+
+Agle trading session me jate waqt har trader aur investor ko in 5 mukhya baaton ka dhyan rakhna chahiye:
+
+1. **US Fed Rate Hike &amp; Wall Street Follow-through:** Aaj raat US markets me kya dip-buying aati hai ya sell-off continue hota hai, yeh kal ke Indian markets ka tone set karega.
+2. **GIFT Nifty &amp; Asian Markets:** Subah GIFT Nifty ki opening aur Asian peers (Nikkei, Kospi) ka behavior.
+3. **Dollar Index &amp; Rupee Movement:** Agar Dollar Index 105-106 ke upar nikalta hai, toh Rupee 92.50+ ke level par pressure feel karega, jisse RBI intervene kar sakta hai.
+4. **Reliance Industries &amp; Banking Heavyweights:** Reliance aur AU Small Finance Bank/Bank of India jaise stocks me sentiment kaisa rehta hai, kyunki RIL ka 4% drop Nifty ko neeche kheench raha hai.
+5. **SAIL OFS Response:** Retail category me SAIL OFS ka subscription numbers market mood ko reflect karenge.
+
+---
+
+### **[17:00 - 18:45] SECTION 10: EDUCATIONAL MARKET LESSON**
+
+**(Visuals: Animated graphic explaining 200-DMA and VWAP with technical chart illustrations.)**
+
+**Anchor:**  
+Dosto, jaisa ki hum har video me seekhte hain, aaj ka humara **Educational Market Lesson** hai:  
+**&quot;200-DMA aur VWAP ko Volatile Market me Risk Management ke liye kaise use karein?&quot;**
+
+Aaj ke news headlines me aapne do terms sune:  
+1. *5 stocks closed below 200-DMA*  
+2. *Stocks rising above VWAP*
+
+Aaiye inka aasan bhasha me matlab aur trading strategy samjhte hain:
+
+**1. 200-Day Moving Average (200-DMA):**  
+200-DMA kisi bhi stock ka pichle 200 dino ka average closing price hota hai. Isse hum market ka **Long-term Trend** samajhte hain.
+* **Golden Rule:** Agar koi stock apne 200-DMA ke upar trade kar raha hai, toh woh long-term bull trend me hai. Lekin jab koi stock bade volume ke sath apne 200-DMA ko neeche ki taraf break karta hai (jaise aaj ke 5 stocks ne kiya), toh use **Negative Breakout** ya **Bearish Trend Signal** mana jata hai. Long-term investors ko aise stocks me naye buying se bachna chahiye jab tak trend reversal na ho.
+
+**2. Volume Weighted Average Price (VWAP):**  
+VWAP intraday traders ka sabse pyara indicator hai. Yeh indicator sirf price nahi, balki price ke sath kitna **Volume** trade hua hai, uska average batata hai.
+* **Trading Rule:** Agar stock ka current price VWAP ke upar cross karta hai, toh iska matlab hai ki buyers (bade institutions) us price par aggressively kharidari kar rahe hain. Intraday trading me hamesha VWAP ke upar hi Buy positions banani chahiye.
+
+Market me jab volatile fluctuations ho, toh bina Moving Averages aur VWAP ke blindly enter karna khatarnak ho sakta hai. Technical indicators aapko emotions se door rakhkar disciplined trading karne me madad karte hain.
+
+---
+
+### **[18:45 - 20:00] SECTION 11: CONCLUSION, OUTRO &amp; DISCLAIMER**
+
+**(Visuals: Anchor wrapping up, End screens showing subscribe button, social links, and legal disclaimer text.)**
+
+**Anchor:**  
+Toh dosto, yeh tha **11 December 2026** ka poora market wrap-up. US markets me AI sell-off aur Fed ke hawkish signals ne global markets me thoda darr zaroor paida kiya hai, lekin Indian market me structural strength aur corporate developments (jaise Tata Sons listing, QIPs, aur PSU wealth creation) long-term opportunities bhi create kar rahe hain.
+
+Aapka is market correction par kya manna hai? Kya aapko lagta hai ki Nifty yahan se sambhlega ya aur girawat aayegi? Aur kya aap Tata Sons ke IPO ka wait kar rahe hain? Humey comment karke zaroor batayein!
+
+Agar aapko yeh detailed video informative aur madadgar laga ho, toh video ko **LIKE** zaroor karein, apne dosto aur trader groups ke sath **SHARE** karein, aur hamare channel ko **SUBSCRIBE** karke bell icon ko dabana na bhoolein taaki koi bhi market update miss na ho.
+
+**Mandatory Disclaimer:**  
+Please screen par diye gaye disclaimer ko dhyan se padhein.
+
+*(On Screen Text &amp; Voiceover)*  
+*&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;*
+
+Aap sabhi se milte hain agle video me. Tab tak ke liye, Happy Investing &amp; Trade Safely! Jai Hind!
+
+---
+
+### **METADATA &amp; ADDITIONAL CONTENT**
+
+#### **SEO TITLE:**
+Market Crash Today! US AI Stocks Sell-Off, Fed Rate Signals | Tata Sons IPO Update &amp; Nifty Prediction (11 Dec 2026)
+
+#### **THUMBNAIL TEXT:**
+* **Line 1:** Market Crash Danger! 📉
+* **Line 2:** Dow Jones 1,400 Pts Drop | AI Stocks Crash
+* **Line 3:** Tata Sons IPO 180-Day Rule! 🚀
+
+#### **VIDEO DESCRIPTION:**
+Market Update 11 December 2026: Global markets are facing a sharp sell-off led by a 1,400-point fall in Dow Jones, Nasdaq drop, and AI tech stocks like Nvidia plummeting. In this video, we analyze the impact on Nifty 50, Sensex, and key sectors.
+
+Key Topics Covered in Today's Video:
+1. Indian Stock Market Overview: Nifty at 25,656 &amp; Sensex at 83,839
+2. Global Market Crash: Dow Jones drops 1400 pts, S&amp;P 500 down 2%, AI stocks fall
+3. US Fed Hawkish Stance: Rate hike signals, King Dollar &amp; Impact on Gold/Silver
+4. Tata Sons Listing Update: Letter to RBI pledging listing within 180 days
+5. Major Block Deals &amp; Fundraising: Groww ($249M), Paytm (₹2000 Cr), AU Bank QIP (₹6000 Cr)
+6. SAIL OFS for Retail Investors
+7. Technical Stock Analysis &amp; Sectoral Performance
+8. Educational Lesson: How to use 200-DMA &amp; VWAP in Volatile Markets
+
+#StockMarket #Nifty50 #Sensex #TataSonsIPO #Nvidia #GlobalMarket #FinancialNews #IndianStockMarket
+
+#### **HASHTAGS:**
+#StockMarketIndia #NiftyPrediction #GlobalMarketCrash #TataSonsIPO #ShareMarketNews #TechnicalAnalysis #NvidiaCrash #FedRateHike
+
+#### **PINNED COMMENT:**
+📌 **Aaj ka Sawal:** US Fed ke hawkish signals aur Global AI stocks me girawat ke piche kya aapko lagta hai Nifty me 25,500 tak ki girawat aayegi? Aur kya aap Tata Sons ke upcoming IPO me apply karne ke liye excited hain? Apni rai niche comments me zaroor share karein! 👇
+
+*(Disclaimer: Yeh video sirf education aur information ke purpose ke liye hai. Koi bhi investment faisla lene se pehle apne financial advisor se consult karein.)*
+
+#### **CHAPTER TIMESTAMPS:**
+* `00:00` - Introduction &amp; Market Overview
+* `01:30` - Nifty 50 &amp; Sensex Closing Analysis
+* `03:30` - Wall Street Crash &amp; AI Tech Sell-Off (Nvidia, AMD)
+* `05:30` - US Fed Stance, Dollar Index, Gold &amp; Commodities
+* `07:15` - Big News: Tata Sons IPO Listing Update &amp; RBI Letter
+* `09:30` - Block Deals &amp; Fundraising (Groww, Paytm, AU Bank QIP)
+* `12:00` - Sectoral Trends, Textiles &amp; 200-DMA Movers
+* `14:15` - Regulatory News: SEBI, SAT &amp; NSE New F&amp;O Stocks
+* `15:45` - Institutional Activity &amp; Crucial Factors for Tomorrow
+* `17:00` - Educational Market Lesson: 200-DMA &amp; VWAP Strategy
+* `18:45` - Conclusion &amp; Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
