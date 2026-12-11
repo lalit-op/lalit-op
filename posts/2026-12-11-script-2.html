@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 11 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">11 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25921.80078125</dd></div>
+        <div><dt>Sensex</dt><dd>84605.1875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script: Daily Stock Market Analysis (11 December 2026)
+
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Hindi (with English Financial Terms)  
+**Tone:** Professional, Analytical, Factual, Engaging  
+
+---
+
+## SCRIPT CONTENT
+
+---
+
+### SECTION 1: OPENING HOOK (प्रारंभिक हुक)
+
+**[Visual: Host standing in a studio with a live trading desk graphic background. Screen highlights &quot;11 December 2026: Market Wrap-up&quot;]**
+
+**Host (Hindi):**  
+नमस्कार दोस्तों! YouTube के आज के इस स्पेशल स्टॉक मार्केट एनालिसिस वीडियो में आपका स्वागत है। आज 11 दिसंबर 2026 का दिन भारतीय शेयर बाजार के लिए बेहद हलचल भरा और महत्वपूर्ण साबित हुआ है। 
+
+एक तरफ जहां अमरीका के वॉल स्ट्रीट पर AI यानी आर्टिफिशियल इंटेलिजेंस की फंडिंग और वैल्युएशन को लेकर हाहाकार मचा हुआ है, डाउ जोन्स 1,400 पॉइंट टूट गया और नैस्डैक 3% गिर गया—वहीं दूसरी तरफ हमारे भारतीय बाजार ने गजब की मजबूती दिखाई है। 
+
+आज सेंसेक्स में 765 अंकों से ज्यादा की जोरदार तेजी देखने को मिली और निफ्टी 50 ने 25,900 के अहम स्तर के ऊपर अपनी क्लोजिंग दर्ज की है! 
+
+लेकिन दोस्तों, आज केवल सूचकांकों की तेजी ही खबर नहीं है। आज मार्केट में कॉर्पोरेट और मैक्रो लेवल पर कई बड़े धमाके हुए हैं:
+- **Reliance Industries** और केंद्र सरकार के बीच सालों पुराना KG-D6 गैस विवाद आखिरकार ₹16,371 करोड़ के सेटलमेंट के साथ सुलझ गया है।
+- **Tata Sons** ने RBI को खत लिखकर शेयरधारक मंजूरी मिलने के 180 दिनों के अंदर लिस्टिंग का वादा किया है।
+- **Gold और Silver** में भारी गिरावट आई है—सोना ₹1.25 लाख के स्तर पर आ गया है, जबकि चांदी अपने ऑल-टाइम हाई से 64% तक क्रैश हो चुकी है!
+- **OYO** का ₹3,350 करोड़ का IPO आज से खुल चुका है, और **Groww** में Sequoia और Peak XV ने $249 मिलियन की बड़ी ब्लॉक डील की है।
+
+अगर आप शेयर बाजार में ट्रेडिंग करते हैं या लॉन्ग-टर्म इनवेस्टमेंट करते हैं, तो आज का यह 18 से 20 मिनट का वीडियो आपके लिए बेहद क्रिटिकल होने वाला है। आज हम ग्लोबल टेक क्रैश, डोमेस्टिक मार्केट की मजबूती, सेक्टर-वाइज परफॉर्मेंस और ब्रोकरेज की रिपोर्ट का पूरा बारीक विश्लेषण करेंगे। 
+
+इसलिए वीडियो को बिना स्किप किए अंत तक जरूर देखें। आइए, आज के मार्केट एनालिसिस को विस्तार से शुरू करते हैं!
+
+---
+
+### SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW (आज का बाजार अवलोकन)
+
+**[Visual: Screen shows Nifty 50 and Sensex closing figures along with heatmaps of gainers and losers]**
+
+**Host (Hindi):**  
+सबसे पहले बात करते हैं आज 11 दिसंबर 2026 के ओवरऑल मार्केट सेंटिमेंट की। आज सुबह जब ग्लोबल संकेत आए थे, तब एशियाई बाजारों में भारी घबराहट थी। निकेई, कोस्पी और ताइवान के बाजारों में AI स्टॉक्स की वजह से बिकवाली हावी थी। लेकिन भारतीय बाजारों ने इन ग्लोबल संकेतों को नजरअंदाज करते हुए शानदार वापसी की।
+
+कच्चे तेल (Crude Oil) की कीमतों में आई गिरावट और भारतीय अर्थव्यवस्था की मजबूत फंडामेंटल्स की वजह से भारतीय बाजार में निचले स्तरों से बेहतरीन रिकवरी देखने को मिली। 
+
+रुपये (Indian Rupee) की बात करें तो हफ्ते के दौरान कच्चे तेल में गिरावट के चलते रुपये में मजबूती दर्ज की गई, हालांकि शुरुआती कारोबार में रुपया डॉलर के मुकाबले 92.46 के स्तर पर देखा गया था। विदेशी फंड्स ने AI की चिंताओं के कारण ग्लोबल टेक से पैसा निकालकर भारतीय एसेट्स की तरफ री-रूट किया, जिसने हमारे घरेलू बाजार को एक मजबूत सहारा दिया।
+
+स्मॉलकैप और मिडकैप सेगमेंट में भी आज चुनिंदा शेयरों में बंपर एक्शन देखने को मिला। हालांकि, मार्केट में वोलैटिलिटी पूरी तरह खत्म नहीं हुई है, क्योंकि बॉन्ड मार्केट और ग्लोबल क्रेडिट मार्केट से 2027 के लिए रिकॉर्ड डेट सप्लाई के संकेत मिल रहे हैं।
+
+---
+
+### SECTION 3: NIFTY 50 ANALYSIS (निफ्टी 50 का विस्तृत विश्लेषण)
+
+**[Visual: Chart showing Nifty 50 closing level of 25,921.80 with support/resistance lines]**
+
+**Host (Hindi):**  
+आइए अब आंकड़ों पर नजर डालते हैं। 
+
+आज निफ्टी 50 (Nifty 50) की क्लोजिंग **25,921.80** के स्तर पर हुई है। निफ्टी आज 25,900 का साइकोलॉजिकल और टेक्निकल लेवल पार करके बंद होने में कामयाब रहा। 
+
+**निफ्टी के ड्राइवर्स और ड्रैगर्स:**
+आज निफ्टी को ऊपर ले जाने में ऑटोमोबाइल और एविएशन सेक्टर के शेयरों की अहम भूमिका रही। उदाहरण के तौर पर, **TMPV** और **IndiGo (InterGlobe Aviation)** के शेयरों में 3% तक का उछाल दर्ज किया गया। IndiGo का शेयर आज अपने 52-वीक हाई के बेहद करीब पहुंच गया।
+
+दूसरी तरफ, अगर हम 2026 के टॉप निफ्टी लैगार्ड्स यानी पिछड़ने वाले दिग्गजों की बात करें, तो 2026 के पूरे साल में **Infosys** और **HDFC Bank** जैसे बड़े भारांक (weightage) वाले शेयरों ने इंडेक्स की रफ्तार पर दबाव बनाए रखा है। 
+
+**टेक्निकल इंडिकेटर्स:**
+- **RSI (Relative Strength Index):** Nifty 500 इंडेक्स में शामिल ऑनलाइन फूड डिलीवरी दिग्गज **Swiggy** उन 4 प्रमुख शेयरों में शामिल रहा जिनका RSI ऊपर की तरफ (Trending Up) जाता हुआ दिखाई दे रहा है, जो शॉर्ट-टर्म बुलिश मोमेंटम का संकेत देता है।
+- **VWAP (Volume Weighted Average Price):** **Graphite India** समेत 4 शेयर आज अपने VWAP के नीचे क्लोज हुए हैं, जो इंट्राडे वीकनेस की ओर इशारा करता है। वहीं **JSW Infrastructure** उन 5 शेयरों में शामिल रहा जो अपने VWAP के ऊपर निकलने में सफल रहे।
+- **200-DMA Breakdown:** मार्केट की इस तेजी के बावजूद, 5 ऐसे शेयर रहे जिन्होंने नेगेटिव ब्रेकआउट दिया और अपने 200-डे सिंपल मूविंग एवरेज (200-DMA) के नीचे क्लोजिंग दी।
+
+निफ्टी का 25,900 के ऊपर बंद होना बुल्स के लिए एक सकारात्मक संकेत है, लेकिन 26,000 का स्तर पार करना अगले हफ्ते के लिए एक बड़ा टेस्ट होगा।
+
+---
+
+### SECTION 4: SENSEX ANALYSIS (सेंसेक्स का विश्लेषण)
+
+**[Visual: Sensex chart showing +765 points rally to 84,605.19]**
+
+**Host (Hindi):**  
+अब बात करते हैं बॉम्बे स्टॉक एक्सचेंज यानी BSE के बेंचमार्क इंडेक्स **Sensex** की।
+
+आज सेंसेक्स में जबरदस्त खरीदारी का माहौल रहा। सेंसेक्स **765 अंक** की बड़ी बढ़त के साथ **84,605.18** के स्तर पर बंद हुआ। 
+
+सेंसेक्स की इस 765 पॉइंट की रैली में सबसे बड़ा योगदान ऑटो, इंफ्रास्ट्रक्चर और इंडस्ट्रियल सेक्टर के चुनिंदा दिग्गजों का रहा। भले ही अमरीका के Dow Jones में 1,400 पॉइंट की ऐतिहासिक गिरावट आई हो, लेकिन सेंसेक्स ने आज साबित कर दिया कि भारतीय बाजार का स्ट्रक्चर डोमेस्टिक लिक्विडिटी के दम पर काफी मजबूत बना हुआ है।
+
+सेंसेक्स का 84,600 के पार बंद होना यह दर्शाता है कि निवेशकों का भरोसा भारतीय कंपनियों की अर्निंग्स और भारत की मैक्रो-इकोनॉमिक ग्रोथ पर बना हुआ है।
+
+---
+
+### SECTION 5: TOP IMPORTANT MARKET NEWS (आज की सबसे बड़ी खबरें)
+
+**[Visual: Graphic cards popping up for top headlines: Reliance Settlement, Tata Sons RBI Letter, Global AI Meltdown, Commodity Shock]**
+
+**Host (Hindi):**  
+चलिए अब बढ़ते हैं आज की सबसे महत्वपूर्ण खबरों की तरफ, जिनका असर आने वाले दिनों में भी आपके पोर्टफोलियो पर दिखने वाला है।
+
+#### 1. Reliance Industries और केंद्र सरकार के बीच KG-D6 विवाद सुलझा
+आज की सबसे बड़ी कॉर्पोरेट खबर Reliance Industries Limited (RIL) से जुड़ी है। Reliance Industries और केंद्र सरकार के बीच कृष्णा गोदावरी (KG-D6) बेसिन में गैस उत्पादन को लेकर लंबे समय से चला आ रहा कानूनी विवाद आखिरकार खत्म हो गया है। मध्यस्थता (Mediation) के जरिए दोनों पक्षों के बीच **₹16,371 करोड़ का सेटलमेंट** तय हुआ है। इस विवाद के सुलझने से रिलायंस के ऊपर से एक बड़ा ओवरहैंग (अनिश्चितता) खत्म हो गया है, जो कंपनी के शेयर के लिए लॉन्ग-टर्म में पॉजिटिव माना जा रहा है।
+
+#### 2. Tata Sons का RBI को पत्र: 180 दिनों में लिस्टिंग का वादा
+टाटा ग्रुप की होल्डिंग कंपनी **Tata Sons** ने भारतीय रिजर्व बैंक (RBI) को लेटर लिखा है। इसमें कंपनी ने वादा किया है कि शेयरधारकों से अंतिम मंजूरी मिलने के 180 दिनों के भीतर कंपनी शेयर बाजार में लिस्ट (IPO) हो जाएगी। RBI के कोर इनवेस्टमेंट कंपनी (CIC) नियमों के तहत टाटा संस को लिस्ट होना अनिवार्य है, और इस खत से बाजार में टाटा ग्रुप के शेयरों को लेकर काफी उत्साह देखा जा रहा है।
+
+#### 3. वैश्विक AI मार्केट में भारी तबाही: Wall Street और Nvidia पर दबाव
+अमरीकी बाजार यानी वॉल स्ट्रीट से बहुत ही चिंताजनक संकेत आ रहे हैं। आर्टिफिशियल इंटेलिजेंस (AI) कंपनियों की भारी फंडिंग और उनके कैश फ्लो को लेकर अमरीकी निवेशकों की चिंताएं बढ़ गई हैं। 
+- Dow Jones में 1,400 पॉइंट की गिरावट आई।
+- S&amp;P 500 में 2% से ज्यादा का क्रैश देखा गया।
+- Nasdaq में 3% की गिरावट दर्ज की गई।
+- AI चिप दिग्गज **Nvidia** का शेयर 5% तक टूट गया। इसके अलावा Micron, AMD और Nebius के शेयरों में 10% तक की भारी गिरावट आई। 
+- **Caterpillar** के शेयर में AI फंडिंग की चिंताओं के कारण भारी क्रैश हुआ, और मेमोरी चिप मेकर **SanDisk** के शेयर में भी 5 प्रमुख कारणों से तेज गिरावट दर्ज की गई।
+- अमरीकी सांसदों ने closed-door सुनवाई के बाद Nvidia के CEO जेन्सेन हुआंग (Jensen Huang) की तीखी आलोचना की है। इस बीच रिपोर्ट आई है कि Jensen Huang का सैलरी स्ट्रक्चर $1 का है, जबकि CFO कोलेट क्रेस (Colette Kress) का पैकेज $20 मिलियन है।
+
+#### 4. सोने और चांदी की कीमतों में ऐतिहासिक क्रैश
+कमोडिटी मार्केट में आज हाहाकार मचा रहा। अमरीका के फेडरल रिजर्व (Fed) द्वारा ब्याज दरों में आगे भी बढ़ोतरी के संकेतों के कारण सोने और चांदी में भारी गिरावट देखने को मिली।
+- MCX पर सोना गिरकर **₹1.25 लाख प्रति 10 ग्राम** के स्तर पर आ गया (₹400 की गिरावट)।
+- चांदी में **3.5% (लगभग ₹1,200 प्रति किलो)** की तेज गिरावट दर्ज की गई।
+- आपको बता दें कि 2026 में चांदी अपने ऑल-टाइम रिकॉर्ड हाई से **64% तक क्रैश** हो चुकी है! जानकार सवाल उठा रहे हैं कि क्या 2026 चांदी के लिए 1981 के बाद सबसे खराब साल साबित होने वाला है?
+
+---
+
+### SECTION 6: SECTOR-WISE DISCUSSION (सेक्टर-वाइज विश्लेषण)
+
+**[Visual: Sector performance tiles: Real Estate, Defence, Textiles, Jewellery, IT]**
+
+**Host (Hindi):**  
+आइए अब अलग-अलग सेक्टर्स की स्थिति का जायजा लेते हैं।
+
+#### 1. Real Estate Sector (रियल एस्टेट)
+ANAROCK की लेटेस्ट रिपोर्ट के मुताबिक, उतार-चढ़ाव से भरे 2026 के साल में रियल एस्टेट एक काफी स्थिर (Stable) इनवेस्टमेंट के रूप में उभरा है। 
+- प्रीमियम हाउसिंग, ऑफिस स्पेस और वेयरहाउसिंग की मांग बहुत मजबूत है।
+- **Ashiana Housing** ने बेंगलुरु में ₹1,000 करोड़ के रेवेन्यू पोटेंशियल वाले सीनियर लिविंग होम्स बनाने के लिए समझौता किया है।
+- **Simpliwork** ने Tata Realty से 3.5 लाख स्क्वायर फीट ऑफिस स्पेस किराए पर लिया है।
+- **ICICI Securities** ने एक रियल एस्टेट स्टॉक पर 47% के अतिरिक्त अपसाइड का टारगेट दिया है, जो पिछले 6 महीनों में पहले ही 22% चढ़ चुका है।
+
+#### 2. Defence Sector (डिफेंस सेक्टर)
+एंटीक ब्रोकिंग (Antique Broking) ने भारत के डिफेंस सेक्टर पर काफी पॉजिटिव रिपोर्ट जारी की है। उन्होंने 4 प्रमुख डिफेंस शेयरों में 42% तक के रिटर्न की संभावना जताई है:
+1. Hindustan Aeronautics Limited (HAL)
+2. Bharat Electronics Limited (BEL)
+3. Mazagon Dock Shipbuilders
+4. Astra Microwave Products
+
+#### 3. Textile Sector (टेक्सटाइल सेक्टर)
+कपड़ा उद्योग यानी टेक्सटाइल सेक्टर्स के शेयरों में पिछले एक महीने में 33% तक का बंपर उछाल देखने को मिला है। इनमें **Kitex Garments**, **Gokaldas Exports**, और **Trident** जैसे शेयर प्रमुखता से चमके हैं।
+
+#### 4. Jewellery Sector (ज्वेलरी सेक्टर)
+सोने और चांदी के भाव में गिरावट का असर सीधे ज्वेलरी शेयरों पर पड़ा है। Titan, Kalyan Jewellers, PC Jeweller, और Lalithaa Jewellery के शेयरों में आज **5% तक की गिरावट** दर्ज की गई।
+
+#### 5. IT &amp; Cybersecurity (आईटी और साइबर सिक्योरिटी)
+ग्लोबल टेक बिकवाली का असर आईटी पर रहा, लेकिन **Quick Heal Technologies** के शेयर में आर्टिफिशियल इंटेलिजेंस साइबर-सुरक्षा मांग के कारण पिछले 8 ट्रेडिंग सेशंस में **66% का धमाकेदार उछाल** आया है, और आज भी यह शेयर 5% ऊपर रहा। वहीं **Coforge** अपनी ग्रोथ स्टोरी को AI के जरिए दोबारा लिखने की कोशिश कर रहा है।
+
+---
+
+### SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS (प्रमुख कंपनियों की खबरें)
+
+**[Visual: Stock ticker graphics for IndiGo, Carborundum, Navin Fluorine, SAIL, etc.]**
+
+**Host (Hindi):**  
+अब बात करते हैं उन individual stocks की जो आज अपनी कॉर्पोरेट गतिविधियों के कारण सुर्खियों में रहे:
+
+1. **IndiGo (InterGlobe Aviation):**  
+   कंपटीशन में स्पाइसजेट (SpiceJet) के संकट के बीच इंडिगो का शेयर अपने 52-वीक हाई के करीब पहुंच गया है। स्पाइसजेट, जो कभी रोजाना 630 उड़ानें भरता था, अब लगभग ठप होने की कगार पर है। इंडिगो की एयरबस विस्तार योजना इसे मार्केट लीडर बनाए हुए है और आज शेयर 3% तक चढ़ा।
+
+2. **Carborundum Universal (Murugappa Group):**  
+   मुरुगप्पा ग्रुप की इस कंपनी का शेयर आज **15% उछल गया**। कंपनी ने Infineon के साथ **₹1,200 करोड़ की बड़ी डील** साइन की है, जिससे स्टॉक में भारी वॉल्यूम के साथ तेजी देखी गई।
+
+3. **Navin Fluorine International:**  
+   2026 में अब तक 93% का मल्टीबैगर रिटर्न देने के बाद कंपनी ने पहली बार **1:5 के रेशियो में स्टॉक स्प्लिट (Stock Split)** का ऐलान किया है। यानी 1 शेयर के 5 टुकड़े होंगे। इसकी रिकॉर्ड डेट की घोषणा जल्द की जाएगी।
+
+4. **HPL Electric &amp; Power:**  
+   स्मॉलकैप शेयर HPL इलेक्ट्रिक में तूफानी तेजी जारी है। पिछले 4 दिनों में यह शेयर **38% भागा है** और अकेले आज के सेशन में 13% का अपर सर्किट/उछाल देखने को मिला।
+
+5. **SAIL (Steel Authority of India):**  
+   सरकारी स्टील कंपनी SAIL का ऑफर फॉर सेल (OFS) आज रिटेल इनवेस्टर्स के लिए खुल गया है। निवेशक इसमें डिस्काउंटेड प्राइस पर बोली लगा सकते हैं।
+
+6. **Hindware Home Innovation:**  
+   डिमेंजर (Demerger) और अमलगमेशन की प्रक्रिया के कारण आज कंपनी की रिकॉर्ड डेट थी, जिसके चलते आज इसके शेयर में ट्रेडिंग सस्पेंडेड (स्थगित) रही।
+
+7. **Highway Infrastructure:**  
+   कंपनी को **₹108 करोड़ का नया ऑर्डर** मिलने की खबर से शेयर में तेजी आई। यह शेयर पिछले 6 महीनों में 85% का रिटर्न दे चुका है।
+
+8. **Sterlite Technologies &amp; Inox Wind:**  
+   गिरावट वाले शेयरों में Sterlite Tech पिछले 3 महीनों में 30% टूट चुका है, जबकि Inox Wind पिछले एक महीने में 24% फिसलकर अपने 52-वीक लो के स्तर पर आ गया है।
+
+---
+
+### SECTION 8: GLOBAL MARKET IMPACT (वैश्विक बाजारों का प्रभाव)
+
+**[Visual: World map highlighting US, European, and Asian market indicators with oil/currency rates]**
+
+**Host (Hindi):**  
+दोस्तों, घरेलू तेजी के बावजूद हमें वैश्विक संकेतों को कतई नजरअंदाज नहीं करना चाहिए। आज पूरी दुनिया के फाइनेंशियल मार्केट्स में कुछ बड़े स्ट्रक्चरल बदलाव हो रहे हैं।
+
+- **Wall Street Meltdown:** अमरीका का Dow Jones 1,400 अंक गिरा, S&amp;P 500 में 2% और Nasdaq में 3% की बड़ी गिरावट आई। 
+- **AI Bubble &amp; Sovereign Risks:** डॉयचे बैंक (Deutsche Bank) ने चेतावनी जारी की है कि अगर अमरीकी AI बबल फूटता है, तो अमरीकी डॉलर (US Dollar) पर बेहद नकारात्मक असर पड़ सकता है। 
+- **Cryptocurrency Crash:** AI की घबराहट और लिक्विडिटी की कमी के कारण **Bitcoin** का भाव टूटकर **$46,000** के स्तर पर आ गया है।
+- **DeepSeek IPO Buzz:** चीन की AI कंपनी DeepSeek फरवरी की शुरुआत तक $250 बिलियन की भारी वैल्युएशन पर IPO फाइल करने की योजना बना रही है।
+- **US Bond Yields &amp; Debt Supply:** 2027 में ग्लोबल क्रेडिट मार्केट में रिकॉर्ड डेट सप्लाई आने की संभावना है। अमरीकी ट्रेजरी यील्ड्स में उतार-चढ़ाव के बीच भारतीय बॉन्ड मार्केट नए 10-वर्षीय सरकारी बॉन्ड की नीलामी से पहले थोड़ा दबाव में दिखा।
+
+---
+
+### SECTION 9: FII / DII DISCUSSION (विदेशी और घरेलू संस्थागत निवेशक)
+
+**[Visual: FII and DII icons on screen with currency icons]**
+
+**Host (Hindi):**  
+अब बात करते हैं बाजार के सबसे बड़े ड्राइवर्स—FII (Foreign Institutional Investors) और DII (Domestic Institutional Investors) के रुझान की।
+
+*नोट: आज 11 दिसंबर 2026 के आधिकारिक दैनिक ट्रेडिंग डेटा सेट में FII और DII के सटीक नेट खरीदारी या बिकवाली के आंकड़े (Exact Net Buy/Sell Figures) उपलब्ध नहीं कराए गए हैं।*
+
+लेकिन हेडलाइंस और मार्केट मूवमेंट से स्पष्ट संकेत मिलता है कि ग्लोबल लेवल पर AI और टेक शेयरों में अनिश्चितता के कारण विदेशी निवेशक (FIIs) उभरते बाजारों और भारतीय इक्विटीज की तरफ री-एलोकेशन कर रहे हैं। इसी विदेशी इनफ्लो के कारण हफ्ते के दौरान अमरीकी डॉलर के मुकाबले भारतीय रुपये को मजबूती मिली है, भले ही रिजर्व बैंक ऑफ इंडिया (RBI) को डॉलर की खरीदारी के जरिए मार्केट में हस्तक्षेप करना पड़ा हो।
+
+दूसरी ओर, घरेलू म्यूचुअल फंड्स और DIIs का सपोर्ट भारतीय बाजार को निचले स्तरों पर लगातार बचा रहा है।
+
+---
+
+### SECTION 10: CORPORATE DEVELOPMENTS &amp; DEALS (कॉर्पोरेट हलचल एवं सौदे)
+
+**[Visual: Company logos of OYO, Groww, AU Small Finance Bank, TVS]**
+
+**Host (Hindi):**  
+आइए नजर डालते हैं आज की अन्य बड़ी कॉर्पोरेट डील्स और प्राइमरी मार्केट की हलचल पर:
+
+1. **OYO IPO Subscription Open:**  
+   होटल और ट्रेवल टेक प्लेटफॉर्म OYO (Oravel Stays) का **₹3,350 करोड़ का IPO** आज से सब्सक्रिप्शन के लिए खुल गया है। इनवेस्टर्स इसके प्राइस बैंड और वैल्युएशन पर पैनी नजर बनाए हुए हैं।
+
+2. **Groww Block Deal ($249 Million):**  
+   ऑनलाइन ब्रोकरेज प्लेटफॉर्म Groww में इसके शुरुआती इनवेस्टर्स **Sequoia Capital** और **Peak XV Partners** ने ब्लॉक डील के जरिए **$249 मिलियन (लगभग ₹2,000 करोड़ से ज्यादा)** के शेयर बेचे हैं।
+
+3. **AU Small Finance Bank QIP:**  
+   एयू स्मॉल फाइनेंस बैंक ने क्वालिफाइड इंस्टीट्यूशनल प्लेसमेंट (QIP) के जरिए सफलतापूर्वक **₹6,000 करोड़** की बड़ी पूंजी जुटाई है।
+
+4. **Svatantra Microfin Anchor Book:**  
+   स्वतंत्र माइक्रोफिन के ₹650 करोड़ के एंकर बुक में नॉर्जेस बैंक (Norges) और IFC जैसे दिग्गज वैश्विक संस्थागत निवेशकों ने दिलचस्पी दिखाई है।
+
+5. **TVS Family Feud Update:**  
+   टीवीएस परिवार के अंदरूनी विवाद में नया मोड़ आया है। वेणु श्रीनिवासन और उनके बेटे सुदर्शन ने मद्रास हाई कोर्ट के मध्यस्थता (Mediation) के प्रस्ताव को खारिज कर दिया है, जबकि लक्ष्मी श्रीनिवासन ने यथास्थिति (Status Quo) बनाए रखने की मांग की है।
+
+6. **SEBI vs Jane Street Case:**  
+   सिक्योरिटीज एप्लेट ट्रिब्यूनल (SAT) ने बाजार नियामक SEBI को निर्देश दिया है कि वह हाई-फ्रीक्वेंसी ट्रेडिंग फर्म Jane Street द्वारा मांगी गई अतिरिक्त जानकारी और डेटा उनके साथ साझा करे।
+
+7. **Key Leadership Appointments:**  
+   - एडटेक कंपनी **PhysicsWallah** ने Swiggy और Atlassian के पूर्व एग्जीक्यूटिव पुनीत काला (Puneet Kala) को अपना नया Chief Technology Officer (CTO) नियुक्त किया है।
+   - **Julius Baer** ने आदित्य मिश्रा को 1 मार्च 2027 से अपना नया CEO नियुक्त करने की घोषणा की है।
+
+---
+
+### SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION (अगले सत्र के महत्वपूर्ण कारक)
+
+**[Visual: Checklist graphic highlighting Nifty levels, Crude Oil, US Markets, Bond Yields]**
+
+**Host (Hindi):**  
+अगले ट्रेडिंग सेशन (सोमवार/नेक्स्ट वर्किंग डे) में उतरने से पहले आपको किन-किन बातों का ध्यान रखना चाहिए? आइए उनके मुख्य पॉइंट्स नोट कर लेते हैं:
+
+1. **Nifty &amp; Sensex Support Levels:**  
+   निफ्टी के लिए 25,900 अब इमीडिएट सपोर्ट का काम करेगा। अगर यह इसके ऊपर टिका रहता है, तो 26,000-26,100 का स्तर देखने को मिल सकता है। सेंसेक्स के लिए 84,500 का स्तर अहम सपोर्ट है।
+
+2. **US Market Weekend Action:**  
+   शुक्रवार की रात अमरीकी बाजारों में Nvidia, Apple, Microsoft और Dow Jones की क्लोजिंग कैसी रहती है, इसका सीधा असर अगले हफ्ते हमारे बाजार की ओपनिंग पर पड़ेगा।
+
+3. **Technical Breakouts &amp; Breakdown Stocks:**  
+   जिन 5 शेयरों ने 200-DMA के नीचे क्लोजिंग दी है, उनमें सतर्क रहें। वहीं Swiggy और JSW Infrastructure जैसे शेयरों की मोमेंटम पर नजर रखें।
+
+4. **Bond Market Supply:**  
+   भारतीय रिजर्व बैंक और सरकार के नए 10-वर्षीय सरकारी बॉन्ड की बिक्री के चलते बॉन्ड यील्ड्स पर नजर रखना जरूरी है।
+
+---
+
+### SECTION 12: WHAT INVESTORS SHOULD MONITOR (निवेशकों के लिए वॉचलिस्ट)
+
+**[Visual: Watchlist summary slide highlighting targets and top analyst picks]**
+
+**Host (Hindi):**  
+अगर आप आने वाले हफ्तों और 2027 के लिए अपना पोर्टफोलियो तैयार कर रहे हैं, तो विभिन्न ब्रोकरेज हाउसेस और विश्लेषकों ने कुछ खास स्टॉक्स और सेक्टर्स पर दांव लगाने की सलाह दी है:
+
+- **Motilal Oswal Bets:** मोतीलाल ओसवाल ने **6 ऐसे चुनिंदा शेयरों** की सूची जारी की है जिनमें **37% तक का अपसाइड पोटेंशियल** देखा जा रहा है। इसके अलावा उनकी वेल्थ क्रिएशन स्टडी का अनुमान है कि बाजार ₹300 लाख करोड़ की वेल्थ की तरफ बढ़ रहा है और PSU शेयरों में कमबैक की संभावना है।
+- **ICICI Direct 2027 Targets:** आईसीआईसीआई डायरेक्ट ने निफ्टी के 2027 तक **30,000** के स्तर तक पहुंचने का अनुमान जताया है और इसके लिए **9 दिग्गज शेयरों** को चुनने की सलाह दी है। (अन्य ब्रोकरेज जैसे Nomura, Goldman Sachs और JPMorgan भी निफ्टी पर 28,000 से 30,000 के टारगेट लेकर चल रहे हैं)।
+- **Nuvama Small &amp; Midcap Picks:** नुवामा (Nuvama) ने 2027 के लिए **10 बेहतरीन स्मॉल और मिडकैप शेयरों** की लिस्ट दी है, साथ ही 11 ऐसे डिविडेंड स्टॉक्स की सूची जारी की है जो FY28 तक मजबूत डिविडेंड यील्ड दे सकते हैं।
+- **Liquor Stocks (Excise Policy Benefit):** ग्लोबल ब्रोकरेज Jefferies ने दिल्ली की नई आबकारी नीति (Delhi Excise Policy) के चलते 3 लिकर स्टॉक्स को सबसे बड़ा लाभार्थी बताया है।
+- **Motilal Oswal Top Stock Recommendations:** जिंदल स्टेनलेस (Jindal Stainless), अडाणी एनर्जी सॉल्यूशंस (Adani Energy Solutions), एस्ट्रल (Astral), और PNB हाउसिंग फाइनेंस में 34% तक का रिटर्न मिल सकता है।
+
+---
+
+### SECTION 13: EDUCATIONAL MARKET LESSON (शैक्षणिक बाजार पाठ)
+
+**[Visual: Educational graphic title: &quot;Understanding Sector Rotation &amp; RSI Breakouts&quot;]**
+
+**Host (Hindi):**  
+दोस्तों, हमारे हर वीडियो का एक उद्देश्य आपको एक बेहतर और समझदार निवेशक बनाना भी होता है। आज का हमारा एजुकेशनल लेसन है: **&quot;ग्लोबल टेक क्रैश के दौरान सेक्टर रोटेशन (Sector Rotation) को कैसे समझें?&quot;**
+
+आज आपने देखा कि जब अमरीका में AI और टेक शेयरों में भारी पैनिक आया, तब भारतीय बाजार क्रैश होने के बजाय 765 अंक चढ़ गया। ऐसा क्यों हुआ? 
+
+इसे ही **&quot;सेक्टर रोटेशन&quot;** और **&quot;ज्योग्राफिकल रोटेशन&quot;** कहते हैं। जब निवेशकों को लगता है कि किसी एक सेक्टर (जैसे AI/Tech) में वैल्युएशन बहुत ज्यादा महंगी हो गई है या रिस्क बढ़ गया है, तो वे अपना पैसा वहां से निकालकर ज्यादा सुरक्षित, कैश-फ्लो जनरेटिंग और ओल्ड-इकोनॉमी सेक्टर्स में डालते हैं।
+
+आज भारत में रियल एस्टेट, ऑटोमोबाइल, डिफेंस और कंजम्पशन सेक्टर्स में यही मनी-फ्लो देखा गया।
+
+**टेक्निकल टिप:**  
+जब भी बाजार वोलैटाइल हो, दो इंडिकेटर्स हमेशा चेक करें:
+1. **RSI (Relative Strength Index):** अगर कोई शेयर 50-60 के ऊपर ट्रेंड कर रहा है और RSI बढ़ रहा है (जैसे आज Swiggy में देखा गया), तो वहां स्ट्रेंथ होती है।
+2. **200-DMA (Day Moving Average):** अगर कोई स्थापित कंपनी 200-DMA के नीचे क्लोजिंग देती है, तो इसका मतलब है कि उसमें मध्यम अवधि का ट्रेंड वीक हो चुका है। ऐसे शेयरों में नई खरीदारी करने से पहले ट्रेंड पलटने का इंतजार करना चाहिए।
+
+---
+
+### SECTION 14: CONCLUSION (निष्कर्ष)
+
+**[Visual: Host back on full screen with summary graphics behind]**
+
+**Host (Hindi):**  
+तो दोस्तों, यह था आज 11 दिसंबर 2026 के शेयर बाजार का पूरा और सटीक लेखा-जोखा। 
+
+आज के दिन ने एक बात साफ कर दी है कि भले ही ग्लोबल लेवल पर AI की फंडिंग को लेकर अनिश्चितता का माहौल हो और अमरीकी बाजार गिर रहे हों, लेकिन भारत की मैक्रो-इकोनॉमिक स्थिति, डोमेस्टिक डिमांड, और रिलायंस-सरकार सेटलमेंट जैसी सकारात्मक कॉर्पोरेट खबरों के दम पर भारतीय शेयर बाजार में अंतर्निहित मजबूती (Underlying Strength) बनी हुई है।
+
+सोने और चांदी में आई भारी गिरावट उन लोगों के लिए एक सीखने का मौका है जो मानते थे कि कमोडिटीज केवल एक ही दिशा में ऊपर जाती हैं। वहीं OYO IPO और Tata Sons की लिस्टिंग की खबरें आने वाले समय में प्राइमरी मार्केट को गुलजार रखने वाली हैं।
+
+आपको आज का यह इन-डेप्थ एनालिसिस कैसा लगा? क्या आपके पोर्टफोलियो में आज की खबरों से जुड़ा कोई शेयर जैसे Reliance, IndiGo, या Navin Fluorine मौजूद है? कमेंट करके अपनी राय हमारे साथ जरूर शेयर करें!
+
+अगर आपको यह जानकारी उपयोगी लगी हो, तो इस वीडियो को लाइक करें, अपने ट्रेडर दोस्तों के साथ शेयर करें और चैनल को सब्सक्राइब करके बेल आइकन दबाना बिल्कुल न भूलें ताकि बाजार का कोई भी अपडेट आपसे मिस न हो।
+
+---
+
+### SECTION 15: FINANCIAL DISCLAIMER (वित्तीय अस्वीकरण)
+
+**[Visual: Standard Legal Disclaimer text scrolling on screen]**
+
+**Host (Hindi):**  
+*अंतिम और सबसे महत्वपूर्ण बात:*  
+यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों (Educational and Informational Purposes) के लिए बनाया गया है। इसमें दी गई कोई भी जानकारी प्रत्यक्ष या अप्रत्यक्ष रूप से शेयर खरीदने या बेचने की सलाह (Investment Advice) नहीं है। शेयर बाजार में निवेश बाजार के जोखिमों के अधीन है। कोई भी निवेश निर्णय लेने से पहले अपना स्वयं का शोध (Research) अवश्य करें या अपने प्रमाणित वित्तीय सलाहकार (SEBI Registered Financial Advisor) से परामर्श लें।
+
+बहुत-बहुत धन्यवाद! जय हिंद!
+
+---
+
+## META DATA &amp; ADDITIONAL OUTPUTS
+
+### SEO TITLE:
+Stock Market Crash or Rally? Sensex Rallies 765 Pts | Reliance ₹16,371 Cr Settlement | Gold &amp; Silver Crash | 11 Dec 2026 Analysis
+
+### THUMBNAIL TEXT:
+- Sensex +765 Pts! 🚀
+- Reliance Big Settlement ₹16,371 Cr
+- Global AI Crash &amp; US Meltdown 📉
+- Gold &amp; Silver Crash 💥
+- OYO IPO &amp; Tata Sons Listing Update
+
+### VIDEO DESCRIPTION:
+Indian Stock Market Analysis for 11 December 2026:
+In today's comprehensive market wrap-up video, we analyze the sharp divergence between Indian and Global markets. While Wall Street tumbled due to AI financing fears (Dow Jones drops 1,400 pts, Nvidia slips 5%), Indian benchmark indices surged with Sensex gaining over 765 points and Nifty closing above 25,900.
+
+Key Topics Covered:
+- Nifty 50 &amp; Sensex detailed technical and fundamental analysis (11 Dec 2026).
+- Mega Settlement: Reliance &amp; Govt settle KG-D6 gas dispute for ₹16,371 Cr.
+- Tata Sons letter to RBI regarding IPO listing within 180 days.
+- Commodity Shock: Gold slips to ₹1.25 Lakh; Silver crashes 3.5% (down 64% from record highs).
+- Corporate Action: Navin Fluorine stock split (1:5), Carborundum Universal ₹1,200 Cr Infineon deal, OYO IPO opens.
+- Top Brokerage Stock Recommendations: Motilal Oswal, ICICI Direct, Nuvama, Jefferies, Antique Broking.
+- Global Tech Selloff: Impact of Nvidia, SanDisk, Caterpillar, and Bitcoin fall on Indian markets.
+
+Disclaimer: This video is for educational purposes only. Not financial advice.
+
+### HASHTAGS:
+#StockMarket #Nifty50 #Sensex #RelianceIndustries #TataSons #GoldPriceCrash #SilverCrash #GlobalMarket #AIStocks #Nvidia #ShareMarketHindi #IndianStockMarket #OYOIPO #MotilalOswal #StockMarketNews
+
+### PINNED COMMENT:
+📌 **आज की मुख्य बातें (11 Dec 2026):**  
+1️⃣ क्या आपके पोर्टफोलियो में Reliance, IndiGo, या Navin Fluorine का शेयर है?  
+2️⃣ सोने और चांदी में आई भारी गिरावट पर आपकी क्या राय है—क्या यह खरीदारी का मौका है या और गिरावट आएगी?  
+नीचे कमेंट करके जरूर बताएं!  
+
+*(अस्वीकरण: यह वीडियो केवल शैक्षणिक उद्देश्यों के लिए है। किसी भी शेयर में निवेश से पहले अपने वित्तीय सलाहकार से परामर्श लें।)*
+
+### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; Market Highlights
+01:30 - Today's Indian Stock Market Overview
+03:15 - Nifty 50 Analysis &amp; Technicals (25,921.80)
+05:10 - Sensex Analysis (+765 Points Rally)
+07:00 - Top Market News: Reliance ₹16,371 Cr Settlement &amp; Tata Sons Listing
+09:30 - Global AI Meltdown &amp; Wall Street Fall (Nvidia, Dow -1400)
+11:15 - Gold &amp; Silver Price Crash Analysis
+12:45 - Sector-Wise Performance (Real Estate, Defence, Textile, Jewellery)
+14:30 - Key Corporate Movers (IndiGo, Carborundum, Navin Fluorine, OYO IPO)
+16:15 - Global Cues, FII Trends &amp; Rupee Outlook
+17:30 - Educational Lesson: Sector Rotation &amp; Technical Indicators
+19:00 - Conclusion &amp; Disclaimer
+
+---
+
+### FINAL REQUIRED DISCLAIMER TEXT:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
