@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 12 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">12 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        <h2 class="tagline">Saturday — Weekly Commodity Wrap</h2>
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25921.80078125</dd></div>
+        <div><dt>Sensex</dt><dd>84605.1875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># Indian Stock Market &amp; Weekly Commodity Wrap Video Script
+**Date of Broadcast:** Saturday, 12 December 2026  
+**Target Video Duration:** 18–20 Minutes  
+**Script Word Count Target:** ~3000–3500 Words  
+
+---
+
+## SCRIPT START
+
+### 1. Opening Hook &amp; Welcome (00:00 - 01:30)
+
+**[Camera Angle: Center Presenter - Professional &amp; Energetic Tone]**
+
+**Host:** 
+&quot;नमस्कार दोस्तों! 'भारतीय शेयर बाजार और वीकली कमोडिटी अपडेट' के आज के स्पेशल शनिवार (12 दिसंबर 2026) के एपिसोड में आप सभी का स्वागत है। 
+
+अगर आप भारतीय शेयर बाजार में निवेश करते हैं, ट्रेडिंग करते हैं या फिर गोल्ड, सिल्वर और क्रूड ऑयल जैसी कमोडिटीज की चाल पर नजर रखते हैं, तो आज का वीडियो आपके लिए बेहद महत्वपूर्ण होने वाला है। 
+
+इस हफ्ते शेयर बाजार में भारी उतार-चढ़ाव देखने को मिला। एक तरफ जहां अमेरिकी बाजारों में टेक शेयरों में गिरावट और AI फंडिंग की चिंताओं के कारण ग्लोबल मार्केट में हलचल थी, वहीं दूसरी तरफ हमारे भारतीय बाजार यानी निफ्टी 50 ने इस ग्लोबल बिकवाली को दरकिनार करते हुए पूरे हफ्ते में करीब 1.07% की मजबूती दिखाई और 25,900 के ऊपर बंद होने में कामयाबी हासिल की। वहीं सेंसेक्स भी 1.48% की बढ़त के साथ 84,600 के स्तर को पार कर चुका है।
+
+**[Graphics on Screen: Nifty 50: 25,921.80 (+1.07%) | Sensex: 84,605.19 (+1.48%)]**
+
+लेकिन बाजार की इस तेजी के बीच कुछ ऐसी बड़ी खबरें आई हैं जिन्होंने दलाल स्ट्रीट पर तहलका मचा दिया है:
+- **IRFC** को मिला रिकॉर्ड समय में 'महारत्न' (Maharatna) का दर्जा! अब सोमवार को इस रेलवे स्टॉक में क्या होगा?
+- **Tata Sons** ने RBI को दिया 180 दिनों के भीतर लिस्टिंग का वादा, जिसके बाद Shapoorji Pallonji (SP) ग्रुप के 18.37% स्टेक के बायबैक पर चर्चाएं तेज हो गई हैं।
+- **SpiceJet** पर BSE ने लगाया ट्रेडिंग सस्पेंशन! 4 लाख रिटेल शेयरहोल्डर्स फंसे, कंपनी पहुंची SAT।
+- **Gold &amp; Silver Crash:** एमसीएक्स (MCX) और ग्लोबल मार्केट में सोने और चांदी के दामों में आई भारी गिरावट, जिससे ज्वेलरी शेयरों में 5% तक की बिकवाली देखने को मिली।
+- और इसके अलावा, **Swiggy** में आई 21% की तूफानी तेजी, **Navin Fluorine** का 1:5 का पहला स्टॉक स्प्लिट, और **OYO IPO** का पहला दिन!
+
+आज के इस 20 मिनट के डिटेल्ड वीडियो में हम निफ्टी, सेंसेक्स, टॉप न्यूज, सेक्टर एनालिसिस, ग्लोबल फैक्टर्स और शनिवार विशेष **'Weekly Commodity Wrap'** का पूरा लेखा-जोखा आसान हिंदी में समझेंगे। 
+
+इसलिए इस वीडियो को बिना स्किप किए अंत तक जरूर देखें। अगर आपने अभी तक हमारे चैनल को सब्सक्राइब नहीं किया है, तो तुरंत सब्सक्राइब करें और बेल आइकन दबाएं ताकि कोई भी मार्केट अपडेट आपसे मिस न हो!&quot;
+
+---
+
+### 2. Today's Indian Stock Market &amp; Weekly Indices Overview (01:30 - 04:30)
+
+**[Graphics on Screen: Nifty 50 Daily Closes &amp; Sensex Daily Closes Chart]**
+
+**Host:** 
+&quot;चलिए दोस्तों, सबसे पहले बात करते हैं इस हफ्ते भारतीय शेयर बाजार के प्रदर्शन की। 
+
+शुक्रवार, 11 दिसंबर 2026 को समाप्त हुए कारोबारी हफ्ते में भारतीय बेंचमार्क इंडेक्स निफ्टी 50 (Nifty 50) 25,921.80 के स्तर पर बंद हुआ। वहीं, बीएसई सेंसेक्स (Sensex) 84,605.19 के स्तर पर बंद होने में सफल रहा। 
+
+अगर हम पूरे हफ्ते के डेटा पर नजर डालें, तो बाजार ने एक दायरा बनाने की कोशिश की है:
+
+**निफ्टी 50 का इस हफ्ते का सफर:**
+- **3 दिसंबर:** 25,648.50
+- **4 दिसंबर:** 25,698.90
+- **7 दिसंबर:** 25,921.20
+- **8 दिसंबर:** 25,935.35
+- **9 दिसंबर:** 25,963.35 (हफ्ते का उच्चतम स्तर)
+- **10 दिसंबर:** 25,719.45 (ग्लोबल AI चिंताओं के कारण आई गिरावट)
+- **11 दिसंबर (शुक्रवार):** 25,921.80
+
+पूरे हफ्ते में निफ्टी ने +1.07% यानी लगभग 273 अंकों की कुल बढ़त दर्ज की है।
+
+**[Text on Screen: Nifty Weekly Change: +1.07% | Sensex Weekly Change: +1.48%]**
+
+**सेंसेक्स का इस हफ्ते का सफर:**
+- **3 दिसंबर:** 83,367.37
+- **4 दिसंबर:** 83,796.94
+- **7 दिसंबर:** 84,478.13
+- **8 दिसंबर:** 84,406.94
+- **9 दिसंबर:** 84,512.45
+- **10 दिसंबर:** 83,839.77
+- **11 दिसंबर (शुक्रवार):** 84,605.19
+
+शुक्रवार को सेंसेक्स में 765 अंकों की जोरदार तेजी दर्ज की गई, जिससे सेंसेक्स ने हफ्ते के दौरान 1.48% की बढ़त हासिल की। शुक्रवार को आई इस तेजी में टाटा मोटर्स पैसेंजर व्हीकल्स (TMPV) और इंडिगो (IndiGo) जैसे शेयरों का बड़ा योगदान रहा, जिनमें 3% तक की उछाल देखी गई।&quot;
+
+---
+
+### 3. Nifty 50 Deep Technical Analysis &amp; Future Targets (04:30 - 06:30)
+
+**[Graphics on Screen: Nifty Technical Levels - Support 25,475 | Resistance 26,000]**
+
+**Host:** 
+&quot;अब सवाल यह उठता है कि क्या निफ्टी 26,000 के साइकोलॉजिकल बैरियर को पार कर पाएगा? 
+
+अगर हम मार्केट एनालिस्ट्स की रिपोर्ट और टेक्निकल पैटर्न्स को देखें, तो निफ्टी ने इस हफ्ते बार-बार 26,000 का स्तर छूने की कोशिश की, लेकिन 26,000 के पास ऊपरी स्तरों पर बिकवाली (Selling Pressure) देखने को मिली। 9 दिसंबर को निफ्टी 25,963 के स्तर तक पहुंचा था, लेकिन 26,000 का आंकड़ा पार नहीं कर सका।
+
+**की-लेवल्स (Key Levels for Next Week):**
+1. **रेजिस्टेंस (Resistance Level):** निफ्टी के लिए 26,000 का स्तर सबसे पहला और बड़ा रेजिस्टेंस है। जब तक निफ्टी 26,000 के ऊपर मजबूती से टिककर क्लोजिंग नहीं देता, तब तक नई फ्रेश रैली की संभावना थोड़ी सीमित रहेगी।
+2. **सपोर्ट (Support Level):** एनालिस्ट्स का मानना है कि जब तक निफ्टी 25,475 के सपोर्ट लेवल को होल्ड कर रहा है, तब तक बाजार का ओवरऑल स्ट्रक्चर और बुलिश ट्रेंड सुरक्षित है। यदि 25,475 का स्तर टूटता है, तभी बाजार में गहरा कंसोलिडेशन या गिरावट देखी जा सकती है।
+
+**दलाल स्ट्रीट और ग्लोबल ब्रोकरेज की 2027 की भविष्यवाणियां:**
+इसी बीच, ब्रोकरेज हाउस जैसे ICICI Direct, JPMorgan, Nomura, और Goldman Sachs ने वर्ष 2027 के लिए निफ्टी के बड़े टारगेट्स जारी किए हैं। ICICI Direct ने अपने 9 पसंदीदा शेयरों की सूची जारी करते हुए कहा है कि निफ्टी वर्ष 2027 में 30,000 के ऐतिहासिक आंकड़े की ओर बढ़ सकता है। वहीं, अन्य ग्लोबल ब्रोकरेज ने 2027 के लिए 28,000 से 30,000 का टारगेट रेंज प्रेडिक्ट किया है।&quot;
+
+---
+
+### 4. Sensex Analysis &amp; Top Laggards of 2026 (06:30 - 08:00)
+
+**[Graphics on Screen: Sensex at 84,605.19 | 2026 Top Nifty Laggards]**
+
+**Host:** 
+&quot;सेंसेक्स की बात करें तो 84,605.19 का क्लोजिंग लेवल भारतीय बाजार की अंतर्निहित मजबूती (Underlying Strength) को दर्शाता है। हालांकि, साल 2026 के ओवरऑल प्रदर्शन को देखें तो कुछ ऐसे बड़े दिग्गज शेयर भी रहे हैं जिन्होंने इंडेक्स पर भारी दबाव बनाया।
+
+**2026 के टॉप निफ्टी लैगार्ड्स (Top Laggards of 2026):**
+एक रिपोर्ट के अनुसार, 2026 में निफ्टी की रफ्तार को धीमा करने वाले प्रमुख दिग्गजों में **Infosys** और **HDFC Bank** शामिल हैं। IT और बैंकिंग सेक्टर के इन दिग्गजों में सुस्ती के कारण निफ्टी अपनी पूरी क्षमता से परफॉर्म नहीं कर पाया। 
+
+हालांकि, मोतीलाल ओसवाल (Motilal Oswal) की लेटेस्ट वेल्थ क्रिएशन स्टडी (Wealth Creation Study) के मुताबिक, भारतीय बाजार में 300 लाख करोड़ रुपये की संपत्ति (Wealth Creation) का चक्र बन रहा है और सार्वजनिक क्षेत्र की कंपनियों यानी PSU Stocks में एक बार फिर बड़ा कमबैक (PSU Comeback) देखने को मिल रहा है।&quot;
+
+---
+
+### 5. Weekly Commodity Wrap (Special Saturday Segment) (08:00 - 12:30)
+
+**[Graphics on Screen: Weekly Commodity Table]**  
+*(Display Gold, Silver, WTI Oil, Brent Oil, Natural Gas % Changes)*
+
+**Host:** 
+&quot;दोस्तों, जैसा कि हर शनिवार को हम आपके लिए लाते हैं **'Weekly Commodity Wrap'**, चलिए अब बात करते हैं कमोडिटी मार्केट की, जहां इस हफ्ते सोने, चांदी और कच्चे तेल में ऐतिहासिक हलचल देखने को मिली है।
+
+#### **A. सोना (Gold Futures COMEX &amp; MCX):**
+**[Graphics: COMEX Gold Futures - Change: -1.05%]**
+- **COMEX गोल्ड फ्यूचर्स क्लोजिंग:** 4 दिसंबर को सोना $3,783.30 पर था, जो 11 दिसंबर (शुक्रवार) को गिरकर **$3,743.70 प्रति औंस** पर बंद हुआ। हफ्ते के दौरान सोने में **-1.05% की गिरावट** दर्ज की गई।
+- **हफ्ते का ट्रेंड:** 4 दिसंबर ($3783.30) -&gt; 7 दिसंबर ($3784.80) -&gt; 8 दिसंबर ($3797.10) -&gt; 9 दिसंबर ($3801.80 - हफ्ता का हाई) -&gt; 10 दिसंबर ($3745.80) -&gt; 11 दिसंबर ($3743.70)।
+- **MCX गोल्ड और कारण:** घरेलू बाजार यानी MCX पर सोने का भाव घटकर ₹1.25 लाख रुपये पर आ गया। सोने में इस हफ्ते आई गिरावट का मुख्य कारण अमेरिकी फेडरल रिजर्व (Fed) के वे संकेत हैं, जिनमें उन्होंने आगे और ब्याज दरें बढ़ाने (Rate Hikes) की संभावना जताई है। फेड के इस सख्त रुख के कारण अमेरिकी डॉलर और ट्रेजरी यील्ड्स में उतार-चढ़ाव आया, जिससे सोने पर बिकवाली का दबाव बना। हालांकि, हफ्ते के अंत में डॉलर में आई मामूली नरमी से सोने को निचले स्तरों पर हल्का सपोर्ट भी मिला।
+
+#### **B. चांदी (Silver Futures COMEX &amp; MCX):**
+**[Graphics: COMEX Silver Futures - Change: -4.38%]**
+- **COMEX सिल्वर फ्यूचर्स क्लोजिंग:** 4 दिसंबर को चांदी $45.683 पर थी, जो 11 दिसंबर को गिरकर **$43.682 प्रति औंस** पर बंद हुई। इसमें इस हफ्ते **-4.38% की बड़ी गिरावट** दर्ज की गई।
+- **हफ्ते का ट्रेंड:** 4 दिसंबर ($45.683) -&gt; 7 दिसंबर ($44.634) -&gt; 8 दिसंबर ($44.924) -&gt; 9 दिसंबर ($45.467) -&gt; 10 दिसंबर ($43.903) -&gt; 11 दिसंबर ($43.682)।
+- **मार्केट हेडलाइंस का विश्लेषण:** सुर्खियों के अनुसार, चांदी अपनी ऑल-टाइम रिकॉर्ड ऊंचाई से करीब 64% तक क्रैश हो चुकी है। विश्लेषकों के बीच यह चर्चा तेज है कि क्या 2026 चांदी के लिए 1981 के बाद का सबसे खराब साल साबित होगा? MCX पर भी शुक्रवार को चांदी में 3.5% की तेज गिरावट दर्ज की गई।
+
+#### **C. कच्चा तेल (WTI &amp; Brent Crude Oil):**
+**[Graphics: WTI Oil: -7.16% | Brent Oil: -9.37%]**
+- **WTI क्रूड फ्यूचर्स:** 4 दिसंबर को $83.15 से गिरकर 11 दिसंबर को **$77.20 प्रति बैरल** पर बंद हुआ। हफ्ते में **-7.16% की भारी गिरावट**।
+- **Brent क्रूड फ्यूचर्स:** 4 दिसंबर को $91.63 से गिरकर 11 दिसंबर को **$83.04 प्रति बैरल** पर आ गया। हफ्ते में **-9.37% की भीषण गिरावट**।
+- **भारतीय अर्थव्यवस्था पर असर:** कच्चे तेल के दामों में आई इस बड़ी गिरावट से भारत जैसी आयात-निर्भर अर्थव्यवस्था को बड़ा फायदा हुआ है। तेल सस्ता होने के कारण भारतीय रुपये (Rupee) को मजबूती मिली और भारतीय बॉन्ड मार्केट (India Bonds) ने तीन हफ्तों में अपनी पहली साप्ताहिक बढ़त (Weekly Gain) दर्ज की।
+
+#### **D. नैचुरल गैस (Natural Gas Futures):**
+**[Graphics: Natural Gas Futures - Change: +10.80%]**
+- **नैचुरल गैस फ्यूचर्स:** जहां एक तरफ तेल और कीमती धातुएं गिरीं, वहीं नैचुरल गैस में इस हफ्ते जबरदस्त उछाल देखा गया। 4 दिसंबर को $3.584 से बढ़कर 11 दिसंबर को **$3.971 प्रति MMBtu** पर बंद हुई। इसमें हफ्ते के दौरान **+10.80% की शानदार तेजी** दर्ज की गई।
+- **दैनिक चाल:** 4 दसं ($3.584) -&gt; 7 दसं ($3.477) -&gt; 8 दसं ($3.607) -&gt; 9 दसं ($3.648) -&gt; 10 दसं ($3.974) -&gt; 11 दसं ($3.971)।
+
+*(नोट: बाजार में उपलब्ध आंकड़ों और समाचारों के आधार पर यह स्पष्ट है कि मैक्रो-इकोनॉमिक कारक जैसे फेड की नीतियां और क्रूड की कीमतें इन कमोडिटीज की चाल तय कर रही हैं।)*&quot;
+
+---
+
+### 6. Top Important Market News &amp; Corporate Developments (12:30 - 16:30)
+
+**[Camera Angle: Dynamic Cut - Highlight News Graphics]**
+
+**Host:** 
+&quot;चलिए अब बढ़ते हैं आज की सबसे बड़ी कॉर्पोरेट और मार्केट न्यूज की तरफ, जो आने वाले हफ्ते में शेयरों की चाल तय करेंगी:
+
+#### **1. IRFC को मिला 'महारत्न' का ताज (IRFC gets Maharatna Status):**
+**[Graphics: IRFC Stock in Focus]**
+रेलवे PSU कंपनी **Indian Railway Finance Corporation (IRFC)** ने रिकॉर्ड समय में 'महारत्न' (Maharatna) कंपनी का प्रतिष्ठित दर्जा हासिल कर लिया है। इस फैसले के बाद कंपनी की वित्तीय और परिचालन स्वतंत्रता (Financial Autonomy) काफी बढ़ जाएगी। सोमवार को बाजार खुलते ही IRFC का शेयर निवेशकों के रडार पर रहने वाला है।
+
+#### **2. Tata Sons Listing, RBI Timeline &amp; SP Group Buyback Talks:**
+**[Graphics: Tata Sons &amp; SP Group News]**
+टाटा ग्रुप की होल्डिंग कंपनी **Tata Sons** ने भारतीय रिज़र्व बैंक (RBI) को पत्र लिखकर सूचित किया है कि वे शेयरधारकों की मंजूरी मिलने के 180 दिनों के भीतर लिस्टिंग प्रक्रिया पूरी कर लेंगे। 
+- इस बीच, राजनीतिक गलियारों में राहुल गांधी ने इस लिस्टिंग को 'नियंत्रण का जबरन हस्तांतरण' (coerced transfer of control) करार दिया है।
+- दूसरी तरफ, मीडिया रिपोर्ट्स के मुताबिक Tata Sons के चेयरमैन N Chandrasekaran और Shapoorji Pallonji (SP) ग्रुप के Shapoor Mistry के बीच SP ग्रुप की Tata Sons में मौजूद **18.37% हिस्सेदारी के बायबैक (Buyback)** को लेकर बातचीत चल रही है।
+
+#### **3. SpiceJet का ट्रेडिंग सस्पेंशन vs IndiGo का 52-Week High:**
+**[Graphics: Aviation Sector Drama - SpiceJet vs IndiGo]**
+एविएशन सेक्टर से दो बड़ी खबरें सामने आई हैं:
+- **SpiceJet:** बॉम्बे स्टॉक एक्सचेंज (BSE) द्वारा ट्रेडिंग सस्पेंड किए जाने के बाद SpiceJet के 4 लाख से अधिक रिटेल शेयरधारक संकट में आ गए हैं। कंपनी ने इस निलंबन को अपने लिए 'मृत्युदंड' (death knell) बताते हुए प्रतिभूति अपीलीय न्यायाधिकरण (**SAT**) का दरवाजा खटखटाया है।
+- **IndiGo:** दूसरी तरफ, प्रतिद्वंद्वी कंपनी IndiGo के शेयर अपने 52-हफ्ते के उच्चतम स्तर (52-week High) के बेहद करीब कारोबार कर रहे हैं। एयरबस (Airbus) विस्तार योजना और SpiceJet के संकट से मिल रहे मार्केट शेयर के कारण IndiGo में तेजी बनी हुई है।
+
+#### **4. Swiggy की ब्लॉकबस्टर 21% की रैली:**
+**[Graphics: Swiggy Share Rally +21% in a week]**
+हाल ही में लिस्ट हुई **Swiggy** के शेयरों में इस हफ्ते धमाकेदार तेजी देखने को मिली। Swiggy का शेयर एक ही हफ्ते में **21% तक उछल गया**। टेक्निकल इंडिकेटर्स के मुताबिक, Nifty 500 इंडेक्स में Swiggy का Relative Strength Index (RSI) लगातार अपट्रेंड दिखा रहा है।
+
+#### **5. SEBI, SAT और Jane Street का मामला:**
+**[Graphics: Regulatory Updates - SEBI &amp; SAT]**
+रेगुलेटरी मोर्चे पर, Securities Appellate Tribunal (SAT) ने SEBI को आदेश दिया है कि वह Jane Street द्वारा मांगी गई अतिरिक्त जानकारी साझा करे। इस आदेश से Jane Street को SEBI के मार्केट मैनिपुलेशन केस को चुनौती देने का नया आधार मिल गया है।
+
+#### **6. RBI द्वारा 36 NBFCs के लाइसेंस रद्द:**
+भारतीय रिज़र्व बैंक (RBI) ने 11 दिसंबर 2026 को नियमों के उल्लंघन और वित्तीय मापदंडों को पूरा न करने के कारण **36 गैर-बैंकिंग वित्तीय कंपनियों (NBFCs)** का पंजीकरण रद्द (Registration Cancelled) कर दिया है।
+
+#### **7. IPO और फंडरेज़िंग की हलचल:**
+- **OYO IPO:** OYO का ₹3,350 करोड़ का IPO अपने पहले दिन (Day 1) **40% सब्सक्राइब** हुआ।
+- **AU Small Finance Bank:** बैंक ने QIP (Qualified Institutional Placement) के जरिए **₹6,000 करोड़** सफलतापूर्वक जुटाए हैं।
+- **PhonePe:** IPO की तैयारी कर रही फिनटेक दिग्गज PhonePe के लेंडिंग (कर्ज) बिजनेस में H1 FY27 में **143% का उछाल** आया है, जो बढ़कर ₹901 करोड़ हो गया।
+- **Agrum Foods:** कंपनी ने ₹180-200 करोड़ का IPO लाने की योजना बनाई है।
+- **InDrive:** राइड-हेलिंग प्लेटफॉर्म InDrive ने भी 2027 की शुरुआत में IPO लाने की योजना की घोषणा की है।
+- **Global Tech IPOs:** AI सेक्टर में DeepSeek ने फरवरी 2027 तक ड्राफ्ट दाखिल करने और $250 Billion वैल्यूएशन की उम्मीद जताई है, जबकि Anthropic के बाद OpenAI 2027 की पहली छमाही में $1.25 Trillion वैल्यूएशन पर IPO लाने पर विचार कर रहा है।
+
+#### **8. स्टॉक स्प्लिट, ब्लॉक डील्स और बिग डील्स:**
+- **Navin Fluorine:** 2026 में अब तक 93% का रिटर्न देने के बाद केमिकल शेयर Navin Fluorine ने **1:5 के पहले स्टॉक स्प्लिट** की घोषणा की है।
+- **Carborundum Universal:** मुरगुप्पा ग्रुप की इस कंपनी ने Infineon के साथ ₹1,200 करोड़ की डील के बाद शेयर में **15% की तेज उछाल** दर्ज की।
+- **JSW Energy &amp; GQG Partners:** GQG Partners ने JSW Energy में अपनी 1% हिस्सेदारी ₹713 करोड़ में बेची है।
+- **Groww:** सेक्वोया कैपिटल (Sequoia) और Peak XV ने ब्लॉक डील के जरिए Groww में $249 Million (लगभग 2,000+ करोड़ रुपये) के शेयर बेचे हैं।&quot;
+
+---
+
+### 7. Sector-Wise Performance &amp; Top Brokerage Recommendations (16:30 - 18:30)
+
+**[Graphics on Screen: Sector Performance Highlights &amp; Stock Picks]**
+
+**Host:** 
+&quot;आइए अब नजर डालते हैं सेक्टर-वाइज परफॉरमेंस और नामी ब्रोकरेज हाउसेस के पसंदीदा शेयरों पर:
+
+#### **A. सेक्टर-वाइज हलचल:**
+1. **ज्वेलरी स्टॉक्स (Jewelry Stocks Down):** सोने और चांदी के दामों में आई भारी गिरावट के चलते **Titan, Kalyan Jewellers, PC Jeweller, और Lalithaa Jewellery** के शेयरों में 5% तक की गिरावट दर्ज की गई।
+2. **टेक्सटाइल स्टॉक्स (Textile Sector Boom):** टेक्सटाइल शेयरों में जबरदस्त तेजी जारी है। **Kitex Garments, Gokaldas Exports, और Trident** जैसे शेयरों ने पिछले एक महीने में 33% तक के शानदार रिटर्न दिए हैं।
+3. **रियल एस्टेट (Real Estate Stability):** ANAROCK की रिपोर्ट के अनुसार, 2026 के उतार-चढ़ाव भरे बाजार में प्रीमियम हाउसिंग, ऑफिस स्पेस और वेयरहाउसिंग की बदौलत रियल एस्टेट एक स्थिर सेक्टर के रूप में उभरा है। **Ashiana Housing** ने बेंगलुरु में ₹1,000 करोड़ के रेवेन्यू पोटेंशियल वाले सीनियर लिविंग प्रोजेक्ट के लिए समझौता किया है, जबकि **Simpliwork** ने Tata Realty से 3.5 लाख वर्ग फीट ऑफिस स्पेस लीज पर लिया है।
+
+#### **B. प्रमुख ब्रोकरेज की बाई (BUY) कॉल्स:**
+- **डिफेंस स्टॉक्स (Antique Broking):** एंटीक ब्रोकिंग ने **HAL, BEL, Mazagon Dock, और Astra Microwave** को खरीदने की सलाह दी है, जिनमें 42% तक के रिटर्न की संभावना जताई गई है।
+- **शराब यानी अल्कोहल स्टॉक्स (Jefferies):** जेफरीज के मुताबिक, दिल्ली की नई आबकारी नीति (Delhi Excise Policy) के सबसे बड़े लाभार्थी 3 लिकर स्टॉक्स (Alcohol Stocks) होंगे।
+- **सब-₹200 स्टॉक्स (Anand Rathi):** आनंद राठी के मेहुल कोठारी ने ₹200 से कम कीमत वाले 3 शेयर - **IGL, Bank of Maharashtra, और Tata Steel** में खरीदारी की सिफारिश की है।
+- **मोतीलाल ओसवाल (Motilal Oswal):** मोतीलाल ओसवाल ने अपने पोर्टफोलियो में जोड़ने के लिए 6 टॉप शेयरों को चुना है, जिनमें 37% तक का अपसाइड (Upside) देखा जा रहा है।
+- **अन्य चुनिंदा मिडकैप/स्मॉलकैप रेडार:** HPL Electric &amp; Power (4 दिनों में 38% उछाल), Highway Infrastructure (6 महीनों में 85% तेजी), और Kwality Wall (Go Zero एक्विजिशन की खबरों से 6% उछलकर 6 महीने में 20% ऊपर)।&quot;
+
+---
+
+### 8. Global Market Impact, FII/DII Trends &amp; Macro Economy (18:30 - 20:30)
+
+**[Graphics on Screen: Global Markets &amp; Rupee/Bond Dynamics]**
+
+**Host:** 
+&quot;ग्लोबल मार्केट और मैक्रो-इकोनॉमिक मोर्चे पर क्या चल रहा है, इसे समझना भी बहुत जरूरी है:
+
+#### **A. अमेरिकी बाजार और AI चिंताओं का असर:**
+- अमेरिका में Nasdaq और S&amp;P 500 हफ्ते के अंत में टेक शेयरों की बिकवाली थमने और कच्चे तेल की कीमतों में गिरावट से थोड़ा संभलकर बंद हुए।
+- हालांकि, हफ्ते के दौरान वॉल स्ट्रीट (Wall Street) में भारी उथल-पुथल रही। Dow Jones में एक ही दिन में 1,400 अंकों की बड़ी गिरावट आई थी। **Caterpillar** के शेयर AI फंडिंग की चिंताओं के कारण क्रैश हो गए, जबकि **SanDisk** के शेयरों में भारी गिरावट देखी गई।
+- सिंगापुर की कंपनी **Megaspeed** पर Nvidia चिप्स की अवैध तस्करी (Smuggling Probe) की जांच शुरू होने से एआई हार्डवेयर सप्लाई चेन पर असर पड़ा है।
+- इस बीच, Nasdaq 24 घंटे (23x7 Digital Trading) ट्रेडिंग शुरू करने की तैयारी कर रहा है, और चौबीसों घंटे चलने वाले 'All-Night Stock Market' के पहले हफ्ते से 4 मुख्य सीख सामने आई हैं।
+
+#### **B. FII / DII और भारतीय रुपया (Rupee &amp; Bond Dynamics):**
+- **FII/DII डेटा नोट:** आधिकारिक दैनिक या साप्ताहिक FII/DII का नेट खरीदारी/बिकवाली आंकड़ा हमारे उपलब्ध डेटा सेट में उपलब्ध नहीं है, लेकिन बाजार की चाल स्पष्ट करती है कि एआई वैल्यूएशन की चिंताओं और गिरते तेल के दामों के बीच विदेशी संस्थागत निवेशकों (FIIs) के फ्लो में बदलाव आया है।
+- **रुपया और बॉन्ड:** कच्चे तेल (Brent Oil $83.04) में आई 9% से अधिक की साप्‍ताहिक गिरावट से भारतीय रुपया (Rupee) मजबूत हुआ है। इसके साथ ही, अमेरिकी ट्रेजरी यील्ड (US Yields) में आई कमी के कारण भारतीय सरकारी बॉन्ड (India Bonds) ने पिछले तीन हफ्तों में अपनी पहली साप्ताहिक बढ़त दर्ज की है।&quot;
+
+---
+
+### 9. Educational Market Lesson (20:30 - 22:00)
+
+**[Camera Angle: Presenter Direct to Camera - Educational Focus]**
+
+**Host:** 
+&quot;दोस्तों, अब समय है हमारे आज के **'Educational Market Lesson'** का। 
+
+आज के एपिसोड में हम दो बहुत महत्वपूर्ण बातों को समझेंगे:
+
+#### **पाठ 1: Stock Split (स्टॉक स्प्लिट) का सच - Navin Fluorine का उदाहरण**
+जब कोई कंपनी जैसे **Navin Fluorine** 1:5 के स्टॉक स्प्लिट की घोषणा करती है, तो कई नए रिटेल निवेशक समझते हैं कि उन्हें कंपनी से मुफ़्त का पैसा मिल रहा है। लेकिन ऐसा नहीं है!
+- स्टॉक स्प्लिट से कंपनी का मार्केट कैपिटलाइजेशन (Market Cap) और आपकी कुल इनवेस्टमेंट वैल्यू नहीं बदलती।
+- केवल शेयरों की संख्या (Number of Shares) 5 गुना बढ़ जाती है और शेयर की कीमत (Share Price) 1/5 रह जाती है।
+- इसका मुख्य उद्देश्य शेयर की लिक्विडिटी (Liquidity) को बढ़ाना और छोटे निवेशकों के लिए शेयर की कीमत को किफायती (Affordable) बनाना होता है। स्प्लिट के आधार पर कभी भी आंख मूंदकर शेयर न खरीदें, बल्कि कंपनी के फंडामेंटल्स (Earnings Growth) को देखें।
+
+#### **पाठ 2: कमोडिटीज का इक्विटी शेयरों पर सीधा असर (Inter-market Correlation)**
+जैसे इस हफ्ते सोने और चांदी के भाव गिरे (MCX Gold ₹1.25 लाख और Silver crash), वैसे ही **Titan, Kalyan Jewellers** जैसे शेयरों में बिकवाली देखी गई। 
+- ऐसा इसलिए होता है क्योंकि सोने की कीमतों में उतार-चढ़ाव से ज्वेलरी कंपनियों की इन्वेंट्री वैल्यू (Inventory Valuation) और मार्जिन पर अल्पकालिक असर पड़ता है। 
+- एक स्मार्ट निवेशक के रूप में आपको यह समझना चाहिए कि कच्चे माल (Raw Materials/Commodities) की कीमत घटने या बढ़ने का असर उससे जुड़ी कंपनियों के शेयरों पर कैसा पड़ता है।&quot;
+
+---
+
+### 10. Important Factors to Watch for Next Week &amp; Conclusion (22:00 - 23:30)
+
+**[Graphics on Screen: Checklist for Next Trading Session / Next Week]**
+
+**Host:** 
+&quot;**सोमवार (14 दिसंबर 2026) और आने वाले हफ्ते के लिए 5 बड़े चेकपॉइंट्स:**
+
+1. **26,000 Nifty Resistance vs 25,475 Support:** क्या निफ्टी 26,000 का ब्रेकआउट देकर बंद होगा या 25,475 की ओर कंसोलिडेट करेगा?
+2. **IRFC Reaction:** 'महारत्न' का दर्जा मिलने के बाद सोमवार को IRFC की ओपनिंग और वॉल्यूम पर नजर रखें।
+3. **SpiceJet &amp; SAT Update:** SAT में SpiceJet की अपील पर होने वाली सुनवाई और 4 लाख शेयरधारकों के भविष्य पर नजर रहेगी।
+4. **Crude Oil &amp; Indian Rupee:** क्रूड ऑयल में गिरावट का फायदा क्या भारतीय बाजार और रुपये को और आगे ले जाएगा?
+5. **OYO IPO Subscription Status:** OYO IPO के बाकी दिनों का सब्स्क्रिप्शन डेटा और नई IPO लिस्टिंग्स।
+
+**निष्कर्ष (Conclusion):**
+भारतीय बाजार ने इस हफ्ते वैश्विक मंदी और AI चिंताओं के बावजूद अपनी मजबूती साबित की है। हालांकि, ऊपरी स्तरों पर सावधानी बरतना और अच्छी क्वालिटी वाले फंडामेंटली मजबूत शेयरों में ही बने रहना समझदारी होगी।&quot;
+
+---
+
+### 11. Official Financial Disclaimer (23:30 - 24:00)
+
+**[Graphics on Screen: Mandatory Disclaimer Text Scroll]**
+
+**Host:** 
+&quot;**DISCLAIMER:**
+'This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.'
+
+(यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए है और इसे वित्तीय सलाह न माना जाए। निवेश का कोई भी फैसला लेने से पहले अपना स्वयं का अनुसंधान करें या किसी योग्य वित्तीय सलाहकार से परामर्श लें।)&quot;
+
+**Host:** &quot;अगर आपको आज का यह स्पेशल शनिवार एपिसोड पसंद आया हो, तो वीडियो को लाइक करें, शेयर करें और हमारे चैनल को सब्सक्राइब करना न भूलें। मिलते हैं अगले वीडियो में, तब तक के लिए धन्यवाद और हैप्पी इन्वेस्टिंग!&quot;
+
+---
+
+## SCRIPT END
+
+---
+
+# ADDIONAL DELIVERABLES FOR YOUTUBE PUBLISHING
+
+### SEO TITLE:
+**Nifty Hits 25,900! IRFC Maharatna Status | Gold, Silver &amp; Crude Oil Crash | Weekly Market Wrap Hindi**
+
+---
+
+### THUMBNAIL TEXT:
+- **MAIN HEADLINE:** IRFC महारत्न! 🎉 Nifty @ 25,900
+- **SUB-TEXT 1:** Gold &amp; Silver Big Crash! 📉
+- **SUB-TEXT 2:** SpiceJet Suspension | Swiggy +21% 🚀
+
+---
+
+### VIDEO DESCRIPTION:
+```text
+Daily Indian Stock Market &amp; Weekly Commodity Wrap for Saturday, 12 December 2026.
+
+In this detailed weekly analysis video, we cover:
+- Nifty 50 analysis (Close: 25,921.80) &amp; Sensex analysis (Close: 84,605.19)
+- Technical levels: 26,000 Nifty resistance &amp; 25,475 support
+- Special Weekly Commodity Wrap: Gold futures drop (-1.05%), Silver futures crash (-4.38%), Brent Crude drops (-9.37%), Natural Gas surges (+10.80%)
+- IRFC achieves coveted Maharatna Status - Stock in focus for Monday
+- Tata Sons 180-day RBI listing timeline &amp; SP Group 18.37% buyback discussions
+- SpiceJet BSE trading suspension &amp; SAT appeal vs IndiGo near 52-week highs
+- Swiggy 21% weekly rally, Navin Fluorine 1:5 stock split, OYO IPO updates
+- Global Market Impact: US tech selling pause, Nvidia smuggling probe, Nasdaq 23x7 digital trading
+
+DISCLAIMER:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+#StockMarketIndia #Nifty50 #Sensex #IRFC #GoldPriceDrop #SilverPrice #CrudeOil #TataSons #SpiceJet #Swiggy #CommodityWrap #IndianStockMarket
+```
+
+---
+
+### HASHTAGS:
+`#StockMarketIndia` `#Nifty50` `#Sensex` `#IRFC` `#GoldPrice` `#SilverCrash` `#CrudeOil` `#TataSonsIPO` `#SpiceJet` `#Swiggy` `#ShareMarketHindi` `#CommodityWrap`
+
+---
+
+### PINNED COMMENT:
+```text
+📌 आज के वीडियो में आपका पसंदीदा शेयर कौन सा रहा? 
+क्या आपको लगता है कि अगले हफ्ते Nifty 26,000 का स्तर पार कर पाएगा? और IRFC का महारत्न बनना सोमवार को स्टॉक को कितना ऊपर ले जाएगा? 
+
+अपनी राय कमेंट्स में जरूर शेयर करें! 👇
+
+⚠️ Disclaimer: यह वीडियो केवल एजुकेशनल पर्पज के लिए है। कोई भी बाय या सेल रिकमेंडेशन नहीं है।
+```
+
+---
+
+### CHAPTER TIMESTAMPS:
+```text
+00:00 - Introduction &amp; Market Highlights
+01:30 - Nifty 50 &amp; Sensex Weekly Overview
+04:30 - Nifty Technical Analysis (Support 25,475 &amp; Resistance 26,000)
+06:30 - Sensex &amp; Top Laggards of 2026
+08:00 - Weekly Commodity Wrap (Gold, Silver, WTI Crude, Brent Crude, Natural Gas)
+12:30 - Big Corporate News: IRFC Maharatna Status
+13:30 - Tata Sons Listing &amp; SP Group Buyback News
+14:30 - SpiceJet Trading Suspension vs IndiGo Rally
+15:30 - Swiggy 21% Surge, OYO IPO &amp; Global AI IPOs
+16:30 - Sector Analysis: Jewelry, Textiles, Real Estate &amp; Brokerage Top Picks
+18:30 - Global Market Trends, Rupee &amp; India Bonds Update
+20:30 - Educational Market Lesson: Stock Splits &amp; Inter-market Correlation
+22:00 - What to Watch Next Week &amp; Conclusion
+23:30 - Mandatory Financial Disclaimer
+```</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
