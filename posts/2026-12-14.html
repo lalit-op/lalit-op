@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 14 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">14 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25921.80078125</dd></div>
+        <div><dt>Sensex</dt><dd>84605.1875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**YouTube Script: Indian Stock Market Daily Update**
+**Date:** 14 December 2026
+**Target Duration:** 18–20 Minutes (~3,000–3,500 words)
+
+---
+
+### [SECTION 1: OPENING HOOK]
+
+**(Visual: High-energy intro graphic showing stock charts, Nifty &amp; Sensex tickers, and headlines of major corporate events. Presenter appears on screen with an engaging, confident body language.)**
+
+**Presenter:** 
+नमस्कार दोस्तों! शेयर बाजार के एक और बेहद महत्वपूर्ण और एक्शन से भरपूर वीडियो में आप सभी का स्वागत है। आज तारीख है 14 दिसंबर 2026। 
+
+क्या भारतीय बाजार इस हफ्ते फिर से नए रिकॉर्ड्स बनाने की तैयारी में है? क्या निफ्टी बुल्स 26,300 का ऐतिहासिक स्तर दोबारा हासिल कर पाएंगे? 
+
+आज के दिन बाजार में भारी हलचल देखने को मिली है। एक तरफ जहां निफ्टी 25,900 के स्तर के आसपास मजबूती से टिका हुआ है, वहीं दूसरी तरफ ग्लोबल मार्केट से लेकर डोमेस्टिक कॉर्पोरेट वर्ल्ड तक कई बड़ी खबरें सामने आई हैं। 
+
+आज के इस वीडियो में हम बात करेंगे:
+- माइक्रोसॉफ्ट एज्यूर (Microsoft Azure) के ग्लोबल आउटेज से एविएशन सेक्टर और इंडिगो (IndiGo) पर पड़े भारी असर की, जहां 250 से ज्यादा फ्लाइट्स कैंसिल करनी पड़ीं।
+- भारत और कनाडा के बीच हुए 50 बिलियन डॉलर के ट्रेड डील की, जिससे कई चुनिंदा सेक्टर्स को जबरदस्त फायदा मिलने वाला है।
+- स्पाइसजेट (SpiceJet) के शेयर ट्रेडिंग सस्पेंशन के बाद 4 लाख निवेशकों के फंसे पैसों पर ताजा अपडेट।
+- ओयो (OYO) और स्वतंत्र माइक्रोफिन (Svatantra Microfin) समेत आने वाले मेगा आईपीओ (IPO) और ओएफएस (OFS) का पूरा लेखा-जोखा।
+- और साथ ही जानेंगे कि कैसे पिछले 5 सालों में अडानी पावर (Adani Power), एचएएल (HAL) और वेदांता (Vedanta) जैसे शेयरों ने 99% तक का मल्टीबैगर सीएजीआर (CAGR) रिटर्न दिया है!
+
+अगर आप शेयर बाजार में एक्टिव इन्वेस्टर या ट्रेडर हैं, तो आज का यह एनालिसिस आपके पोर्टफोलियो के लिए बेहद जरूरी साबित होने वाला है। तो बिना किसी देरी के, चलिए शुरू करते हैं आज का मार्केट राउंडअप!
+
+---
+
+### [SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW]
+
+**(Visual: On-screen chart displaying Nifty 50 and Sensex current status.)**
+
+**Presenter:** 
+दोस्तों, सबसे पहले बात करते हैं आज के भारतीय शेयर बाजार की ओवरऑल स्थिति की। बाजार में आज एक सीमित दायरे में लेकिन बेहद सतर्कता के साथ कारोबार होता हुआ देखा गया। 
+
+आज के ट्रेडिंग सेशन के दौरान **निफ्टी 50 (Nifty 50)** 25,921.80 के स्तर पर बंद हुआ है। वहीं, **बीएसई सेंसेक्स (BSE Sensex)** 84,605.19 के स्तर पर अपनी मजबूती बनाए रखने में कामयाब रहा।
+
+बाजार में पिछले कुछ समय से जिस तरह की वोलैटिलिटी यानी उतार-चढ़ाव देखा जा रहा है, उसके बीच निफ्टी का 25,900 के ऊपर मजबूती से टिके रहना भारतीय बाजार के अंडरलाइंग स्ट्रेंथ को दर्शाता है। हालांकि, ऊपरी स्तरों पर मुनाफावसूली (profit booking) का दबाव भी साफ तौर पर देखा जा सकता है।
+
+व्यापक बाजार की बात करें तो मिडकैन और स्मॉलकैप इंडेक्स में स्टॉक-विशिष्ट यानी स्टॉक-स्पेसिफिक एक्शन काफी तेज रहा। कुछ चुनिंदा पीएसयू (PSU) और पावर शेयरों में खरीदारी देखने को मिली, जबकि आईटी और कंज्यूमर स्टॉक्स में थोड़ा मिला-जुला रुख देखने को मिला। 
+
+---
+
+### [SECTION 3: NIFTY 50 ANALYSIS]
+
+**(Visual: Technical candlestick chart of Nifty 50 showing key support and resistance zones.)**
+
+**Presenter:** 
+आइए अब जरा गहराई से समझते हैं निफ्टी 50 का टेक्निकल आउटलुक। निफ्टी 50 इस समय 25,921.80 के करीब कारोबार कर रहा है। बाजार के एक्सपर्ट्स और हालिया मार्केट आउटलुक रिपोर्ट्स का मानना है कि इस हफ्ते निफ्टी बुल्स के लिए सबसे बड़ा चैलेंज 26,000 के साइकोलॉजिकल लेवल को मजबूती से पार करना है।
+
+यदि निफ्टी 26,000 के ऊपर सफलतापूर्वक टिक जाता है और वॉल्यूम के साथ ब्रेकआउट देता है, तो बाजार में अगला बड़ा टारगेट 26,300 का हो सकता है। ब्रोकरेज हाउस मैक्वेरी (Macquarie) की एक हालिया रिपोर्ट के अनुसार, बैंकिंग, ऑटो और पावर सेक्टर्स के सपोर्ट से निफ्टी में 29,000 तक की लंबी अवधि की रैली की क्षमता भी देखी जा रही है।
+
+**की-लेवल्स (Key Levels):**
+- **इमीडिएट रेजिस्टेंस (Immediate Resistance):** 26,000 से 26,100। अगर यह लेवल पार होता है, तो 26,300 का स्तर देखने को मिल सकता है।
+- **इमीडिएट सपोर्ट (Immediate Support):** 25,800 और उसके नीचे 25,650 का स्तर एक मजबूत सपोर्ट जोन के रूप में काम करेगा।
+
+जब तक निफ्टी 25,800 के ऊपर बना हुआ है, तब तक हर गिरावट को खरीदारी के मौके के रूप में देखा जा सकता है, लेकिन ट्रेडर्स को सलाह दी जाती है कि वे स्टॉप-लॉस का सख्त पालन करें क्योंकि ग्लोबल मार्केट से आने वाले संकेत थोड़े वोलेटाइल हैं।
+
+---
+
+### [SECTION 4: SENSEX ANALYSIS]
+
+**(Visual: Sensex chart with trend lines and index components highlight.)**
+
+**Presenter:** 
+अब बात करते हैं **बीएसई सेंसेक्स (BSE Sensex)** की। सेंसेक्स आज 84,605.19 के स्तर पर बंद हुआ। 84,500 के ऊपर सेंसेक्स की क्लोजिंग यह दिखाती है कि लार्जकैप दिग्गज शेयरों में संस्थागत निवेशकों (Institutional Investors) की दिलचस्पी बरकरार है।
+
+सेंसेक्स की इस मजबूती में मुख्य योगदान बैंकिंग दिग्गजों और हैवीवेट एनर्जी शेयरों का रहा है। हालांकि, टेक शेयरों में आई ग्लोबल कमजोरी के कारण सेंसेक्स की ऊपरी बढ़त थोड़ी सीमित रही।
+
+सेंसेक्स के लिए अब 85,000 का स्तर एक मुख्य रेजिस्टेंस के रूप में सामने आ रहा है। जब तक 85,000 का लेवल पार नहीं होता, सेंसेक्स 84,000 से 85,000 की रेंज में समेकित (consolidate) हो सकता है। 
+
+---
+
+### [SECTION 5: TOP IMPORTANT MARKET NEWS]
+
+**(Visual: News headlines collage with relevant images.)**
+
+**Presenter:** 
+चलिए अब नजर डालते हैं आज की उन बड़ी खबरों पर, जिन्होंने बाजार के मूड को प्रभावित किया है और आने वाले दिनों में भी शेयरों की चाल तय करेंगी।
+
+**1. माइक्रोसॉफ्ट एज्यूर आउटेज और इंडिगो का संकट:**
+आज की सबसे बड़ी टेक और एविएशन खबर माइक्रोसॉफ्ट एज्यूर (Microsoft Azure) के ग्लोबल आउटेज से जुड़ी है। इस तकनीकी खराबी का सीधा असर एविएशन इंडस्ट्री पर पड़ा। भारत की सबसे बड़ी एयरलाइन इंडिगो (IndiGo) को अपनी फ्लाइट ऑपरेशन्स में आई रुकावट के कारण 250 से अधिक उड़ानें रद्द करनी पड़ीं। कंपनी ने प्रभावित यात्रियों को रिफंड और रीशेड्यूलिंग का विकल्प दिया है। इस खबर का असर एविएशन और टेक-डिपेंडेंट स्टॉक्स पर देखने को मिला है।
+
+**2. भारत-कनाडा 50 बिलियन डॉलर ट्रेड डील:**
+मैक्रो-इकोनॉमिक मोर्चे पर एक बहुत बड़ी और सकारात्मक खबर सामने आई है। भारत और कनाडा के बीच 50 बिलियन डॉलर के ऐतिहासिक व्यापार समझौते (Trade Deal) पर प्रगति हुई है। इस सौदे से मुख्य रूप से 6 सेक्टर्स को सबसे ज्यादा फायदा होने की उम्मीद है, जिनमें ज्वेलरी, फार्मास्यूटिकल्स और एग्रीकल्चर शामिल हैं। एक्सपर्ट्स का मानना है कि इन सेक्टर्स से जुड़ी भारतीय कंपनियों के लिए एक्सपोर्ट के नए दरवाजे खुलेंगे।
+
+**3. शुगर स्टॉक्स में तेजी के संकेत (Sugar Sector Update):**
+सरकार ने चीनी के बिना शुल्क आयात (duty-free imports) को विस्तारित करने से जुड़ा कदम उठाया है। इस फैसले के बाद बलरामपुर चीनी (Balrampur Chini), ईआईडी पार्री (EID Parry) जैसे प्रमुख चीनी शेयरों पर निवेशकों की नजरें टिकी हुई हैं।
+
+**4. अमेरिका का H-1B वीजा नियमों पर अपडेट:**
+अमेरिका के लेबर डिपार्टमेंट ने NASSCOM की उन आपत्तियों को खारिज कर दिया है जो H-1B वीजा धारकों के न्यूनतम वेतन वृद्धि से जुड़ी थीं। इस फैसले से भारतीय आईटी सेक्टर की लागत पर असर पड़ सकता है, जिससे आईटी कंपनियों के मार्जिन पर दबाव बनने की आशंका है।
+
+**5. जी-सेक यील्ड पर एसबीआई की रिपोर्ट:**
+स्टेट बैंक ऑफ इंडिया (SBI) की ताजा रिपोर्ट के अनुसार, भारत के 10-वर्षीय सरकारी बॉन्ड की यील्ड (10-year G-sec yield) दिसंबर के अंत तक घटकर 7.1% और मार्च 2027 तक 6.75% से 7.0% के स्तर पर आ सकती है। गिरती यील्ड्स से बैंकिंग और डेट मार्केट को राहत मिलने की उम्मीद है।
+
+---
+
+### [SECTION 6: SECTOR-WISE DISCUSSION]
+
+**(Visual: Sectoral performance graphics showing Power, Banking, Aviation, IT, and Commodities.)**
+
+**Presenter:** 
+आइए अब अलग-अलग सेक्टर्स के प्रदर्शन और उनके आउटलुक का विश्लेषण करते हैं।
+
+**1. पावर एवं एनर्जी सेक्टर (Power &amp; Energy Sector):**
+पावर सेक्टर इस समय निवेशकों का सबसे पसंदीदा सेक्टर बना हुआ है। हालिया वेल्थ क्रिएटर स्टडीज के मुताबिक, पिछले 5 सालों में अडानी पावर और ऑयल इंडिया जैसे मिडकैन स्टॉक्स ने निवेशकों को मल्टीबैगर रिटर्न दिए हैं। इसके अलावा एमएसईडीसीएल (MSEDCL) के संभावित आईपीओ से राज्य सरकार के स्वामित्व वाली बिजली कंपनियों के मूल्यांकन में एक नया मोड़ आ सकता है।
+
+**2. बैंकिंग एवं फाइनेंशियल सर्विसेज (Banking &amp; Financials):**
+मैक्वेरी और आईसीआईसीआई डायरेक्ट जैसी बड़ी ब्रोकरेज फर्म्स ने बैंकिंग सेक्टर पर बुलिश रुख बरकरार रखा है। एसबीआई और एचडीएफसी बैंक जैसे दिग्गजों ने पिछले 5 सालों में 122 लाख करोड़ रुपये की कुल वेल्थ क्रिएशन में महत्वपूर्ण योगदान दिया है। हालांकि, सोने की कीमतों में आई गिरावट (falling gold prices) के कारण गोल्ड लोन देने वाले लेंडर्स के लिए थोड़ा जोखिम बढ़ा है।
+
+**3. एविएशन और आईटी (Aviation &amp; IT):**
+आईटी सेक्टर में अमेरिकी वीजा नियमों के कड़े रुख और माइक्रोसॉफ्ट क्लाउड आउटेज जैसी घटनाओं ने अनिश्चितता बढ़ाई है। इंफोसिस समेत कई बड़े आईटी शेयर 2026 में निफ्टी के मुख्य पिछड़ने वाले शेयरों (laggards) में शामिल रहे हैं। एविएशन में इंडिगो पर ऑपरेशन्स ठप होने का अल्पकालिक असर पड़ा है।
+
+**4. रियल एस्टेट सेक्टर (Real Estate Sector):**
+अनारॉक (ANAROCK) की रिपोर्ट के मुताबिक, 2026 के उतार-चढ़ाव भरे माहौल में भी रियल एस्टेट एक बेहद स्थिर एसेट क्लास के रूप में उभरा है। प्रीमियम हाउसिंग, ऑफिस स्पेस और वेयरहाउसिंग सेगमेंट में मजबूत डिमांड देखी जा रही है।
+
+---
+
+### [SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS]
+
+**(Visual: Company logos and stock percentage graphics on screen.)**
+
+**Presenter:** 
+अब बात करते हैं उन चुनिंदा कंपनियों की, जो अपनी कॉरपोरेट गतिविधियों और ब्रोकरेज कॉल्स के कारण आज खबरों में छाई हुई हैं:
+
+- **टाइटन कंपनी (Titan Company):** टाइटन कंपनी नॉन-कन्वर्टिबल डिबेंचर्स (NCDs) के जरिए 2,500 करोड़ रुपये जुटाने की योजना बना रही है। कंपनी अपने बिजनेस विस्तार के लिए यह पूंजी जुटा रही है।
+- **जेएसडब्ल्यू एनर्जी (JSW Energy):** जीक्यूजी पार्टनर्स (GQG Partners) ने जेएसडब्ल्यू एनर्जी में अपनी 1% हिस्सेदारी 713 करोड़ रुपये में बेची है।
+- **स्पाइसजेट (SpiceJet):** स्पाइसजेट की ट्रेडिंग सस्पेंशन की वजह से 4 लाख शेयरधारक मुश्किल में पड़े हुए हैं। हालांकि, रिपोर्ट आई है कि स्पाइसजेट के प्रमोटर को एक ट्रेवल टाइकून से 200 करोड़ रुपये की फंडिंग मिली है।
+- **पीएनबी हाउसिंग फाइनेंस (PNB Housing Finance):** मोतीलाल ओसवाल ने इस शेयर पर खरीदारी की सलाह देते हुए 34% के संभावित अपसाइड का टारगेट दिया है। पिछले एक साल में यह शेयर पहले ही 25% चढ़ चुका है।
+- **बेलराइस इंडस्ट्रीज (Belrise Industries):** एसबीआई सिक्योरिटीज ने हालिया 46% की तेजी के बाद भी इस शेयर में 15% की और बढ़त की संभावना जताई है।
+- **क्यूबिड (Cupid):** क्यूबिड ने बाजार स्टाइल के 84 लाख वारंट्स को कन्वर्ट किया है, जिससे उनके निवेश का मूल्य बढ़कर 520 करोड़ रुपये हो गया है।
+- **आयशर मोटर्स (Eicher Motors):** आयशर मोटर्स उन 5 शेयरों में शामिल है जिन्होंने हाल ही में अपना 52-वीक हाई छुआ है और एक महीने में 9% तक की रैली की है।
+
+---
+
+### [SECTION 8: GLOBAL MARKET IMPACT]
+
+**(Visual: World map highlighting Wall Street, Asian markets, and European indices.)**
+
+**Presenter:** 
+दोस्तों, भारतीय बाजार कभी भी अलग-थलग होकर काम नहीं करता। वैश्विक बाजारों का रुख हमारे बाजार की दिशा तय करने में बड़ी भूमिका निभाता है।
+
+**एशियाई बाजार (Asian Markets):**
+आज एशियाई बाजारों में मिला-जुला सुधार देखने को मिला। निवेशकों की नजरें आने वाले दिनों में विभिन्न केंद्रीय बैंकों (Central Banks) की बैठकों और टेक दिग्गज एनवीडिया (Nvidia) से जुड़े अपडेट्स पर टिकी हुई हैं।
+
+**वॉल स्ट्रीट और अमेरिका (Wall Street &amp; US Markets):**
+अमेरिकी बाजारों में नेस्डैक (Nasdaq) और एस एंड पी 500 (S&amp;P 500) हाल में टेक शेयरों में आई बिकवाली के थमने के बाद थोड़े सुधार के साथ बंद हुए। हालांकि, एआई (AI) फंडिंग और फाइनेंसिंग को लेकर चिंताएं अभी भी बाजार में बनी हुई हैं। कैटरपिलर (Caterpillar) और सैंडिस्क (SanDisk) के शेयरों में हालिया गिरावट ने निवेशकों को सतर्क किया है। 
+
+इसके अलावा, एआई स्टार्टअप **दीपसीक (DeepSeek)** के $250 बिलियन के वैल्यूएशन पर फरवरी 2027 तक आईपीओ लाने की खबरों ने टेक वर्ल्ड में नई चर्चा छेड़ दी है।
+
+**कमोडिटीज और करेंसी (Commodities &amp; FX):**
+- **क्रूड ऑयल (Crude Oil):** कच्चे तेल की कीमतों में आई गिरावट से भारत जैसे आयात-निर्भर देश को राहत मिली है, जिससे भारतीय रुपये (Rupee) को मजबूती मिली है।
+- **गोल्ड (Gold):** सोने की कीमतों में ग्लोबल लेवल पर डॉलर में मजबूती आने से गिरावट दर्ज की गई है, जिससे ज्वेलरी सेक्टर में रिकवरी की उम्मीद जगी है।
+
+---
+
+### [SECTION 9: FII/DII DISCUSSION]
+
+**(Visual: FII and DII flow trend chart over recent weeks.)**
+
+**Presenter:** 
+आइए अब बात करते हैं संस्थागत निवेशकों यानी FIIs (Foreign Institutional Investors) और DIIs (Domestic Institutional Investors) के रुख की।
+
+*(नोट: आज के विशिष्ट FII और DII के दैनिक क्रय-विक्रय के सटीक आंकड़े उपलब्ध डेटा में शामिल नहीं हैं।)*
+
+हालांकि, व्यापक बाजार रुझानों की बात करें तो अमेरिका में 5% के करीब बनी बॉन्ड यील्ड और मजबूत डॉलर इंडेक्स के कारण विदेशी पोर्टफोलियो निवेशकों (FPIs) का प्रवाह इमर्जिंग मार्केट्स में थोड़ा प्रभावित हुआ है। लेकिन भारतीय बाजार में घरेलू म्यूचुअल फंड्स और खुदरा निवेशकों (Retail Investors) का मिक (SIP) फ्लो इतना मजबूत है कि वह विदेशी बिकवाली के असर को काफी हद तक बेअसर कर रहा है।
+
+वाल स्ट्रीट बैंकों का मानना है कि इमर्जिंग मार्केट्स (EMs) में जारी लंबी अवधि की रैली अभी और आगे बढ़ सकती है, बशर्ते भारत जैसी अर्थव्यवस्थाओं में कॉरपोरेट अर्निंग्स ग्रोथ मजबूत बनी रहे।
+
+---
+
+### [SECTION 10: CORPORATE DEVELOPMENTS]
+
+**(Visual: IPO icons, Corporate action badges for Bonus, Stake Sales, OFS.)**
+
+**Presenter:** 
+कॉरपोरेट जगत में आज कई बड़े घटनाक्रम सामने आए हैं, खासकर प्राथमिक बाजार (Primary Market / IPOs) और कॉरपोरेट एक्शंस में:
+
+**1. आईपीओ की बाढ़ (IPO Action):**
+- **ओयो आईपीओ (OYO IPO):** ओयो का 3,350 करोड़ रुपये का आईपीओ पहले दिन 40% सब्सक्राइब हुआ है। निवेशक इसके वैल्यूएशन और आगे की ग्रोथ ट्रैजेक्टरी पर बारीक नजर रखे हुए हैं।
+- **अपकमिंग आईपीओ (Upcoming IPOs):** अगले हफ्ते बाजार में आईपीओ की धूम रहने वाली है। कार्लसबर्ग इंडिया (Carlsberg India) और अनन्या बिड़ला की माइक्रोफाइनेंस कंपनी स्वतंत्र माइक्रोफिन (Svatantra Microfin) समेत 8 कंपनियां अपने पब्लिक इश्यू लाने जा रही हैं।
+- इसके अलावा एग्रम फूड्स (Agrum Foods) ₹180-200 करोड़ और मुथूट फिनकॉर्प (Muthoot FinCorp) ₹3,000 करोड़ का आईपीओ लाने की तैयारी में हैं।
+
+**2. सेल ऑफ ऑफर (SAIL OFS):**
+स्टील अथॉरिटी ऑफ इंडिया (SAIL) के ओएफएस (OFS) में रिटेल इन्वेस्टर्स का रिस्पॉन्स काफी ठंडा रहा और रिटेल पोर्शन केवल 16.5% ही सब्सक्राइब हो सका।
+
+**3. बोनस शेयर का ऐलान:**
+'रामायण' फिल्म के निर्माता से जुड़ी कंपनी ने अपने निवेशकों के लिए बोनस शेयरों का ऐलान किया है, जिसने पिछले 3 सालों में 100% का रिटर्न दिया है।
+
+---
+
+### [SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION]
+
+**(Visual: Checklist graphic showing catalysts for the upcoming session.)**
+
+**Presenter:** 
+कल या अगले ट्रेडिंग सेशन में जब आप बाजार में उतरें, तो आपको किन मुख्य ट्रिगर्स और कारकों पर ध्यान रखना चाहिए? आइए उन्हें नोट कर लेते हैं:
+
+1. **26,000 निफ्टी लेवल:** क्या निफ्टी 26,000 के पार सस्टेन कर पाता है? यह बुल्स के लिए पहला बड़ा टेस्ट होगा।
+2. **माइक्रोसॉफ्ट आउटेज का फॉलो-अप:** टेक और क्लाउड सर्विसेज में आई रुकावट का एविएशन और अन्य आईटी-निर्भर कंपनियों पर आगे क्या असर रहता है।
+3. **ग्लोबल सेंट्रल बैंक मीटिंग्स:** अमेरिकी फेडरल रिजर्व और दुनिया के अन्य प्रमुख केंद्रीय बैंकों के ब्याज दरों पर आने वाले फैसले और बयानबाज़ी।
+4. **कच्चे तेल की चाल:** ब्रेंट क्रूड की कीमतें अगर $75 के नीचे बनी रहती हैं, तो यह भारतीय बाजार और रुपये के लिए पॉजिटिव रहेगा।
+5. **ओयो आईपीओ सब्स्क्रिप्शन स्टेटस:** ओयो के आईपीओ में दूसरे और तीसरे दिन संस्थागत निवेशकों (QIBs) की बोली कैसी रहती है।
+
+---
+
+### [SECTION 12: WHAT INVESTORS SHOULD MONITOR]
+
+**(Visual: Risk management icon, Portfolio balance balance-scale graphic.)**
+
+**Presenter:** 
+वर्तमान बाजार परिदृश्य को देखते हुए एक आम निवेशक को अपनी रणनीति कैसी रखनी चाहिए?
+
+- **पेनी स्टॉक्स से सावधान रहें:** बाजार के हालिया आंकड़ों से पता चलता है कि पिछले 6 महीनों में 4 प्रमुख पेनी स्टॉक्स 73% तक टूट चुके हैं। केवल कम कीमत देखकर खराब फंडामेंटल वाली कंपनियों में पैसा लगाने की गलती न करें।
+- **क्वालिटी वेल्थ क्रिएटर्स पर फोकस करें:** पिछले 5 सालों (2021-2026) के अध्ययन बताते हैं कि एसबीआई, भारती एयरटेल, एचडीएफसी बैंक और टीसीएस जैसी गुणवत्तापूर्ण कंपनियों ने निवेशकों के लिए ₹122 लाख करोड़ से अधिक की संपत्ति बनाई है।
+- **डेट और इक्विटी का संतुलन:** एसबीआई की रिपोर्ट के अनुसार बॉन्ड यील्ड्स घटने की संभावना है, ऐसे में डेट म्यूचुअल फंड्स और फिक्स्ड इनकम में भी सही आवंटन (asset allocation) बनाए रखें।
+
+---
+
+### [SECTION 13: EDUCATIONAL MARKET LESSON]
+
+**(Visual: Educational slide explaining CAGR vs Absolute Returns, and Risk in Tech-Outages.)**
+
+**Presenter:** 
+दोस्तों, अब वक्त है आज के **एजुकेशनल मार्केट लेसन (Educational Lesson)** का। आज हम समझेंगे: **CAGR (Compound Annual Growth Rate) क्या होता है और यह Absolute Return से अलग क्यों है?**
+
+अक्सर जब आप खबरों में सुनते हैं कि &quot;अडानी पावर या एचएएल ने 5 साल में 99% CAGR दिया&quot;, तो इसका असली मतलब क्या होता है?
+
+1. **एब्सोल्यूट रिटर्न (Absolute Return):** यह केवल आपके शुरुआती और अंतिम निवेश का अंतर बताता है। जैसे अगर ₹100 बढ़कर ₹200 हो गया, तो एब्सोल्यूट रिटर्न 100% हुआ, चाहे इसमें 1 साल लगा हो या 10 साल।
+2. **सीएजीआर (CAGR):** यह आपको बताता है कि आपका पैसा हर साल औसतन किस रफ्तार से (compounding) बढ़ा है। 
+   - अगर कोई शेयर 99% CAGR से बढ़ता है, तो इसका मतलब है कि आपका पैसा हर साल लगभग दोगुना की रफ्तार से चक्रवृद्धि ब्याज (compound growth) के साथ बढ़ रहा है!
+
+**सीख:** जब भी आप किसी शेयर का लंबी अवधि का ट्रैक रिकॉर्ड देखें, तो हमेशा एब्सोल्यूट रिटर्न के बजाय सीएजीआर (CAGR) जांचें। इससे आपको कंपनी की वास्तविक और निरंतर ग्रोथ का पता चलता है।
+
+---
+
+### [SECTION 14: CONCLUSION]
+
+**(Visual: Presenter back on main screen, wrapping up the discussion.)**
+
+**Presenter:** 
+तो दोस्तों, यह था आज 14 दिसंबर 2026 का पूरा मार्केट अपडेट। बाजार इस समय एक बेहद दिलचस्प मोड़ पर है। निफ्टी 26,000 के बेहद करीब है, आईपीओ मार्केट में हलचल है, और ग्लोबल मोर्चे पर कई बड़े बदलाव हो रहे हैं।
+
+निवेशक के रूप में आपका काम है कि आप शोर से दूर रहें, अच्छी क्वालिटी की कंपनियों पर ध्यान दें और अपने जोखिम का प्रबंधन सही तरीके से करें।
+
+आपको क्या लगता है? क्या निफ्टी इस हफ्ते 26,300 का स्तर पार कर पाएगा? और क्या आप ओयो के आईपीओ में अप्लाई कर रहे हैं या नहीं? नीचे कमेंट सेक्शन में अपनी राय जरूर शेयर करें!
+
+अगर आपको यह वीडियो इंफॉर्मेटिव और मददगार लगा हो, तो वीडियो को **लाइक (Like)** करें, अपने दोस्तों और इन्वेस्टर ग्रुप्स के साथ **शेयर (Share)** करें, और हमारे चैनल को **सब्सक्राइब (Subscribe)** करना न भूलें!
+
+कल फिर मिलेंगे एक नए मार्केट एनालिसिस के साथ। तब तक के लिए, हैप्पी इन्वेस्टिंग!
+
+---
+
+### [SECTION 15: FINANCIAL DISCLAIMER]
+
+**(Visual: On-screen text showing the official legal disclaimer clearly.)**
+
+**Presenter (Voiceover):** 
+&quot;DISCLAIMER: This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+====================================================================
+### ADDITIONAL YOUTUBE METADATA &amp; ASSETS
+====================================================================
+
+#### SEO TITLE:
+Stock Market Today (14 Dec 2026): Nifty Near 26,000 | IndiGo &amp; Azure Outage | OYO IPO | Top Wealth Creators
+
+#### THUMBNAIL TEXT:
+- NIFTY 26,000 BREAKOUT? 🚀
+- Azure Outage Hits IndiGo! ✈️
+- OYO IPO Day 1 Status
+- 99% CAGR Wealth Creators! 💰
+
+#### VIDEO DESCRIPTION:
+Welcome to the daily Stock Market analysis for 14 December 2026. In this video, we break down all the major developments from today's trading session and analyze what to expect next in Indian equity markets.
+
+📌 Key Topics Covered:
+1. Nifty 50 (25,921.80) &amp; Sensex (84,605.19) Level Analysis &amp; Key Targets
+2. Microsoft Azure Global Outage: Impact on IndiGo (250+ Flights Cancelled)
+3. India-Canada $50 Billion Trade Deal: Beneficiary Sectors
+4. Corporate News: Titan NCDs, JSW Energy Stake Sale, SpiceJet Suspension
+5. IPO Updates: OYO IPO Day 1 Subscription, Upcoming Issues (Svatantra Microfin, Carlsberg India)
+6. 5-Year Top Wealth Creators (Adani Power, HAL, Oil India)
+7. Global Cues: US Tech Stocks, Nvidia, Asian Markets &amp; Bond Yield Forecasts
+8. Educational Lesson: Understanding CAGR vs Absolute Returns
+
+#StockMarketIndia #Nifty50 #Sensex #OYOIPO #IndiGo #AdaniPower #IndianShareMarket #MarketOutlook #Investing2026
+
+#### HASHTAGS:
+#StockMarketToday #NiftyPrediction #Sensex #ShareMarketNews #OYOIPO #IndiGoNews #AdaniPower #TitanCompany #GlobalMarketCues #FinancialEducation
+
+#### PINNED COMMENT:
+&quot;आज के बाजार में निफ्टी 25,921 के स्तर पर टिका हुआ है। क्या आपको लगता है कि इस हफ्ते निफ्टी 26,300 का रिकॉर्ड स्तर पार कर पाएगा? और आप OYO IPO को लेकर क्या सोचते हैं? नीचे कमेंट्स में अपनी राय ज़रूर शेयर करें! 👇
+
+*Disclaimer: यह वीडियो केवल शैक्षणिक उद्देश्यों के लिए है। किसी भी निवेश से पहले अपने वित्तीय सलाहकार से परामर्श लें।*&quot;
+
+#### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; Market Overview
+01:30 - Nifty 50 &amp; Sensex Closing Levels
+03:15 - Nifty Technical Analysis &amp; Resistance Levels
+05:00 - Sensex Levels &amp; Key Market Drivers
+06:30 - Top News: Microsoft Azure Outage &amp; IndiGo Crisis
+08:45 - India-Canada $50B Trade Deal &amp; Sugar Sector
+10:30 - Sectoral Analysis (Power, Banking, Real Estate)
+12:15 - Corporate Updates (Titan, JSW Energy, SpiceJet)
+14:00 - Global Market Signals, Nvidia &amp; US Tech
+15:30 - IPO Tracker: OYO IPO &amp; Upcoming Issues
+17:00 - Educational Lesson: What is CAGR?
+18:30 - Conclusion &amp; Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
