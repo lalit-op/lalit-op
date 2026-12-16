@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 16 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">16 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25787.80078125</dd></div>
+        <div><dt>Sensex</dt><dd>83915.75</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">यहाँ **16 दिसंबर 2026** का एक संपूर्ण और विस्तृत हिंदी यूट्यूब वीडियो स्क्रिप्ट प्रस्तुत है। यह स्क्रिप्ट दिए गए सटीक मार्केट डेटा और समाचारों पर आधारित है।
+
+---
+
+# YouTube Video Script: 16 December 2026 Indian Stock Market Daily Update
+
+**Target Video Duration:** 18–20 Minutes  
+**Language:** High-Quality Conversational Hindi (with Standard English Financial Terms)
+
+---
+
+## 1. Opening Hook (ओपनिंग हुक)
+
+**[Visual: Host on Screen, Background Graphics displaying Nifty 50 at 25,787.80 &amp; Sensex at 83,915.75]**
+
+**Host:**  
+नमस्कार दोस्तों! स्वागत है आपका हमारे यूट्यूब चैनल पर। आज तारीख है **16 दिसंबर 2026**, और भारतीय शेयर बाजार के लिए आज का दिन काफी हलचल और दबाव भरा रहा है। 
+
+क्या आप जानते हैं कि अमेरिकी बाजारों में गिरावट और US Fed के ब्याज दरें बढ़ाने की आशंकाओं ने वैश्विक बाजारों पर कैसा असर डाला है? आज भारतीय बाजार में सेंसेक्स 500 अंकों से अधिक गिर गया और निफ्टी 25,800 के महत्वपूर्ण स्तर के नीचे फिसलकर 25,787.80 पर बंद हुआ। विशेष रूप से IT और PSU बैंकिग शेयरों में आज भारी बिकवाली (bleed) देखी गई है।
+
+दूसरी ओर, वैश्विक स्तर पर जहां Nvidia का शेयर अपने उच्चतम स्तर से 50% तक टूट चुका है, वहीं Oracle के शेयर ने शानदार कमाई के बल पर रिकॉर्ड तेजी दिखाई है। घरेलू मोर्चे पर, SEBI की अनरजिस्टर्ड एडवाइजरी पर बड़ी कार्रवाई, Svatantra Microfin का 2,115 करोड़ रुपये का IPO, और 2027 के लिए निफ्टी और गोल्ड के बड़े टारगेट्स पर ब्रोकरेज रिपोर्ट्स सामने आई हैं।
+
+आज के इस 18 से 20 मिनट के विशेष एनालिसिस वीडियो में हम इन सभी मुद्दों को गहराई से समझेंगे। अगर आप बाजार में ट्रेडर या इन्वेस्टर हैं, तो आज का यह वीडियो आपके लिए देखना बेहद जरूरी है। चलिए, बिना किसी देरी के शुरू करते हैं!
+
+---
+
+## 2. Today's Indian Stock Market Overview (आज का भारतीय शेयर बाजार ओवरव्यू)
+
+**[Visual: Screen split with Market Indices Summary, Rupee vs Dollar Chart, Bond Yields]**
+
+**Host:**  
+दोस्तों, सबसे पहले बात करते हैं आज 16 दिसंबर 2026 के मार्केट ओवरव्यू की। 
+
+आज भारतीय शेयर बाजार की शुरुआत कमजोर वैश्विक संकेतों के कारण दबाव के साथ हुई। दिन के कारोबार के दौरान बाजार में बिकवाली का दबाव बना रहा:
+
+* **Nifty 50:** निफ्टी 50 आज 25,800 के मनोवैज्ञानिक स्तर को बनाए रखने में असमर्थ रहा और **25,787.80** पर बंद हुआ।
+* **BSE Sensex:** सेंसेक्स में आज 500 से अधिक अंकों की गिरावट देखी गई और यह **83,915.75** के स्तर पर बंद हुआ। (हालांकि पिछले सत्र की क्लोजिंग 84,459 के आसपास थी, जिसके बाद आज 500 से ज्यादा पॉइंट्स की गिरावट दर्ज की गई)।
+
+**करेंसी और बॉन्ड मार्केट का हाल:**
+* **भारतीय रुपया (INR):** डॉलर के मुकाबले रुपये में आज 0.18% की बढ़त देखी गई और यह **92.01 प्रति डॉलर** पर बंद हुआ। भारत-अमेरिका व्यापार समझौते (India-US Trade Deal) से बने सकारात्मक माहौल और इनफ्लो के कारण रुपये को मजबूती मिली है।
+* **10-वर्षीय सरकारी बॉन्ड यील्ड:** भारत की 10-वर्षीय बॉन्ड यील्ड घटकर **3-सप्ताह के निचले स्तर** पर आ गई है। इसका मुख्य कारण अंतरराष्ट्रीय स्तर पर कच्चे तेल की कीमतों में गिरावट और देश में मुद्रास्फीति (Inflation) के आंकड़ों का अनुमान से कम रहना है।
+
+बाजार में आज IT, PSU Banks, और चुनिंदा हैवीवेट्स ने सूचकांक को नीचे खींचने का काम किया, जबकि कुछ सेक्टर्स और स्टॉक्स में विशिष्ट खबरों के दम पर तेजी भी देखने को मिली।
+
+---
+
+## 3. Nifty 50 Analysis (निफ्टी 50 एनालिसिस)
+
+**[Visual: Technical Chart showing Nifty 50 at 25,787.80, 200-DMA lines, VWAP levels]**
+
+**Host:**  
+आइए अब निफ्टी 50 का गहराई से टेक्निकल और फंडामेंटल विश्लेषण करते हैं।
+
+आज निफ्टी 25,787.80 पर बंद होकर यह संकेत दे रहा है कि बुल्स (Bulls) 25,800 और 26,000 के स्तरों को दोबारा हासिल करने की कोशिश में संघर्ष कर रहे हैं। 
+
+**टेक्निकल इंडिकेटर्स और स्टॉक्स की स्थिति:**
+1. **200-DMA ब्रेकआउट/ब्रेकडाउन:** आज के बाजार में 8 स्टॉक्स ने अपने 200-दिवसीय मूविंग एवरेज (200-DMA) के नीचे क्लोजिंग दी है, जो इनमें मीडियम-टर्म बेयरिश ट्रेंड का संकेत देता है। (कल के सत्र में भी 7 शेयरों ने 200-DMA के नीचे क्लोजिंग दी थी)।
+2. **VWAP (Volume Weighted Average Price):** Acme Solar Holdings समेत 5 प्रमुख शेयर आज अपने VWAP के नीचे गिर गए हैं। सेंट्रल बैंक ऑफ इंडिया भी अपने VWAP के नीचे जाने की दहलीज पर देखा गया।
+3. **RSI (Relative Strength Index):** जहां एक तरफ ओवरऑल मार्केट पर दबाव है, वहीं Jubilant FoodWorks और Tata Communications जैसे शेयरों के टेक्निकल चार्ट पर RSI ऊपर की ओर ट्रेंड करता हुआ दिखाई दे रहा है, जो मोमेंटम स्ट्रेंथ को दर्शाता है।
+
+**मोतीलाल ओसवाल (Motilal Oswal) की ताजा स्टडी:**
+मोतीलाल ओसवाल की एक हालिया स्टडी के अनुसार, बाजार की इस हलचल के बीच **HDFC Bank** और **TCS** जैसे दिग्गज शेयर निवेश के लिए 10 सबसे आकर्षक (Most Attractive) शेयरों की सूची में शामिल हैं। इसके विपरीत, इसी स्टडी में **Adani Ports** और **BEL (Bharat Electronics Limited)** को 10 सबसे कम आकर्षक (Least Attractive) शेयरों में रखा गया है।
+
+इसके अलावा, ब्रोकरेज हाउस **ICICI Direct** ने 2027 के लिए निफ्टी की अगली बुल रन के लिए मुख्य संकेतों को चिह्नित किया है, जबकि **Kotak Neo** के बुल-केस परिदृश्य के अनुसार निफ्टी 50 वर्ष 2027 तक **32,200** के स्तर तक पहुंच सकता है।
+
+---
+
+## 4. Sensex Analysis (सेंसेक्स एनालिसिस)
+
+**[Visual: Sensex Graph showing the tumble over 500 points to 83,915.75]**
+
+**Host:**  
+अब बात करते हैं 30 शेयरों वाले BSE सेंसेक्स की।
+
+आज 16 दिसंबर 2026 को सेंसेक्स **83,915.75** पर बंद हुआ। आज सुबह से ही सेंसेक्स में बिकवाली की तीव्र लहर देखी गई, जिससे इंडेक्स में 500 से अधिक अंकों का टम्बल (गिरावट) आया। 
+
+**सेंसेक्स में गिरावट के मुख्य कारण:**
+1. **IT दिग्गजों में बिकवाली:** Infosys का शेयर YTD (साल-दर-तारीख) 28% गिर चुका है और आज भी IT सेक्टर पर वैश्विक AI अनिश्चितता का भारी दबाव रहा। Infosys ने अपने Q3 FY2027 के वित्तीय परिणामों की तिथि घोषित कर दी है, जिस पर निवेशकों की नजर रहेगी।
+2. **बैंकिंग सेक्टर पर दबाव:** PSU बैंकों में आज बिकवाली हावी रही, जिसके कारण इंडेक्स संभल नहीं सका।
+3. **वैश्विक बाजारों की मंदी:** अमेरिकी बाजारों में डाउ जोंस 700 से 800 अंक टूटकर वर्ष 2026 के लिए नेगेटिव जोन में चला गया है, जिसका सीधा असर सेंसेक्स की ओपनिंग और सेंटीमेंट पर पड़ा।
+
+हालांकि, इस गिरावट के बावजूद BSE (Bombay Stock Exchange) का अपना खुद का शेयर पिछले एक साल में **53% की शानदार रैली** दर्ज कर चुका है, भले ही इस अवधि में सेंसेक्स में उतार-चढ़ाव रहा हो।
+
+---
+
+## 5. Top Important Market News (आज की मुख्य बाजार खबरें)
+
+**[Visual: Headline graphics scrolling on screen]**
+
+**Host:**  
+आइए नजर डालते हैं आज की उन बड़ी खबरों पर जिन्होंने Dalal Street और निवेशकों के पोर्टफोलियो को प्रभावित किया है:
+
+### खबर 1: SEBI की अनरजिस्टर्ड एडवाइजरी पर सख्त कार्रवाई
+पूंजी बाजार नियामक SEBI (Securities and Exchange Board of India) ने अवधूत साठे (Avadhut Sathe) और उनकी अकादमी पर बिना रजिस्ट्रेशन के इन्वेस्टमेंट एडवाइजरी सेवाएं देने के मामले में **10.3 करोड़ रुपये** की मांग की है। SEBI लगातार रिटेल निवेशकों की सुरक्षा के लिए अनरजिस्टर्ड सलाहकारों पर शिकंजा कस रहा है।
+
+### खबर 2: डिमैट और ट्रेडिंग अकाउंट्स के लिए SEBI के नए नियम
+SEBI ने डिमैट और ट्रेडिंग खातों को निष्क्रिय (Dormant) घोषित करने के लिए एक समान नियम (Uniform Dormancy Rules) प्रस्तावित किए हैं। इसके अलावा, SEBI उन सौदों पर भी नजर रख रहा है जो माइनॉरिटी शेयरधारकों के वोट से बचने के लिए बनाए जाते हैं, साथ ही Pre-IPO ट्रेडिंग प्लेटफॉर्म्स के लिए भी नए नियम तय किए जा रहे हैं। SEBI ने यह भी साफ किया है कि इक्विटी मार्केट के ट्रेडिंग आवर्स को बढ़ाना उसकी प्राथमिकता नहीं है, बल्कि मार्केट लिक्विडिटी में सुधार करना मुख्य फोकस है।
+
+### खबर 3: भारत-अमेरिका और भारत-यूरोपीय संघ व्यापार सौदे (Trade Deals)
+भारत और अमेरिका के बीच हुए ट्रेड डील से 6 सेक्टर्स और लगभग 50 लिस्टेड कंपनियों को बड़ा फायदा होने की उम्मीद है। इस खबर के बाद झींगा (Shrimp) निर्यात करने वाली कंपनियां जैसे **Apex Foods** और **Coastal Corp** के शेयरों में 11% तक की तेजी दर्ज की गई। 
+
+इसी प्रकार, **India-EU FTA (मुक्त व्यापार समझौता)** से भारत के कपड़ा (Textile), IT, फार्मा और केमिकल सेक्टर्स को बड़ा लाभ मिलने का विश्लेषण किया जा रहा है। इसके अतिरिक्त, भारत और कनाडा के बीच $50 बिलियन के ट्रेड डील से भी कई शेयरों को गति मिल रही है।
+
+---
+
+## 6. Sector-Wise Discussion (सेक्टर-वाइज चर्चा)
+
+**[Visual: Heatmap of Sectors - IT &amp; PSU Bank Red, Select FMCG &amp; Niche Auto Green]**
+
+**Host:**  
+दोस्तों, चलिए अब अलग-अलग सेक्टर्स के प्रदर्शन का विश्लेषण करते हैं:
+
+### A. IT Sector (सूचना प्रौद्योगिकी)
+आज IT सेक्टर में सबसे ज्यादा नुकसान देखा गया। US Fed द्वारा ब्याज दरें ऊंची रखने की संभावना और AI (Artificial Intelligence) से जुड़े जोखिमों के कारण ग्लोबल IT स्पेंडिंग पर अनिश्चितता बनी हुई है। Cognizant को Rabobank से एक बड़ा डील मिला है, लेकिन व्यापक IT सेंटीमेंट कमजोर है। Mphasis के शेयर में हालांकि open interest बढ़ने से 4% की बढ़त देखी गई, जबकि Blackstone द्वारा Mphasis में अपनी हिस्सेदारी बेचने की खबरें चर्चा में हैं।
+
+### B. Banking &amp; Financial Services
+आज PSU Banks में भारी बिकवाली रही। इसके अलावा, गोल्ड लोन (Gold Loan) से जुड़ी चिंताओं के कारण भी बैंकिंग स्टॉक्स प्रभावित हुए हैं। हालांकि, वेल्थ मैनेजमेंट फर्म **360 ONE Capital** ने हालिया दबाव के बावजूद **Karur Vysya Bank** और **City Union Bank** में खरीदारी की सलाह दी है।
+
+### C. Commodities &amp; Precious Metals (सोना और चांदी)
+MCX पर आज सोना और चांदी 2% तक फिसल गए। US Fed द्वारा दरें बढ़ाने की बढ़ती संभावनाओं और मजबूत डॉलर (जो एक साल के उच्च स्तर पर है) ने कीमती धातुओं पर दबाव डाला है। Kotak Neo के अनुसार, 2027 के लिए सोने का बुल-केस टारगेट **$4,450** प्रति औंस देखा जा रहा है। वहीं, कोटक ने सोने पर GST बढ़ाने की सिफारिश पर भी ध्यान आकर्षित किया है क्योंकि अनऑफिशियल इम्पोर्ट बढ़ रहा है।
+
+### D. Energy &amp; Crude Oil (कच्चा तेल)
+कच्चा तेल चार महीने के निचले स्तर के करीब कारोबार कर रहा है। सऊदी अरब द्वारा उत्पादन में कटौती के बावजूद सरप्लस सप्लाई की चिंताओं से क्रूड ऑइल में नरमी है। PSU डिविडेंड स्टॉक्स जैसे **ONGC, BPCL, Indian Oil, और Chennai Petro** में निवेशक लगातार आकर्षक डिविडेंड यील्ड के लिए तुलना कर रहे हैं।
+
+### E. Cybersecurity (साइबर सुरक्षा)
+AI खतरों के बढ़ने के कारण वर्ष 2027 में साइबर सिक्योरिटी सेक्टर्स की कंपनियों में 58% तक की रैली की उम्मीद जताई जा रही है। **iValue** से लेकर **TAC Infosec** तक 7 प्रमुख साइबर सुरक्षा स्टॉक्स पर विशेषज्ञों की नजर बनी हुई है।
+
+---
+
+## 7. Important Companies Mentioned in the News (खबरों में प्रमुख कंपनियां)
+
+**[Visual: Company Logos and Key Metrics Graphics]**
+
+**Host:**  
+आइए अब उन चुनिंदा कंपनियों की बात करते हैं जो आज की खबरों में सबसे ज्यादा चर्चा में रही हैं:
+
+1. **Oracle:** अमेरिकी टेक दिग्गज Oracle के शेयरों में 10% से 11% की शानदार तेजी आई। कंपनी के Q2 नतीजों में क्लाउड रेवेन्यू 80% उछलकर $14.3 बिलियन पर पहुंच गया, जिससे वॉल स्ट्रीट पर AI बूम को बल मिला।
+2. **Nvidia:** इसके विपरीत, AI चिप मेकर Nvidia का शेयर अपने ऑल-टाइम हाई से 50% नीचे गिर चुका है, क्योंकि CEO जेंसन हुआंग (Jensen Huang) पर बढ़ती जांच और व्यक्तिगत खुलासों से निवेशकों में असहजता है।
+3. **Nykaa (FSN E-Commerce):** नायका की पैरेंट कंपनी ने बॉलीवुड अभिनेत्री दीपिका पादुकोण के स्किनकेयर ब्रांड **82°E** को **₹40.4 करोड़** में खरीदने का ऐलान किया है।
+4. **Svatantra Microfin:** सूक्ष्म वित्त कंपनी स्वातंत्र माइक्रोफिन का **2,115 करोड़ रुपये** का IPO 16 दिसंबर को खुल गया है। कंपनी ने एंकर निवेशकों से **631 करोड़ रुपये** जुटाए हैं।
+5. **BlackRock &amp; Aditya Birla Renewables:** दिग्गज ग्लोबल इन्वेस्टर ब्लैकरॉक का फंड भारत की आदित्य बिड़ला रिन्यूएबल्स में अतिरिक्त **$162.7 मिलियन** का निवेश करने जा रहा है।
+6. **Patanjali Foods:** पतंजलि फूड्स का शेयर अपने 52-वीक लो (निचले स्तर) पर पहुंच गया है और पिछले एक महीने में इसमें 22% तक की गिरावट दर्ज की गई है।
+7. **Rico Auto Industries:** ऑटो एंसिलरी कंपनी रिको ऑटो के शेयर में आज 7% की तेजी आई और यह एक हफ्ते में 17% का रिटर्न दे चुका है।
+8. **Dhanlaxmi Bank:** धनलक्ष्मी बैंक के CEO अजीत कुमार जून 2027 में अपना पद छोड़ेंगे। यह शेयर मार्च के निचले स्तरों से 110% से अधिक रिकवर हो चुका है।
+
+---
+
+## 8. Global Market Impact (वैश्विक बाजारों का प्रभाव)
+
+**[Visual: Global Indices Table - Dow Jones, Nasdaq, Nikkei, GIFT Nifty]**
+
+**Host:**  
+भारतीय बाजारों पर वैश्विक सेंटीमेंट का प्रभाव बहुत गहरा रहा है। आइए ग्लोबल मार्केट के घटनाक्रम को समझें:
+
+* **US Markets (वॉल स्ट्रीट):** डाउ जोंस (Dow Jones) में पिछले सत्र में 700 से 800 अंकों की भारी गिरावट दर्ज की गई, जिससे डाउ जोंस वर्ष 2026 के लिए नेगेटिव रिटर्न जोन में चला गया है। Nasdaq भी 1% से ज्यादा टूट गया। 
+* **ब्रोकरेज कटौती:** JP Morgan और Jefferies ने S&amp;P 500 के टारगेट प्राइस में कटौती कर दी है। इसके पीछे मुख्य कारण AI से जुड़े जोखिम और US Fed की ब्याज दरों पर अनिश्चितता है।
+* **Corporate News in US:** Walmart के शेयर में लगातार 5वें सत्र में गिरावट दर्ज की गई क्योंकि $2.9 बिलियन के टैरिफ रिफंड मुकदमे का डर बना हुआ है। दूसरी तरफ, Disney का शेयर 4 साल के उच्च स्तर पर पहुंच गया और BofA ने इसका टारगेट बढ़ा दिया है। Boeing में इंजन संबंधी ताजा समस्याओं के कारण रिकवरी पर संशय है।
+* **Asian Markets:** एशियाई बाजारों (निक्केई, कोस्पी, ताइवान) में भी US Fed के रेट हाइक दांव और AI ट्रेड की अनिश्चितता के कारण मंदी का रुझान देखने को मिला।
+
+---
+
+## 9. FII/DII Discussion (FII एवं DII गतिविधि)
+
+**[Visual: FII / DII Data Table Placeholder]**
+
+**Host:**  
+दोस्तों, अगर हम विदेशी संस्थागत निवेशकों (FIIs) और घरेलू संस्थागत निवेशकों (DIIs) की बात करें:
+
+**स्पष्टीकरण:** आज के ट्रेडिंग सत्र के लिए FII और DII का सटीक नेट बाइंग (खरीद) या सेलिंग (बिकवाली) का डेटा अभी उपलब्ध नहीं है। 
+
+हालांकि, बाजार के रुझान से यह स्पष्ट है कि उच्च अमेरिकी डॉलर (जो 1 साल के हाई पर है) और US Treasury Yields के स्थिर रहने से इमर्जिंग मार्केट्स जैसे भारत में FII फ्लो थोड़ा सुस्त रहा है। SEBI का मुख्य ध्यान भी इस समय बाजार में लिक्विडिटी में सुधार करने पर है, ताकि संस्थागत निवेशकों और रिटेल पार्टिसिपेंट्स दोनों को बेहतर डेप्थ मिल सके।
+
+---
+
+## 10. Corporate Developments (कॉर्पोरेट विकास एवं IPO अपडेट्स)
+
+**[Visual: IPO &amp; Corporate Action Summary Cards]**
+
+**Host:**  
+अब नजर डालते हैं आज के मुख्य कॉर्पोरेट एक्शन और प्राइमरी मार्केट (IPO) की खबरों पर:
+
+1. **Pernod Ricard India IPO:** फ्रांस की दिग्गज शराब कंपनी पर्नोड रिकार्ड अपनी भारतीय इकाई के **$1 बिलियन (लगभग ₹8,300+ करोड़)** के IPO के लिए दिसंबर में ड्राफ्ट पेपर दाखिल करने की संभावना में है।
+2. **Anjali Labtech IPO:** अंजली लैबटेक अपना पब्लिक इश्यू लॉन्च करने की तैयारी कर रही है।
+3. **HFCL Demerger:** एचएफसीएल (HFCL) के डिमर्जर की प्रक्रिया चल रही है, जिससे कंपनी के कोर बिजनेस पर फोकस बढ़ेगा और शेयरधारकों के लिए वैल्यू अनलॉक होगी।
+4. **General Motors Executives:** जनरल मोटर्स (GM) ने पूर्व टेस्ला एग्जीक्यूटिव स्टर्लिंग एंडरसन (Sterling Anderson) को अपना नया प्रेसिडेंट नियुक्त किया है।
+5. **Stellantis Production Pause:** वाहन निर्माता स्टेलांटिस ने इन्वेंट्री घटाने के उद्देश्य से उत्तरी अमेरिका के 9 असेंबली प्लांटों में उत्पादन रोकने का फैसला किया है।
+6. **Community Funding:** ब्लॉकमेज (Blockmaze) और मिनर्वा एफसी (Minerva FC) जैसी संस्थाएं वेंचर कैपिटल से इतर कम्युनिटी-लेड इक्विटी फंडरेजिंग का परीक्षण कर रही हैं।
+
+---
+
+## 11. Important Factors for the Next Trading Session (अगले ट्रेडिंग सत्र के मुख्य कारक)
+
+**[Visual: Checklist of Key Drivers for 17 December 2026]**
+
+**Host:**  
+कल के ट्रेडिंग सत्र में उतरने से पहले आपको किन मुख्य कारकों पर नजर रखनी चाहिए? आइए देखते हैं:
+
+1. **US Inflation Report &amp; Fed Rate Bets:** अमेरिका के मुद्रास्फीति (Inflation) के आंकड़े और फेडरल रिजर्व द्वारा ब्याज दरों में बढ़ोतरी की आशंकाएं वैश्विक बाजार की दिशा तय करेंगी।
+2. **Nifty Levels:** निफ्टी 25,787 के स्तर पर बंद हुआ है। क्या निफ्टी 25,700 का सपोर्ट होल्ड करेगा या 25,800 के ऊपर दोबारा रिकवरी दिखाएगा?
+3. **Crude Oil Prices:** कच्चा तेल चार महीने के निचले स्तर पर टिका हुआ है। अगर क्रूड में और गिरावट आती है, तो यह भारतीय अर्थव्यवस्था और बॉन्ड मार्केट के लिए पॉजिटिव रहेगा।
+4. **Rupee Stability:** रुपया डॉलर के मुकाबले 92.01 के स्तर पर है। ट्रेड डील की खबरों के बाद रुपये की चाल पर करेंसी ट्रेडर्स की नजर रहेगी।
+
+---
+
+## 12. What Investors Should Monitor (निवेशकों को क्या ट्रैक करना चाहिए?)
+
+**[Visual: Portfolio Strategy Graphic - Long Term vs Short Term]**
+
+**Host:**  
+एक निवेशक या ट्रेडर के रूप में आपको आज के बाजार से क्या सीखना चाहिए और आगे क्या मॉनिटर करना चाहिए?
+
+* **2027 के लिए लॉन्ग-टर्म विजन:** ICICI Direct और Kotak Neo जैसे शीर्ष एनालिस्ट्स 2027 के लिए भारतीय बाजार पर बुलिश हैं (कोटकी के अनुसार निफ्टी का 32,200 तक का टारगेट संभव है)। इसलिए, शॉर्ट-टर्म गिरावट का इस्तेमाल अच्छे फंडामेंटल वाले दिग्गजों जैसे HDFC Bank और TCS में SIP या डिप्स पर खरीदारी के लिए किया जा सकता है।
+* **टेक्निकल अलर्ट्स:** उन स्टॉक्स से सावधान रहें जो अपने 200-DMA या VWAP के नीचे लगातार क्लोजिंग दे रहे हैं (जैसे Patanjali Foods जो महीने में 22% गिरा है)। 
+* **स्मॉलकैप मल्टिबैगर्स:** आंकड़े बताते हैं कि पिछले 5 वर्षों में 10 सबसे तेज वेल्थ बनाने वाले स्मॉलकैप स्टॉक्स ने 99% तक का रिटर्न CAGR दिया है। अपने पोर्टफोलियो में सही रिस्क मैनेजमेंट अपनाएं।
+
+---
+
+## 13. Educational Market Lesson (शैक्षणिक बाजार पाठ)
+
+**[Visual: Educational Graphic showing 200-DMA line vs Stock Price &amp; SEBI Caution Warning]**
+
+**Host:**  
+दोस्तों, आज के हमारे **Educational Segment** में हम दो बहुत ही महत्वपूर्ण विषयों पर बात करेंगे:
+
+### पाठ 1: Technical Indicators - 200-DMA और VWAP क्या हैं?
+आज की खबरों में आपने देखा कि 8 स्टॉक्स अपने **200-DMA (200-Day Moving Average)** के नीचे क्लोज हुए और Acme Solar अपने **VWAP (Volume Weighted Average Price)** के नीचे गिर गया। 
+* **200-DMA** किसी शेयर का पिछले 200 दिनों के औसत मूल्य को दर्शाता है। अगर कोई शेयर इसके नीचे बंद होता है, तो इसे लॉन्ग-टर्म ट्रेंड में कमजोरी (Bearish Trend) माना जाता है।
+* **VWAP** इंट्राडे या शॉर्ट-टर्म ट्रेडर्स के लिए वॉल्यूम के साथ औसत कीमत बताता है। VWAP के नीचे जाने का मतलब है कि sellers हावी हैं।
+
+### पाठ 2: SEBI Registration की अहमियत
+आज SEBI ने अवधूत साठे अकादमी पर 10.3 करोड़ रुपये का जुर्माना लगाया। इससे हर रिटेल निवेशक को यह सीख मिलती है कि कभी भी **अनरजिस्टर्ड (Unregistered) टेलीग्राम चैनल्स, सोशल मीडिया इंफ्लुएंसर्स या अकादमियों** की कॉल/टिप्स पर अपनी गाढ़ी कमाई न लगाएं। हमेशा SEBI Registered Investment Advisers (RIA) या Research Analysts (RA) की सलाह ही लें।
+
+---
+
+## 14. Conclusion (निष्कर्ष)
+
+**[Visual: Host summary on screen with key takeaways]**
+
+**Host:**  
+संक्षेप में कहें तो, **16 दिसंबर 2026** का बाजार वैश्विक अनिश्चितताओं, US Fed के रेट हाइक के डर और IT/PSU बैंकिंग सेक्टर्स की मंदी से प्रभावित रहा, जिससे निफ्टी 25,787.80 पर बंद हुआ। 
+
+हालांकि, भारत-अमेरिका व्यापार सौदे, 10-वर्षीय बॉन्ड यील्ड में गिरावट और 2027 के लिए मजबूत ब्रोकरेज आउटलुक यह दर्शाते हैं कि भारतीय अर्थव्यवस्था की लॉन्ग-टर्म कहानी मजबूत बनी हुई है। सही स्टॉक्स का चुनाव करें, स्टॉप-लॉस का पालन करें और अनरजिस्टर्ड टिप्स से दूर रहें।
+
+अगर आपको आज का यह विस्तृत मार्केट एनालिसिस पसंद आया हो, तो इस वीडियो को **Like** करें, दोस्तों के साथ **Share** करें और हमारे चैनल को **Subscribe** करना न भूलें! कमेंट करके बताएं कि आपके पोर्टफोलियो में आज कौन सा शेयर सबसे ज्यादा चर्चा में रहा।
+
+धन्यवाद! जय हिंद!
+
+---
+
+## 15. Financial Disclaimer (वित्तीय अस्वीकरण)
+
+**[Visual: Text display on screen with Host voiceover]**
+
+**Host:**  
+&quot;यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए है और इसे वित्तीय सलाह नहीं माना जाना चाहिए। शेयर बाजार में निवेश जोखिमों के अधीन है। कोई भी निवेश निर्णय लेने से पहले कृपया अपना स्वयं का शोध करें या किसी योग्य वित्तीय पेशेवर से परामर्श लें।&quot;
+
+---
+
+# ADDIONAL DELIVERABLES (यूट्यूब एसईओ एवं अन्य सामग्री)
+
+### SEO TITLE:
+**Stock Market Crash Today? Nifty Below 25,800, Sensex Drops 500 Pts | 16 Dec 2026 Market Analysis**
+
+---
+
+### THUMBNAIL TEXT:
+* **MAIN TEXT:** Nifty Breakout or Breakdown? 📉
+* **SUB TEXT:** Sensex 500 Pts Down | SEBI Action | 2027 Nifty Target 32,200?
+
+---
+
+### VIDEO DESCRIPTION:
+16 December 2026 Indian Stock Market Detailed Analysis &amp; News Updates.
+
+In today's video, we break down why Sensex tumbled over 500 points and Nifty 50 slipped below 25,800 to close at 25,787.80. We analyze the impact of US Fed rate hike bets, the 50% plunge in Nvidia, Oracle's rally, SEBI's ₹10.3 Cr action on Avadhut Sathe, Svatantra Microfin IPO, and top stock picks from Motilal Oswal and Kotak Neo.
+
+Key Highlights Covered:
+- Nifty 50 &amp; Sensex Closing Analysis (16 Dec 2026)
+- Rupee &amp; 10-Year Bond Yield Movement
+- SEBI Action on Unregistered Advisory &amp; Dormancy Rules
+- India-US &amp; India-EU Trade Deal Beneficiaries
+- IT &amp; PSU Banking Sector Breakdown
+- Oracle Cloud Rally vs Nvidia Plunge
+- Educational Lesson: 200-DMA, VWAP &amp; SEBI Guidelines
+
+Disclaimer: This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.
+
+---
+
+### HASHTAGS:
+#StockMarket #Nifty50 #Sensex #ShareMarketNews #MarketAnalysis #SEBI #Nvidia #Oracle #IPONews #16Dec2026 #IndianStockMarket
+
+---
+
+### PINNED COMMENT:
+📌 **16 Dec 2026 Market Summary:** 
+Nifty 50 closed at 25,787.80 while Sensex fell over 500 points to 83,915.75. What are your thoughts on the market movement today? Are you buying the dip in IT stocks or waiting for more clarity on US Fed rate decisions? Let us know in the comments below! 👇
+
+*(Disclaimer: Educational content only, not investment advice).*
+
+---
+
+### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; Market Hook  
+01:30 - Today's Indian Stock Market Overview (Nifty, Sensex, Rupee &amp; Bond Yields)  
+03:15 - Nifty 50 Technical Analysis &amp; Key Levels  
+05:00 - Sensex Analysis &amp; Top Losers  
+06:45 - Top Important Market News &amp; SEBI Crackdown  
+09:00 - Sector-Wise Analysis (IT, PSU Banks, Gold, Energy &amp; Cybersecurity)  
+11:30 - Key Trending Companies (Oracle, Nvidia, Nykaa, Svatantra Microfin)  
+13:30 - Global Market Impact (US Fed, Wall Street, Dow Jones Fall)  
+15:00 - FII &amp; DII Liquidity Update  
+16:00 - Corporate Actions &amp; Upcoming IPOs  
+17:15 - Factors to Watch for Next Trading Session  
+18:15 - Educational Lesson: Technical Indicators &amp; SEBI Compliance  
+19:30 - Conclusion &amp; Financial Disclaimer  
+
+---
+
+### DISCLAIMER TEXT:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
