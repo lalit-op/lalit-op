@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 17 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">17 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25660.25</dd></div>
+        <div><dt>Sensex</dt><dd>83586.546875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">यहाँ 17 दिसंबर 2026 के लिए भारतीय शेयर बाजार का एक विस्तृत, तथ्य आधारित और पेशेवर यूट्यूब वीडियो स्क्रिप्ट दिया गया है। यह स्क्रिप्ट 18-20 मिनट के वीडियो के लिए उपयुक्त है।
+
+---
+
+# [YOUTUBE VIDEO SCRIPT]
+**दिनांक:** 17 दिसंबर 2026  
+**विषय:** भारतीय शेयर बाजार दैनिक विश्लेषण - निफ्टी, सेंसेक्स, ग्लोबल मार्केट, आईपीओ और प्रमुख कॉर्पोरेट समाचार  
+
+---
+
+## 1. Opening Hook (ओपनिंग हुक)
+
+**[दृश्य: स्क्रीन पर निफ्टी और सेंसेक्स का लाइव चार्ट एनिमेशन। रेड और ग्रीन कैंडल्स के साथ क्रूड ऑयल और डॉलर इंडेक्स के आंकड़े दिखते हैं।]**
+
+**[Presenter / Host]**: 
+&quot;नमस्कार दोस्तों! 'इंडियन स्टॉक मार्केट अपडेट' के आज के नए एपिसोड में आपका स्वागत है। आज 17 दिसंबर 2026 है और भारतीय शेयर बाजार में आज जबरदस्त हलचल, उतार-चढ़ाव और सेक्टर-स्पेसिफिक एक्शन देखने को मिला है। 
+
+एक तरफ जहां ग्लोबल मार्केट से मिले-जुले संकेत आ रहे हैं, वहीं दूसरी तरफ कच्चे तेल (Brent Crude) में दो दिनों के भीतर 5.5% की भारी तेजी ने महंगाई की चिंताओं को फिर से बढ़ा दिया है। इसका सीधा असर हमारे बॉन्ड मार्केट और भारतीय रुपये पर पड़ा है, जो डॉलर के मुकाबले गिरकर 92.41 के स्तर पर पहुंच गया है। 
+
+लेकिन बाजार में सिर्फ निराशा नहीं है! आज जहां Honasa Consumer (Mamaearth) में ₹1,636 करोड़ की ब्लॉक डील के बाद 8% की तेजी देखी गई, वहीं पतंजलि फूड्स (Patanjali Foods) का शेयर 21% प्रीमियम पर बायबैक के बावजूद 9% तक टूट गया! इसके अलावा, आईटी सेक्टर पर Accenture के आने वाले नतीजों का दबाव दिख रहा है, और Carlsberg India का ₹3,673 करोड़ का आईपीओ बाजार में दस्तक दे चुका है।
+
+आज के इस 18 से 20 मिनट के इन-डेप्थ एनालिसिस में हम निफ्टी 50, सेंसेक्स, ग्लोबल मार्केट के बड़े बदलाव, जेफरीज (Jefferies) के 2027 के टॉप स्टॉक पिक्स और टेक्निकल ब्रेकआउट्स की पूरी पड़ताल करेंगे। अगर आप चैनल पर पहली बार आए हैं, तो सब्सक्राइब बटन दबाएं और बेल आइकन दबाना न भूलें। चलिए शुरू करते हैं आज का मार्केट एनालिसिस!&quot;
+
+---
+
+## 2. Today's Indian Stock Market Overview (बाजार का ओवरव्यू)
+
+**[दृश्य: स्क्रीन पर Nifty 50, Sensex, Rupee, Crude Oil और Bond Yields के आंकड़े एक इंफोग्राफिक बोर्ड पर आते हैं।]**
+
+**[Presenter]**: 
+&quot;चलिए सबसे पहले आज के बाजार की ओवरऑल क्लोजिंग और मैक्रो इकोनॉमिक परिदृश्य पर एक नजर डालते हैं। 
+
+आज भारतीय शेयर बाजार दिनभर दायरे में कारोबार करने के बाद मामूली बढ़त के साथ बंद हुआ। हालांकि, पिछले दो दिनों में हमने जो 1500 अंकों का पैनिक बिकवाली का दबाव देखा था, उसके बाद आज बाजार स्थिरता तलाशने की कोशिश करता दिखा। 
+
+* **Nifty 50**: आज निफ्टी 50 25,660.25 के स्तर पर बंद हुआ। (बाजार में निफ्टी 25,650 के करीब ट्रेड करता रहा)।
+* **BSE Sensex**: सेंसेक्स आज 49 अंक बढ़कर 83,586.55 के स्तर पर बंद हुआ।
+
+लेकिन दोस्तों, इक्विटी मार्केट में जहां स्थिरता दिखी, वहीं बॉन्ड मार्केट और फॉरेक्स मार्केट में काफी चिंताजनक रुझान देखने को मिले। अंतरराष्ट्रीय स्तर पर मिडिल ईस्ट में टैंकरों पर हुए हमलों के बाद सप्लाई चेन बाधित होने की आशंका से ब्रेंट क्रूड 5.5% उछल गया है।
+
+कच्चे तेल की इस तेजी और अमेरिकी बॉन्ड यील्ड में उछाल के कारण भारतीय सरकारी बॉन्ड्स की कीमतों में गिरावट दर्ज की गई है। भारतीय रिजर्व बैंक (RBI) ने बॉन्ड मार्केट में लिक्विडिटी और मैच्योरिटी प्रोफाइल को मैनेज करने के लिए फाइनेंसियल ईयर 2028 मैच्योरिटी वाले बॉन्ड्स को सेंट्रल बैंक के साथ लंबी अवधि वाली सिक्योरिटीज में स्वैप (Bond Swap) किया है।
+
+इसके साथ ही, अमेरिकी डॉलर 21 महीने के उच्चतम स्तर के करीब पहुंचने के कारण आज शुरुआती कारोबार में भारतीय रुपया डॉलर के मुकाबले 28 पैसे गिरकर 92.41 के स्तर पर आ गया, जो कि कल के क्लोजिंग लेवल 92.11 से नीचे है।&quot;
+
+---
+
+## 3. Nifty 50 Analysis (निफ्टी 50 का तकनीकी विश्लेषण)
+
+**[दृश्य: Nifty 50 का डेली और 15-मिनट का टेक्निकल चार्ट स्क्रीन पर। सपोर्ट और रेजिस्टेंस लाइन्स हाइलाइट होती हैं।]**
+
+**[Presenter]**: 
+&quot;अब बात करते हैं निफ्टी 50 के टेक्निकल स्ट्रक्चर की। निफ्टी आज 25,660.25 के स्तर पर बंद होने में कामयाब रहा। पिछले कुछ सत्रों में निफ्टी ने 25,500 के निचले स्तरों का परीक्षण किया था, जहां से रिकवरी देखने को मिल रही है।
+
+अगर हम तकनीकी संकेतकों (Technical Indicators) की बात करें:
+
+1. **RSI (Relative Strength Index) Trending Up**: आज के डेटा के अनुसार, Nestlé India और Jubilant FoodWorks जैसे दिग्गज स्टॉक्स में RSI ऊपर की तरफ ट्रेंड कर रहा है, जो इन काउंटर्स में मोमेंटम लौटने का संकेत देता है।
+2. **VWAP Breakdown**: Laurus Labs और Acme Solar Holdings जैसे स्टॉक्स आज अपने VWAP (Volume Weighted Average Price) के नीचे फिसल गए हैं, जो इंट्राडे सेलिंग प्रेशर को दर्शाता है।
+3. **200-DMA Breakdown**: बाजार में सुस्ती का अंदाजा इस बात से लगाया जा सकता है कि आज 6 से 8 प्रमुख शेयरों ने अपने 200-डे सिंपल मूविंग एवरेज (200-DMA) के नीचे क्लोजिंग दी है, जो लंबी अवधि के ट्रेंड में कमजोरी का संकेत है।
+
+निफ्टी के लिए immediate support 25,500 का स्तर बना हुआ है, जबकि ऊपर की तरफ 25,800-25,900 का जोन एक कड़ा रेजिस्टेंस साबित हो सकता है।&quot;
+
+---
+
+## 4. Sensex Analysis (सेंसेक्स का विश्लेषण)
+
+**[दृश्य: BSE Sensex का चार्ट, प्रमुख लार्ज-कैप स्टॉक्स के कंट्रीब्यूशन के साथ।]**
+
+**[Presenter]**: 
+&quot;अब आते हैं सेंसेक्स पर। सेंसेक्स आज 83,586.55 के स्तर पर लगभग 49 अंकों की मामूली बढ़त के साथ बंद हुआ। आज सेंसेक्स की चाल में Trent जैसे शेयरों ने सहारा दिया, जिसमें लगभग 2% की तेजी देखने को मिली। वहीं दूसरी तरफ, BSE Limited के शेयर में आज लगभग 2% की गिरावट दर्ज की गई।
+
+सेंसेक्स के बड़े घटकों में बैंकिंग और आईटी शेयरों का मिला-जुला असर रहा। जहां HDFC Bank और Maruti जैसे शेयरों में ब्रोकरेज हाउस की तरफ से पॉजिटिव कवरेज के बाद खरीदारी दिखी, वहीं TCS, Reliance Industries और Infosys जैसे दिग्गजों ने इंडेक्स की बढ़त को सीमित रखा। 
+
+पिछले 5 सालों के डेटा पर एक नजर डालें तो एक रिपोर्ट के अनुसार TCS और Adani Green जैसी बड़ी कंपनियों सहित टॉप 10 वेल्थ इरोडर्स में लगभग ₹1.17 लाख करोड़ का मार्केट कैप साफ हुआ है, जो दिखाता है कि लार्ज-कैप्स में भी स्टॉक सिलेक्शन कितना महत्वपूर्ण हो जाता है।&quot;
+
+---
+
+## 5. Top Important Market News (आज की 5 बड़ी बाजार खबरें)
+
+**[दृश्य: स्क्रीन पर 5 मुख्य खबरों की हेडलाइन्स एक-एक करके आती हैं।]**
+
+**[Presenter]**: 
+&quot;चलिए अब बढ़ते हैं आज की उन 5 सबसे बड़ी खबरों की तरफ, जिन्होंने बाजार की दिशा तय की है:
+
+### खबर 1: कच्चे तेल में 5.5% की तेजी और रुपये में ऐतिहासिक गिरावट
+मिडिल ईस्ट में तेल टैंकरों पर हुए हमलों ने सप्लाई में रुकावट की चिंताओं को फिर से हवा दे दी है। इसके कारण ब्रेंट क्रूड पिछले दो दिनों में 5.5% उछल गया है। इस तेजी का सीधा असर भारतीय बॉन्ड यील्ड्स पर पड़ा और रुपया 92.41 प्रति डॉलर पर आ गया।
+
+### खबर 2: गोल्ड और सिल्वर में 30% की भारी गिरावट, लेकिन इंडियन गोल्ड ETFs चमके
+साल 2026 में सोने और चांदी की कीमतें अपने ऑल-टाइम हाई से 30% तक टूट चुकी हैं। MCX पर भी गोल्ड और सिल्वर में 2% तक की गिरावट देखी गई क्योंकि यूएस फेडरल रिजर्व द्वारा ब्याज दरें बढ़ाने की आशंकाएं बढ़ गई हैं और डॉलर इंडेक्स 21 महीने के हाई पर है। लेकिन दिलचस्प बात यह है कि भारतीय गोल्ड एटीएफ (Gold ETFs) ने इस ग्लोबल डाउनट्रेंड को धता बताते हुए पॉजिटिव रुझान दिखाया है।
+
+### खबर 3: Honasa Consumer (Mamaearth) में ₹1,636 करोड़ की ब्लॉक डील
+Honasa Consumer का शेयर आज 8% उछलकर अपने ऑल-टाइम रिकॉर्ड हाई पर पहुंच गया। पिछले 1 साल में इस शेयर ने 117% का मल्टीबैगर रिटर्न दिया है। आज कंपनी में ₹1,636 करोड़ की विशाल ब्लॉक डील देखने को मिली, जिसने निवेशकों का ध्यान आकर्षित किया।
+
+### खबर 4: SEBI का एफपीआई (FPI) नियमों में बदलाव
+पूंजी बाजार नियामक सेबी (SEBI) विदेशी पोर्टफोलियो निवेशकों (FPIs) को आकर्षित करने के लिए बाजार के नियमों में बड़े बदलाव कर रहा है। प्रक्रियाओं को आसान बनाकर और नियमों को सुव्यवस्थित करके सेबी का लक्ष्य भारतीय बाजारों में विदेशी पूंजी प्रवाह को बढ़ाना है।
+
+### खबर 5: भारत-ईयू एफटीए (India-EU FTA) का व्यापार पर असर
+भारत और यूरोपियन यूनियन (EU) के बीच फ्री ट्रेड एग्रीमेंट (FTA) की चर्चाओं से Gokaldas Exports, SRF, Bharat Forge और भारतीय वाइन निर्माताओं के लिए नए निर्यात अवसर खुल रहे हैं, हालांकि इसके साथ घरेलू बाजार में प्रतिस्पर्धा भी बढ़ेगी।&quot;
+
+---
+
+## 6. Sector-Wise Discussion (सेक्टर-वार चर्चा)
+
+**[दृश्य: स्क्रीन पर सेक्टर परफॉर्मेंस का हीटमैप - IT (Red), Auto (Green), Gold NBFCs (Red), Real Estate (Green)।]**
+
+**[Presenter]**: 
+&quot;दोस्तों, आइए अब सेक्टर-वाइज स्थिति को समझते हैं कि आज किस सेक्टर में खरीदारी हुई और कहां बिकवाली का दबाव रहा।
+
+### 1. IT Sector (सूचना प्रौद्योगिकी)
+आईटी सेक्टर आज सबसे ज्यादा दबाव में रहा। निफ्टी आईटी इंडेक्स में पिछले 6 सत्रों में लगभग 8% की भारी गिरावट आई है। Infosys, TCS और LTMindtree के शेयरों में बिकवाली दर्ज की गई। 
+इस गिरावट के पीछे तीन मुख्य कारण हैं:
+* पहली चिंता Accenture के आने वाले Q1 FY27 के नतीजे हैं। नतीजे जारी होने से पहले ग्लोबल मार्केट में एक्सीलेटर का शेयर 3% गिर गया था।
+* Bank of America (BofA) के एक सर्वे के अनुसार, 56% फंड मैनेजर्स को लगता है कि टेक कंपनियां अपने हाइपरस्केलर कैपेक्स (Capex Cuts) में कटौती कर सकती हैं, जिससे एआई बबल और क्रेडिट रिस्क की चिंताएं बढ़ गई हैं।
+* हालांकि, Cognizant ने अप्रैल 2027 के लिए सभी स्तरों के योग्य कर्मचारियों के लिए वेतन वृद्धि (Salary Hikes) की घोषणा की है, जो एम्प्लॉई रिटेंशन का संकेत है।
+
+### 2. Auto Sector (ऑटोमोबाइल)
+भारतीय ऑटो सेक्टर में शानदार बूम देखा जा रहा है। जापान की दिग्गज ऑटो मेकर्स - Honda, Toyota और Suzuki के लिए भारतीय बाजार कमाई का मुख्य जरिया बना हुआ है। इसके अलावा, Stellantis India ने घोषणा की है कि वे 30 अप्रैल से अपने वाहनों की कीमतों में ₹17,000 तक की बढ़ोतरी करने जा रहे हैं।
+
+### 3. Gold NBFCs (गोल्ड लोन कंपनियां)
+JPMorgan ने IIFL Finance, Muthoot Finance और Manappuram Finance जैसी गोल्ड लोन कंपनियों को लेकर चेतावनी जारी की है। गोल्ड की कीमतों में आई भारी अस्थिरता के कारण ब्रोकरेज का मानना है कि इन कंपनियों के लिए यह पिछले 20 सालों का सबसे खराब क्वार्टर साबित हो सकता है।
+
+### 4. Textiles &amp; Consumer Discretionary
+टेक्सटाइल सेक्टर में आज तगड़ी रिकवरी देखने को मिली। साल 2026 में 34% गिरने के बाद आज एक स्मॉल-कैप टेक्सटाइल स्टॉक में 14% की तूफानी तेजी आई। इसके अलावा, Orient Electric का शेयर आज 16% उछल गया, जिसे HDFC Securities ने ₹200 से कम कीमत वाले स्टॉक्स में 'Buy' रेटिंग दी है।&quot;
+
+---
+
+## 7. Important Companies Mentioned in the News (कंपनी-विशिष्ट समाचार)
+
+**[दृश्य: स्क्रीन पर एक-एक करके कंपनियों के लोगो और मुख्य आंकड़े।]**
+
+**[Presenter]**: 
+&quot;आइए अब उन चुनिंदा स्टॉक्स पर नजर डालते हैं जो आज किसी न किसी खबर या कॉर्पोरेट एक्शन के कारण सुर्खियों में रहे:
+
+1. **Reliance Industries (RIL)**:
+   रिलायंस का शेयर पिछले एक महीने में 10% गिर चुका है। ब्रोकरेज फर्म Jefferies ने अपने मॉडल पोर्टफोलियो में रिलायंस का वजन (weight) घटाया है। हालांकि, रिलायंस ने हाल ही में वेनेजुएला (Venezuela) में तेल संसाधनों की खोज के लिए ONGC Videsh (OVL) और Repsol के साथ हाथ मिलाया है।
+
+2. **Patanjali Foods**:
+   कंपनी द्वारा 21% के भारी प्रीमियम पर शेयर बायबैक की घोषणा के बावजूद आज पतंजलि फूड्स का शेयर 9% तक क्रैश हो गया, जिसने रिटेल निवेशकों को चौंका दिया।
+
+3. **Jai Balaji Industries**:
+   महाराष्ट्र में ₹10,000 करोड़ के स्टील प्लांट लगाने की योजना की खबर के बाद यह स्मॉल-कैप शेयर सिर्फ 2 दिनों में 31% उछल चुका है।
+
+4. **Unichem Laboratories**:
+   कंपनी के गोवा प्लांट को USFDA से VAI (Voluntary Action Indicated) स्टेटस मिलने के बाद यूनीकेम लैब का शेयर 13% उछला।
+
+5. **INOX India &amp; Siemens**:
+   मल्टीबैगर स्टॉक INOX India 13% की तेजी के साथ अपने 52-डेज हाई पर पहुंचा (साल 2026 में 140% रिटर्न)। वहीं, Siemens का शेयर लगातार चौथे सत्र में उछलकर 12% की मजबूती दिखा चुका है।
+
+6. **Jefferies Top 10 Picks for 2027**:
+   ग्लोबल ब्रोकरेज Jefferies ने 2027 के लिए अपने 10 पसंदीदा शेयरों की लिस्ट जारी की है, जिनमें HDFC Bank, Bharti Airtel, Eternal, Groww और Adani Energy Solutions जैसे नाम शामिल हैं।&quot;
+
+---
+
+## 8. Global Market Impact (ग्लोबल मार्केट का प्रभाव)
+
+**[दृश्य: विश्व का नक्शा, जिसमें US Markets (Nasdaq/S&amp;P 500), European Markets और Asian Markets के हरे और लाल निशान दिखते हैं।]**
+
+**[Presenter]**: 
+&quot;ग्लोबल फ्रंट पर क्या चल रहा है? आइए इसका जायजा लेते हैं।
+
+* **US Markets**: अमेरिकी बाजारों में टेक और सेमीकंडक्टर शेयरों की बदौलत रिकवरी देखी गई। Nasdaq और S&amp;P 500 में 1% से अधिक की तेजी रही। Micron Technology का शेयर Apple के साथ अपनी डील का विस्तार करने के बाद 6% उछला। इसके अलावा SanDisk के शेयर में 12% की जबरदस्त तेजी दर्ज की गई। AI इंफ्रास्ट्रक्चर के लिए Anthropic कंपनी Nvidia चिप्स खरीदने के लिए $17 बिलियन का कर्ज (Debt) जुटाने की योजना बना रही है।
+* **European Markets**: यूरोप के लग्जरी स्टॉक्स चार साल के निचले स्तर पर पहुंच गए हैं क्योंकि 2027 में रिकवरी की उम्मीदें धुंधली पड़ रही हैं। इसके अलावा, बैंकिंग दिग्गज HSBC ने बैंक ऑफ कम्युनिकेशंस (BoCom) में अपनी हिस्सेदारी के वैल्यूएशन में बदलाव के कारण $8.5 बिलियन का इक्विटी हिट लिया है।
+* **Crypto Market**: बिटकॉइन (Bitcoin) के लिए 2026 काफी कठिन साल रहा है। बिटकॉइन इस साल अपनी 50% वैल्यू गंवा चुका है और स्टॉक्स, बॉन्ड्स तथा गोल्ड के मुकाबले काफी कमजोर प्रदर्शन कर रहा है।&quot;
+
+---
+
+## 9. FII/DII Discussion (विदेशी और घरेलू संस्थागत निवेशक)
+
+**[दृश्य: FII और DII के डेटा का बोर्ड।]**
+
+**[Presenter]**: 
+&quot;दोस्तों, अगर हम FIIs (Foreign Institutional Investors) और DIIs (Domestic Institutional Investors) के आज के ट्रेडिंग डेटा की बात करें, तो आज के ऑफिशियल रिपोर्टिंग डेटा में संस्थागत निवेशकों के सटीक आंकड़े (Exact Net Buying/Selling figures) उपलब्ध नहीं कराए गए थे।
+
+हालांकि, मार्केट ट्रेंड्स से यह स्पष्ट है कि जब भी अमेरिकी डॉलर 21 महीने के उच्चतम स्तर पर पहुंचता है और अमेरिकी बॉन्ड यील्ड्स बढ़ती हैं, तो FIIs इमर्जिंग मार्केट से पैसा निकालकर सुरक्षित अमेरिकी एसेट्स की तरफ शिफ्ट करते हैं। दूसरी ओर, भारतीय घरेलू निवेशक (DIIs) और SIP फ्लो बाजार को नीचे के स्तरों पर लगातार सहारा दे रहे हैं।&quot;
+
+---
+
+## 10. Corporate Developments &amp; IPO Corner (कारपोरेट एक्शन और आईपीओ)
+
+**[दृश्य: IPO टेबल और कॉर्पोरेट डील्स का विजुअल।]**
+
+**[Presenter]**: 
+&quot;कारपोरेट जगत और आईपीओ बाजार में आज कई बड़ी हलचलें देखने को मिली हैं:
+
+### 1. Carlsberg India IPO
+बियर बनाने वाली दिग्गज कंपनी Carlsberg India का ₹3,673 करोड़ का आईपीओ दांव लगाने के लिए खुल चुका है। कंपनी ने अपने एंकर इन्वेस्टर्स से ₹1,102 करोड़ जुटाए हैं। 
+
+### 2. Recent Listings Performance
+* **Veritas Finance**: कंपनी की बाजार में लिस्टिंग बेहद सुस्त रही और डेब्यू ट्रेड में शेयर लगभग 11% टूट गया।
+* **InCred Holdings**: सुस्त शुरुआत के बाद इस शेयर में शानदार रिकवरी आई। लिस्टिंग के दिन 8.5% चढ़ने के बाद, आज दूसरे सत्र में शेयर 14% और उछल गया (IPO प्राइस से 22% ऊपर)।
+* **Lalbaba Engineering &amp; Social Worth Tech**: इन दोनों कंपनियों के शेयर्स की भी आज लिस्टिंग प्रक्रिया पूरी हुई।
+
+### 3. Real Estate &amp; Deals
+* **Nexus Select Trust**: इसने पटना स्थित 'City Centre Mall' को Ambuja Neotia Group से ₹975 करोड़ में अधिग्रहित (Acquire) किया है।
+* **Mahindra Lifespace**: कंपनी ने चेन्नई में स्थित अपनी 41 एकड़ जमीन Princeton Digital Group को डेटा सेंटर विकसित करने के लिए लीज पर दी है।
+* **Deep Industries**: कंपनी को काराइकल में गैस सेवाओं के लिए ONGC से ₹208 करोड़ का नया कॉन्ट्रैक्ट मिला है।
+
+### 4. Management Changes &amp; Corporate News
+* **Amazon Pay India**: कंपनी के सीईओ विकास बंसल (Vikas Bansal) ने अपने पद से इस्तीफा दे दिया है।
+* **SpiceJet**: एयरलाइन एक बार फिर विनियामक चूक (Regulatory Lapse) के कारण विवादों में है, कंपनी ने नवंबर महीने की अनिवार्य ट्रैफिक फाइलिंग मिस कर दी है।&quot;
+
+---
+
+## 11. Important Factors for the Next Trading Session (कल के लिए महत्वपूर्ण कारक)
+
+**[दृश्य: कैलेंडर इंफोग्राफिक जिसमें कल के मुख्य ट्रिगर्स हाइलाइट किए गए हैं।]**
+
+**[Presenter]**: 
+&quot;कल यानी 18 दिसंबर 2026 के ट्रेडिंग सेशन में जाने से पहले आपको किन 4 मुख्य कारकों पर नजर रखनी चाहिए?
+
+1. **Accenture Q1 FY27 Earnings**: आज रात या कल आने वाले एक्सीलेटर के नतीजे भारतीय आईटी सेक्टर की आगे की चाल तय करेंगे।
+2. **Crude Oil &amp; Geopolitical Tension**: क्या ब्रेंट क्रूड में 5.5% उछाल के बाद और तेजी आती है या कीमतें शांत होती हैं? इस पर पेट्रोल-डीजल और पेंट/केमिकल स्टॉक्स की नजर रहेगी।
+3. **Central Bank Meetings**: यूरोपीय सेंट्रल बैंक (ECB) और बैंक ऑफ इंग्लैंड (BoE) की आगामी बैठकों के नतीजों से ग्लोबल करेंसी मार्केट और डॉलर इंडेक्स पर असर पड़ेगा।
+4. **Dollar vs Rupee**: रुपये का 92.41 के स्तर से आगे का रुख। अगर रुपया और कमजोर होता है, तो इम्पोर्ट-निर्भर कंपनियों के मार्जिन पर दबाव आ सकता है।&quot;
+
+---
+
+## 12. What Investors Should Monitor (निवेशकों को क्या ट्रैक करना चाहिए?)
+
+**[दृश्य: वॉचलिस्ट और रिस्क मैनेजमेंट की चेकलिस्ट स्क्रीन पर।]**
+
+**[Presenter]**: 
+&quot;मौजूदा बाजार में निवेशकों के लिए हमारी सलाह है कि वे निम्नलिखित बातों का ध्यान रखें:
+
+* **200-DMA सपोर्ट लेवल**: जो स्टॉक्स अपने 200-दिनों के मूविंग एवरेज के नीचे फिसल रहे हैं, वहां जल्दबाजी में लंपसम खरीदारी करने से बचें।
+* **Dividend Growth Companies**: डेटा पैटर्न्स (Data Patterns) जैसी कंपनियों को ट्रैक करें, जिन्होंने लगातार तीन सालों से अपने प्रति शेयर डिविडेंड में बढ़ोतरी की है। ऐसे अनिश्चित बाजार में हाई-डिविडेंड यील्ड स्टॉक्स पोर्टफोलियो को स्थिरता प्रदान करते हैं।
+* **स्मॉल-कैप में वैल्यूएशन ट्रैप से बचें**: जैसे कि Cupid के शेयर में तेजी के बाद विश्लेषक वैल्यूएशन ट्रैप की चेतावनी दे रहे हैं, बिना बुनियादी वित्तीय रिसर्च के केवल मोमेंटम देखकर खरीदारी न करें।&quot;
+
+---
+
+## 13. Educational Market Lesson (आज की सीख: RSI, VWAP और Valuation Trap)
+
+**[दृश्य: एक एजुकेशनल स्लाइड जिसमें RSI और VWAP का टेक्निकल चार्ट उदाहरण के साथ समझाया गया है।]**
+
+**[Presenter]**: 
+&quot;दोस्तों, हमारे हर वीडियो का मकसद आपको एक बेहतर और समझदार निवेशक बनाना है। आज का हमारा एजुकेशनल टॉपिक है: **'RSI मोमेंटम बनाम VWAP ब्रेकडाउन को कैसे समझें?'**
+
+आज के मार्केट डेटा में हमने दो महत्वपूर्ण शब्द देखे:
+1. **RSI Trending Up**: जब किसी शेयर (जैसे Nestlé India) का Relative Strength Index ऊपर की ओर घूमता है, तो इसका मतलब है कि उसमें खरीदारों की रुचि (Buying Momentum) बढ़ रही है। यदि यह 30 के ओवरसोल्ड जोन से ऊपर निकल रहा है, तो यह ट्रेंड रिवर्सल का शुरुआती संकेत हो सकता है।
+2. **VWAP (Volume Weighted Average Price) Breakdown**: जब कोई शेयर (जैसे Laurus Labs) अपने दिन के VWAP से नीचे ट्रेड करने लगता है, तो इसका मतलब है कि उस दिन का औसत खरीदार नुकसान में है और इंस्टीट्यूशनल सेलर्स (बिकवाल) हावी हैं। ऐसे समय में इंट्राडे लॉन्ग पोजीशन लेने से बचना चाहिए।
+
+**गोल्डन रूल**: केवल एक इंडिकेटर देखकर फैसला न लें। हमेशा वॉल्यूम, सपोर्ट लेवल और कंपनी के फंडामेंटल्स (जैसे earnings visibility) को मिलाकर ही अपनी रणनीति बनाएं।&quot;
+
+---
+
+## 14. Conclusion (निष्कर्ष)
+
+**[दृश्य: प्रेजेंटर कैमरे की तरफ देखते हुए समरी पेश करता है। पृष्ठभूमि में आउट्रो म्यूजिक।]**
+
+**[Presenter]**: 
+&quot;संक्षेप में कहें तो, 17 दिसंबर 2026 का यह सत्र भारतीय बाजार के लिए सतर्कता से भरा रहा। जहां निफ्टी 25,660 के आसपास टिकने की कोशिश कर रहा है, वहीं क्रूड ऑयल की महंगाई, रुपये की कमजोरी और आईटी सेक्टर पर मंडराते बादल बाजार को एक सीमित दायरे में रख रहे हैं। ऐसे समय में सेक्टोरल रोटेशन और मजबूत फंडामेंटल वाले शेयरों पर ध्यान केंद्रित करना ही सही रणनीति होगी।
+
+उम्मीद है कि आज का यह मार्केट एनालिसिस आपको पसंद आया होगा। Carlsberg India IPO या Jefferies के 2027 के टॉप पिक्स में से आपका पसंदीदा शेयर कौन सा है? हमें नीचे कमेंट करके जरूर बताएं! 
+
+अगर आपको यह वीडियो मददगार लगा, तो इसे लाइक करें, अपने ट्रेडर दोस्तों के साथ शेयर करें और हमारे चैनल को सब्सक्राइब करना न भूलें।&quot;
+
+---
+
+## 15. Financial Disclaimer (वित्तीय अस्वीकरण)
+
+**[दृश्य: डिस्क्लेमर टेक्स्ट स्क्रीन पर स्पष्ट रूप से प्रदर्शित होता है। Presenter इसे पढ़ता है।]**
+
+**[Presenter]**: 
+&quot;**Disclaimer**: This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+---
+
+# METADATA &amp; ADDITIONAL DETAILS
+
+### SEO TITLE:
+Share Market Update 17 Dec 2026: Nifty Near 25650, Crude Surges 5.5%, Rupee at 92.41 | Carlsberg IPO &amp; Mamaearth Block Deal
+
+### THUMBNAIL TEXT:
+* Nifty &amp; Sensex Today!
+* Crude Oil +5.5% 📈 | Rupee 92.41 📉
+* Mamaearth +8% 🚀 | Patanjali Crashes 9% 💥
+* Carlsberg IPO Open!
+
+### VIDEO DESCRIPTION:
+Today is 17 December 2026. In this detailed Indian Stock Market update video, we analyze the performance of Nifty 50 (25,660.25) and Sensex (83,586.55). 
+
+Key Topics Covered:
+- Nifty 50 &amp; Sensex Technical Analysis
+- Impact of Brent Crude (+5.5%) and Rupee falling to 92.41
+- IT Sector sell-off &amp; Accenture Q1 FY27 Preview
+- Honasa Consumer (Mamaearth) ₹1,636 Cr block deal &amp; Patanjali Foods 9% fall
+- Carlsberg India ₹3,673 Cr IPO Review
+- Global market trends, US Fed rate bets, and Jefferies Top Stock Picks for 2027
+- Educational Lesson: How to trade RSI and VWAP breakdowns
+
+#Nifty50 #Sensex #StockMarketIndia #ShareMarketNews #CarlsbergIPO #Mamaearth #CrudeOil #IndianStockMarket #MarketUpdate2026
+
+---
+
+### HASHTAGS:
+#StockMarketIndia #Nifty50 #Sensex #ShareMarketNews #MarketAnalysis #CarlsbergIPO #Mamaearth #ITStocks #CrudeOil #TradingStrategy
+
+---
+
+### PINNED COMMENT:
+&quot;📌 **17 दिसंबर 2026 मार्केट समरी**:
+1. Nifty 50: 25,660.25 | Sensex: 83,586.55
+2. कच्चे तेल (Brent Crude) में 5.5% की तेजी, रुपया गिरकर 92.41 पर।
+3. Mamaearth (Honasa) में ₹1,636 करोड़ की ब्लॉक डील के बाद 8% की तेजी।
+4. Carlsberg India का ₹3,673 करोड़ का IPO खुला।
+
+आज आपके पोर्टफोलियो का क्या हाल रहा? कमेंट में जरूर बताएं! 👇
+*(नोट: यह वीडियो केवल शैक्षणिक उद्देश्यों के लिए है।)*&quot;
+
+---
+
+### CHAPTER TIMESTAMPS:
+* 00:00 - Introduction &amp; Market Hook
+* 01:45 - Indian Stock Market Overview (17 Dec 2026)
+* 03:30 - Nifty 50 Detailed Technical Analysis
+* 05:15 - Sensex Performance &amp; 5-Year Wealth Eroders
+* 06:50 - Top 5 Market News (Crude, Gold, Rupee, SEBI &amp; India-EU FTA)
+* 09:40 - Sector-Wise Analysis (IT, Auto, Gold NBFCs, Textiles)
+* 12:10 - Stock in Focus (Reliance, Patanjali, Orient Electric, Jai Balaji)
+* 14:30 - Global Markets (US Tech Rally, Europe &amp; Crypto Updates)
+* 15:50 - FII / DII Institutional Activity &amp; Bond Swaps
+* 16:45 - Corporate News &amp; Carlsberg India IPO
+* 18:00 - Key Triggers for Next Trading Session
+* 18:50 - Educational Lesson: RSI &amp; VWAP Strategy
+* 19:40 - Conclusion &amp; Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
