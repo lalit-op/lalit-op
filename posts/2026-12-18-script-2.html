@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 18 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">18 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25728.55078125</dd></div>
+        <div><dt>Sensex</dt><dd>83912.1171875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script: 18 December 2026 Stock Market Breakdown
+
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Hindi (Conversational, Financial &amp; Market Hindi)  
+
+---
+
+## [INTRO &amp; HOOK]
+
+**[Visual Cue: Host standing in front of a sleek studio background with animated stock charts showing Nifty, Sensex, and global market indices.]**
+
+**[Tone: Energetic, Professional, Engaging]**
+
+**Host:** Namaskar dosto! Swagat hai aapka hamare channel par. Aaj 18 December 2026 hai, aur Indian stock market mein aaj ek bahut hi dramatic aur volatile session dekhne ko mila hai! 
+
+Aapne dekha hoga ki kaise picchle do hafton se bazaar mein ek achhi tezi bani hui thi, lekin aaj market ne apni 2-week winning streak ko tod diya hai. Sensex 3:30 baje ke pas ke levels se lagbhag 700 points toot gaya, jabki Nifty 50 mein bhi 250 points se zyaada ki teekhi giraawat darj ki gayi hai. 
+
+Lekin kya yeh giraawat bas ek aam profit-booking hai, ya phir global crude oil prices mein aaya ufaal aur Middle East mein tanker attacks ki khabron ne bulls ke hosh uda diye hain? 
+
+Dusri taraf, corporate aur regulatory front par badi hulchul hai! India-EU Free Trade Agreement (FTA) ko lekar zordar excitement hai, jise 'Mother of all trade deals' kaha ja raha hai aur 50 se zyaada stocks isse bada munafa kama sakte hain. Iske alawa, SEBI ne financial ads mein celebrity endorsements par naye strict rules laagu kar diye hain. PSU Banks mein 49% FDI limit ki khabar se banking stocks mein tezi dekhi gayi, aur OYO ke IPO ne listing day par hi 20% ka upper circuit laga kar dhamaka kar diya hai!
+
+Aaj ke is detailed video mein hum Nifty aur Sensex ke intraday fall, global markets ke cues, top individual stocks, sector trends, aur agle trading session yani Monday, 21 December ke liye key predictions aur strategy par baat karenge. 
+
+Yadi aap stock market mein active trader ya long-term investor hain, toh is video ko bina skip kiye aakhir tak zaroor dekhiye. Toh chaliye, bina kisi deri ke shuru karte hain aaj ka **Market Analysis Report**!
+
+---
+
+## [SECTION 1: TODAY'S INDIAN STOCK MARKET OVERVIEW]
+
+**[Visual Cue: On-screen graphics displaying Sensex and Nifty closing levels along with daily gain/loss indicators.]**
+
+**Host:** Dosto, sabse pehle aaj ke market overview par ek nazar daalte hain. 
+
+Aaj 18 December 2026 ko Bharatiya share bazaar mein teekhi bikwali dekhne ko mili. Market highlights ke mutabiq, Sensex apne 3:30 baje ke level se 700 points niche phisla, jabki Nifty 50 ne bhi apne uperle staron se 250 points se adhik ki giraawat dikhai. Is giraawat ke saath hi Sensex aur Nifty ne apni picchle do hafton ki winning streak ko tod diya hai aur benchmarks ne overall weekly loss register kiya hai.
+
+Is giraawat ke piche ka sabse bada kaaran raha crude oil prices mein achanak aaya ufaal. Brent crude mein do sessions ke andar 5.5% ki tezi dekhi gayi, jiske piche Middle East mein tanker attacks aur geopolitical risk premium ka dobara lautna tha. Crude oil ke badhte daam ne Indian bonds aur currency market par bhi dabaav banaya, jisse equity market mein sentiment kharab hua.
+
+Agle section mein hum Nifty 50 aur Sensex ke exact closing numbers aur unke technical levels ka vishleshana karenge.
+
+---
+
+## [SECTION 2: NIFTY 50 ANALYSIS]
+
+**[Visual Cue: Detailed Nifty 50 chart showing intraday movement, resistance levels near 26,000, and final closing level.]**
+
+**Host:** Chaliye ab baat karte hain **Nifty 50** ki. 
+
+Aaj Nifty 50 ka closing level **25,728.55** raha hai. 
+
+Intraday session mein Nifty ne uperle staron se lagbhag 250 points ki tez giraawat darj ki. Market experts ke mutabiq, halanki aaj bazaar mein slip aaya hai, lekin aane wale trading session, yani Monday, 21 December 2026 ke liye experts 26,000 ke level ki taraf ek pullback attempt ki sambhavna jata rahe hain.
+
+Technical setup ki baat karein toh bazaar abhi ek crucial support zone ke paas hai. Crude oil ki volatility aur dollar index ki majbooti ne short-term momentum ko thoda kamzor kiya hai. Lekin India-EU Trade Deal aur export sectors se milne wale support ke kaaran niche ke levels par buying interest bhi dekha gaya hai. Traders ko 25,700–25,650 ke zone par bariki se nazar rakhni chahiye, jabki 26,000 ek immediate psychological aur technical resistance ke roop mein kaam karega.
+
+---
+
+## [SECTION 3: SENSEX ANALYSIS]
+
+**[Visual Cue: Sensex chart displaying the drop from highs to 83,912.12.]**
+
+**Host:** Ab aate hain **BSE Sensex** par. 
+
+Aaj Sensex **83,912.11** (83,912.12) ke level par band hua hai. 
+
+Aaj ke session ki sabse badi baat yeh rahi ki Sensex 3:30 baje ke closing mark ke aas-paas uperle staron se lagbhag 700 points toot gaya. Sensex mein aaye is steep fall ne investors ko thoda satark kar diya hai. 
+
+Lekin medium-to-long term outlook par brokerage houses ka rukh ab bhi kafi positive hai. ICICI Direct ki haaliga report ke mutabiq, corporate earnings recovery agle leg ki rally ko drive karegi aur unhone **Sensex 1,00,000 by 2027** ka ek bold target prediction bhi diya hai. Halanki short-term mein macro headwinds jaise oil price spike aur interest rate uncertainties ke kaaran Sensex par dabaav bana hua hai.
+
+---
+
+## [SECTION 4: TOP IMPORTANT MARKET NEWS]
+
+**[Visual Cue: Text overlays highlighting key news headlines with relevant icons.]**
+
+**Host:** Chaliye ab nazar daalte hain aaj ki top headline news par, jo market ke sentiment ko aage shape karne wali hain:
+
+1. **India-EU FTA (Mother of All Trade Deals):** Bharat aur European Union ke beech Free Trade Agreement ko lekar badi khabrein aayi hain. Is deal mein key concessions aur safeguards shamil hain. Analysts ka maanna hai ki is historic trade deal se **50 se zyaada stocks ko bada munafa** mil sakta hai, khas karke exporters, textile, leather, aur manufacturing sectors ko.
+2. **SEBI's New Celebrity Endorsement Rules:** Capital market regulator SEBI ne ek naya common code jari kiya hai. Iske tehat ab financial ads mein kisi bhi celebrity endorsement ke liye pehle approval lena mandatory (anivarya) hoga. Yeh step retail investors ko misleading financial promotions se bachane ke liye uthaya gaya hai.
+3. **PSU Bank FDI Limit Proposal:** PSU Banks mein Foreign Direct Investment (FDI) limit ko badha kar **49%** karne ka prastaav samne aaya hai. Is khabar ke aate hi Bank of India, PNB, aur SBI jaise PSU banking stocks mein 4% tak ki tezi dekhi gayi.
+4. **BSE Transaction Fee Overhaul:** BSE ne January 2027 se apne transaction charges aur Minimum Public Shareholding (MPS) charges mein overhaul karne ka elaan kiya hai. Saath hi BSE ne options par transaction fee mein badhotri ki hai, jiske baad BSE ke stock mein tezi darj ki gayi.
+5. **India Bonds &amp; Rupee Under Pressure:** Brent crude oil mein do sessions ke andar 5.5% ki badhotri aur Middle East tension ke chalte Indian sovereign bonds toot gaye hain. Usi taraf, US Dollar ki majbooti aur debt outflows ke kaaran Indian Rupee slipped ho kar 92.15 se 92.41 per dollar ke range mein aa gaya, jo ki ek-week low ke aas-paas hai.
+
+---
+
+## [SECTION 5: SECTOR-WISE DISCUSSION]
+
+**[Visual Cue: Sectoral heat map showing Banking, Real Estate, Hospitality, Defence, and Solar Energy.]**
+
+**Host:** Aaiye ab alag-alag sectors ke performance aur unse judi badi khabron par vistar se charcha karte hain:
+
+### 1. Real Estate Sector
+Real estate sector mein aaj zabardast corporate announcements dekhne ko mile:
+* **Aditya Birla Real Estate** ne Shipra Group ke saath partnership karke Noida mein **₹5,300 crore** ka ek mega housing project banane ka elaan kiya hai. Is news se real estate space mein Aditya Birla group ke expansion aggressive stance ka pata chalta hai.
+* **Jain Group** ne agle char saalon mein West Bengal mein real estate aur hospitality sector mein **₹900 crore** ke investment ki yojana banai hai. Isse regional real estate plays mein bhi positivity dekhi gayi.
+
+### 2. Hospitality &amp; Hotel Sector
+Hospitality sector aaj poore market mein sabse zyaada buzzy raha:
+* Top brokerages jaise **Motilal Oswal** aur **Nomura** hotel stocks par kafi bullish nazar aa rahe hain. Motilal Oswal ne Indian Hotels (IHCL), Lemon Tree Hotels, aur Ventive par 33% tak ka upside target diya hai.
+* **Nomura** ne IHCL, ITC Hotels, Leela (HLV Ltd), aur Chalet Hotels par apna bullish stance banate hue target prices raise kiye hain. Travel aur tourism demand mein continuous growth is sector ke liye bada driver bani hui hai.
+
+### 3. Banking &amp; Financial Services
+PSU Banks ne aaj outperformed kiya. Government dwara PSU Banks mein FDI limit ko 49% tak badhane ke prastaav ke chalte **State Bank of India (SBI), Punjab National Bank (PNB), aur Bank of India** ke shares 4% tak chadhe. Microfinance segment mein, **CreditAccess Grameen** ke collection efficiency par thoda dabaav dekha ja raha hai kyunki Maharashtra mein stress build-up ho raha hai. Is par investors ko nazar rakhni chahiye.
+
+### 4. Solar &amp; Renewable Energy
+Solar sector ke liye aaj ka din thoda nirashajanak raha. **Waaree Energies** ka share price aaj **8.36% crash** ho gaya aur stock ne apna 52-week low hit kiya. PM Surya Ghar Yojana se jude updates aur execution challenges ke kaaran stock par yeh tez bikwali dekhi gayi.
+
+---
+
+## [SECTION 6: IMPORTANT COMPANIES MENTIONED IN THE NEWS]
+
+**[Visual Cue: Stock charts and logos of Sun Pharma, Urban Company, OYO, Unichem Labs, TCS, and Avenue Supermarts.]**
+
+**Host:** Ab baat karte hain un individual stocks ki jo aaj kisi vishisht khabar ya technical move ki wajah se charcha mein rahe:
+
+* **Sun Pharma &amp; NSE:** Pharma giant **Sun Pharma** un 5 stocks mein shamil raha jinhone aaj apna **52-week high** hit kiya hai aur picchle ek mahine mein lagbhag 16% ka rally dikhaya hai. Wahi **NSE** ke stock ne bhi 52-week high chuha hai aur ek mahine mein 27% tak ki tezi dikhai hai.
+* **OYO &amp; Atomberg IPO Listings:** Primary market mein aaj dhamakedar listings hui! **OYO** ke shares apne listing day par **20% upper circuit** par lock ho gaye, jo ki apne IPO issue price se 24% zyaada par trade kar rahe hain. Wahi **Atomberg Technologies** ki listing ke baad, market mein Atomberg vs Havells vs Orient Electric ke beech comparison shuru ho gaya hai ki kya yeh new-age fan maker legacy players ko takkar de paayega.
+* **Urban Company:** Urban Company ke shares aaj **8% jump** karke apne record high par pahunch gaye. Yeh stock apne listing peak ke upar bana hua hai aur saal 2026 mein ab tak **54% up** ho chuka hai.
+* **Unichem Laboratories:** USFDA se milne wale positive update ke baad Unichem Labs ke shares mein picchle 2 sessions mein **30% ki shandar rally** dekhi gayi hai. Technical analysts is par aage ke targets decode kar rahe hain.
+* **Avenue Supermarts (DMart) &amp; VST Industries:** Radhakishan Damani ke portfolio stocks ke liye mixed trend raha. Brokerages ne **Avenue Supermarts** par bearish call di hai, jisme consumer habits mein ho rahe shift (jaise quick-commerce ka badhta craze) ko company ke business ke liye threat bataya gaya hai. Wahi Damani portfolio stock **VST Industries** ne 2026 mein lagbhag 1/4th (25%) investor wealth lose kar di hai.
+* **Wealth Creators vs Wealth Eroders:** Ek nayi market report mein bataya gaya hai ki picchle 5 saalon mein jahan kuch companies ne ₹1 crore se ₹13 crore tak ki wealth create ki hai, wahi **TCS aur Adani Green** jaise top 10 stocks ne ₹1.17 lakh crore se adhik ka wealth wipeout (erasion) kiya hai.
+* **APL Apollo Tubes &amp; Technical Breakouts:** Technical indicators par, **APL Apollo Tubes** un 5 stocks mein shamil raha jinhone daily chart par **White Marubozu** candlestick pattern banaya hai. **Sumitomo Chemical India** aur **Nestle India** ke RSI trending up dikha rahe hain, jabki **ITC** un 4 stocks mein raha jo VWAP ke upar band hue hain.
+
+---
+
+## [SECTION 7: GLOBAL MARKET IMPACT]
+
+**[Visual Cue: International market dashboard showing Wall Street indices, European central bank logos, Brent crude, Gold, and Silver charts.]**
+
+**Host:** Dosto, Bharatiya bazaar par global cues ka hamesha gehra asar hota hai. Chaliye dekhte hain duniya bhaar ke bazaaron mein kya chal raha hai:
+
+### 1. US Markets &amp; Tech Sell-off
+US markets mein ek taraf jahan S&amp;P 500 aur Dow Jones blockbuster rally ke baad weekly gains par nazar tikaye hue hain, wahi tech sector mein volatile moves dikhe hain. Nasdaq 4% aur S&amp;P 3% tak surge hue the, jisme chip stocks lead kar rahe the. 
+
+Lekin semiconductor giant **Micron Technology** ke Q1 sales outlook ne investors ko disappointed kiya, jisse Micron ka share **11% crash** ho gaya! Micron ke crash hote hai Nvidia, AMD, aur Intel jaise baki AI chip stocks mein bhi 3% tak ki giraawat aayi. Iske alawa, **SanDisk** 12% uchla aur **BlackBerry** ke shares earnings beat karne ke bawajood after-hours trading mein gir gaye.
+
+### 2. Global Central Banks &amp; Rate Decisions
+Duniya ke bade central banks se hawkish signals mil rahe hain:
+* **European Central Bank (ECB):** ECB ne interest rates mein **quarter-point (0.25%) ki badhotri** ki hai. ECB ne kaha ki Iran war aur geopolitical conflicts ki wajah se intensifies hui inflation ko control karne ke liye unhe yeh kadam uthana pada.
+* **Bank of England (BoE):** BoE ne apne main interest rate ko **4% par hold** rakha hai energy prices mein aayi giraawat ke baad, lekin unhone sanket diya hai ki February 2027 mein rate hike 'possible' hai.
+* **Bank of Japan (BOJ):** Markets BOJ ki taraf se possible rate hike ka intezar kar rahe hain, jisse Japanese Yen sag (kamzor) ho raha hai aur US Dollar 2023 ke baad se apni sabse behtareen run ki taraf dekh raha hai.
+
+### 3. Commodities: Oil, Gold &amp; Silver Crash
+* **Crude Oil:** Middle East mein tanker attacks ke baad crude oil ne geopolitical risk premium discount karna shuru kiya. Brent crude mein short period mein 5.5% ki tezi dekhi gayi, halanki baad mein yeh halka slip hua, par inflation worries ko badha gaya.
+* **Gold &amp; Silver Tank:** Precious metals mein aaj heavy selling dekhi gayi. US Fed ke rate hike concerns aur majboot US Dollar ke chalte Gold apne doosre weekly fall ki taraf badh raha hai. MCX par Gold **₹1,944** toot gaya aur Silver **₹3,125** niche gira. Silver apne record high se **₹2.7 lakh per kg** tak tank ho chuka hai! Investors ab soch rahe hain ki kya yeh dip buy karne ka mauka hai ya aur pain baaki hai.
+
+---
+
+## [SECTION 8: FII / DII DISCUSSION]
+
+**[Visual Cue: Graphic indicating foreign and domestic institutional flow trends and Rupee vs Dollar dynamics.]**
+
+**Host:** Ab aate hain FII aur DII ke institutional flows par.
+
+*Aapko bata dein ki aaj 18 December 2026 ke specific daily FII aur DII ke exact net buy aur sell figures hamare paas uplabdha market data mein shaamil nahi hain.* 
+
+Lekin, macroeconomic data aur currency movement se saaf sanket milte hain ki Indian debt market se institutional outflows dekhe gaye hain. Sovereign bond yields mein badhotri aur crude oil price surge ke kaaran **Indian Rupee 28 paise gir kar 92.41** tak gaya tha aur baad mein **92.15 per US dollar** par settle hua, jo ki ek-week low hai. 
+
+Dollar index ki majbooti aur debt market se hone wali withdrawal ne overall market liquidity par thoda dabaav zaroor banaya hai, jisse FIIs ka rukh cautious nazar aa raha hai.
+
+---
+
+## [SECTION 9: CORPORATE DEVELOPMENTS]
+
+**[Visual Cue: Images and headlines of Bharat Forge, BPCL, Piramal Finance, and Global Tech Startup news.]**
+
+**Host:** Corporate world se aaj kuch bahut hi interesting aur strategic updates nikal kar aaye hain:
+
+* **Bharat Forge:** Defence sector ki giant Bharat Forge ne Bharat ke **5th-generation fighter jet** ko viksit karne ke liye ex-HAL aur ex-DRDO experts ko ropit (tap) kiya hai. Is move se Bharat Forge ke defence R&amp;D capabilities ko bada boost milega.
+* **BPCL (Bharat Petroleum):** BPCL dwara Andhra Pradesh refinery mein kiye ja rahe portfolio diversification bet par analysts ne kaha hai ki company ki success ab execution excellence par nirbhar karegi.
+* **Piramal Finance Bond:** Fixed income investors ke liye Piramal Finance ne naya bond issue kiya hai, jo **9.15% fixed return** har saal offer kar raha hai. 
+* **Startup &amp; Tech News:** 
+  * SaaS company **Savitar Enterprises** ne RMB Capitalworks se **$45 million** ki funding raise ki hai.
+  * South actor Vijay Deverakonda ke skincare brand **Unhype** ne do mahine mein 75,000 units bech diye hain aur ab quick-commerce platforms par eye kar raha hai.
+  * AI domain mein, **Anthropic** ne Nvidia chips khareedne ke liye **$17 billion debt** raise karne ki yojana banai hai, jabki Anthropic ki co-founder Daniela Amodei $32.8 billion net worth ke saath America ki richest self-made woman ban gayi hain.
+* **IT Layoffs &amp; Workplace Concerns:** Big Tech mein restructuring jari hai. **IBM** ne Costa Rica mein 230 employees ko 10-minute ki online call par lay off kar diya aur reported roop se yeh jobs **India move** ho rahi hain. **Oracle** ne bhi AI push ke chalte job cuts ka plan bataya hai. Meanwhile, **Microsoft** ke ek engineer ne social media par concern jahir kiya hai ki VEO (Voluntary Exit Offer) ke baad December unke career ka sabse uncertain mahina ban gaya hai.
+
+---
+
+## [SECTION 10: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION]
+
+**[Visual Cue: Checklist graphic highlighting key triggers for Monday, 21 December 2026.]**
+
+**Host:** Dosto, agla trading session **Monday, 21 December 2026** ko hoga. Aaiye dekhte hain un key factors ko jo agle session mein bazaar ki disha tay karenge:
+
+1. **Crude Oil Price &amp; Middle East Situation:** Weekend par Middle East tanker attacks aur Brent crude prices par nazar rakhni hogi. Agar crude 5.5% ki tezi ko aage badhata hai, toh Indian equities par inflation ka dabaav badh sakta hai.
+2. **Nifty Pullback Target (26,000):** Market experts ke mutabiq, Nifty mein aaj ki giraawat ke baad 26,000 ke level ki taraf ek technical pullback attempt dekhne ko mil sakta hai.
+3. **India-EU FTA Momentum:** Trade deal se judi aage ki details aur beneficiaries (50+ export stocks) par domestic institutions ki buying activeness dekhni hogi.
+4. **US &amp; Global Tech Recovery:** Friday night US markets kaise close hote hain, khas karke Micron crash (-11%) ke baad AI aur Semiconductor stocks (Nvidia, AMD) mein recovery aati hai ya nahi.
+5. **Currency &amp; Bond Yields:** Rupee 92.15–92.41 ke level se kaise behave karta hai aur Indian bond market mein crude spike ke baad stabilization aata hai ya nahi.
+
+---
+
+## [SECTION 11: WHAT INVESTORS SHOULD MONITOR]
+
+**[Visual Cue: Investor tips slide with icons for Technicals, Quality Stocks, and Risk Management.]**
+
+**Host:** Is volatile aur uncertain environment mein ek retail investor ko kya karna chahiye? Yahan kuch vishisht baatein hain jin par aapko dhyan dena chahiye:
+
+* **Focus on Quality Exporters &amp; Beneficiaries:** India-EU FTA ke chalte un export-oriented companies par dhyan dein jinhe tariff concessions ka fayda milne wala hai.
+* **Keep an Eye on Hospitality &amp; PSU Banking:** Brokerages (Motilal Oswal, Nomura) dwara hotal stocks (IHCL, Lemon Tree, Chalet, ITC Hotels) par raised targets aur PSU Banks mein 49% FDI proposal long-term accumulation ke mauke de sakte hain.
+* **Avoid High Beta Solar &amp; Overvalued Plays:** Waaree Energies jaise stocks mein 8.36% ki giraawat aur 52-week low hits batate hain ki policy updates aur execution risks ko pehle analyse karna zaroori hai.
+* **Watch Technical Momentum Signals:** Daily charts par un stocks ko track karein jo 200-DMA ke upar breakout de rahe hain ya jinka RSI Trending Up hai (jaise Sumitomo Chemical, Nestle India), aur unse bachein jo 200-DMA ke niche negative breakout de chuke hain.
+
+---
+
+## [SECTION 12: EDUCATIONAL MARKET LESSON]
+
+**[Visual Cue: Educational blackboard graphic explaining Technical Indicators (VWAP, 200-DMA, White Marubozu).]**
+
+**Host:** Aaiye ab aate hain hamare sabse favourite segment—**Educational Market Lesson** par! 
+
+Aaj hum samjhenge ki technical indicators mein **VWAP, 200-DMA, aur White Marubozu Candlestick** ka kya mahatva hota hai, aur inhe aaj ke market context mein kaise dekha jaye:
+
+### 1. VWAP (Volume Weighted Average Price)
+VWAP kisi stock ki intraday trading ka average price hota hai jo volume par adharit hota hai. Aaj ke data mein humne dekha ki **ITC** un stocks mein shamil raha jo apne VWAP ke UPAR band hue. Jab koi stock pure din ki selling ke bawajood VWAP ke upar close hota hai, toh yeh darshata hai ki institutional buyers ne volume ke saath stock ko sustain kiya hai, jo ek bullish intraday signal hai.
+
+### 2. 200-DMA (200-Day Moving Average) Breakout
+200-DMA ek long-term trend indicator hai. 
+* Aaj ke session mein **5 stocks ne Positive Breakout** diya aur apne 200-DMA ke upar close hue. Iska matlab hai ki unka long-term trend bearish se bullish shift ho raha hai.
+* Wahi **6 stocks ne Negative Breakout** diya aur 200-DMA ke niche band hue, jo darshata hai ki unme long-term weakness aa rahi hai.
+
+### 3. White Marubozu Candlestick Pattern
+Aaj **APL Apollo Tubes** ne daily chart par **White Marubozu** pattern banaya. Marubozu ka matlab hota hai ek aisi candle jisme koi upper ya lower shadow (wick) nahi hoti—yani stock Jahan open hua wahi se buying shuru hui aur bina kisi major pullback ke apne din ke high ke paas close hua. Yeh extreme buyer dominance ko darshata hai.
+
+*Educational Tip:* Hamesha single indicator par reliance karne ke bajaye, macro events (jaise India-EU FTA ya SEBI regulations) aur technical indicators ka combination istemal karke hi trading decision lein.
+
+---
+
+## [SECTION 13: CONCLUSION]
+
+**[Visual Cue: Host summarizing the key points with animated bullet points on screen.]**
+
+**Host:** Toh dosto, yeh tha 18 December 2026 ka poora market wrap-up! 
+
+Aaj bazaar ne crude oil prices mein ufaal aur global rate uncertainties ke chalte 2-week winning streak ko toda hai. Sensex 700 points aur Nifty 250 points uperle staron se gire hain. Lekin India-EU FTA, PSU Bank FDI hike prastaav, aur hotel sector mein majboot brokerage targets jaise fundamental drivers aage ke liye positive triggers bane hue hain.
+
+Monday, 21 December 2026 ke trading session mein 26,000 Nifty level ki taraf pullback aur global oil prices ke movement par strict watch rakhein.
+
+Agar aapko yeh detailed market breakdown pasand aaya ho, toh is video ko **LIKE** zaroor karein, apne trader dosto ke saath **SHARE** karein, aur hamare channel ko **SUBSCRIBE** karke bell icon dabana na bhulein taaki aap koi bhi daily market update miss na karein!
+
+Aapka aaj ke market fall aur India-EU FTA par kya rukh hai? Hume **COMMENT** karke zaroor batayein.
+
+---
+
+## [DISCLAIMER]
+
+**[Visual Cue: Full-screen text display of the official disclaimer.]**
+
+**Host (Voiceover):** &quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+Dhanyawad, aur milte hain agle video mein! Happy Investing!
+
+---
+
+# YOUTUBE METADATA &amp; ADDITIONAL DETAILS
+
+### SEO TITLE:
+Stock Market Crash Today? Nifty Slips 250 Pts, Sensex Drops 700 Pts | India-EU FTA &amp; Market Analysis | 18 Dec 2026
+
+### THUMBNAIL TEXT:
+* Market Crash Today! 📉
+* Nifty Slips 250 Pts! 🔴
+* India-EU FTA: 50+ Winner Stocks 🚀
+* OYO IPO 20% Upper Circuit 🔥
+
+### VIDEO DESCRIPTION:
+Indian Stock Market Analysis for 18 December 2026:
+In today's video, we analyze why Sensex tumbled 700 points from its 3:30 level and Nifty 50 slipped over 250 points to close at 25,728.55, snapping a 2-week winning streak. We cover the impact of crude oil price spikes, Middle East tanker attacks, India-EU Free Trade Agreement (FTA) opportunities for 50+ stocks, SEBI's new celebrity endorsement rules, PSU Bank 49% FDI proposal, and key stock moves including Sun Pharma, OYO IPO listing, Urban Company, Waaree Energies, and APL Apollo Tubes.
+
+Key Highlights Covered:
+- Nifty 50 (25,728.55) &amp; Sensex (83,912.12) Technical Analysis
+- Nifty Pullback Outlook towards 26,000 for Monday, Dec 21
+- India-EU FTA: Impact on Exporters &amp; Win-Win Stocks
+- SEBI Common Code on Financial Ads &amp; Celebrity Endorsements
+- Hotel &amp; Hospitality Sector Bullishness (Motilal Oswal &amp; Nomura targets)
+- Global Markets: US Chip Sell-off (Micron -11%), ECB Rate Hike, BoE Hold, Gold &amp; Silver Crash
+- Educational Lesson: VWAP, 200-DMA &amp; White Marubozu Indicators Explained
+
+#StockMarket #Nifty50 #Sensex #ShareMarketNews #IndiaEUFTA #OYOIPO #SunPharma #MarketAnalysis #StockMarketHindi
+
+### HASHTAGS:
+#StockMarketIndia #Nifty50 #Sensex #ShareMarketNews #IndiaEUFTA #OYOIPO #TechnicalAnalysis #IndianStockMarket #MarketUpdateDec2026
+
+### PINNED COMMENT:
+📌 **Today's Question for You:**
+Crude oil mein achanak aaye ufaal aur India-EU Trade Deal ke beech, kya aapko lagta hai ki Monday (21 Dec) ko Nifty 26,000 ka level phirse touch karega? Aap aaj kaunse stocks buy ya sell kar rahe hain? Niche comment karke zaroor batayein! 👇
+
+*Disclaimer: Yeh video sirf educational purposes ke liye hai. Kisi bhi investment se pehle apne financial advisor se salah zaroor lein.*
+
+### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; Market Hook  
+01:30 - Today's Stock Market Overview (18 Dec 2026)  
+03:10 - Nifty 50 Analysis &amp; Monday Pullback Target  
+04:45 - Sensex Analysis &amp; Target 1,00,000 by 2027 Outlook  
+06:15 - Top Market News: India-EU FTA, SEBI Rules &amp; PSU Bank FDI  
+08:45 - Sector Trends: Real Estate, Hospitality, Banking &amp; Solar  
+11:15 - Individual Stock Spotlight: OYO, Sun Pharma, Urban Co, Waaree  
+13:30 - Global Market Impact: US Chip Sell-off, ECB Hike, Gold &amp; Silver Tank  
+15:15 - FII/DII Trends &amp; Rupee vs Dollar Movement  
+16:30 - Key Corporate &amp; Tech Startup Updates  
+17:45 - Crucial Triggers for Next Trading Session (21 Dec 2026)  
+18:50 - Educational Lesson: VWAP, 200-DMA &amp; White Marubozu  
+19:40 - Conclusion &amp; Financial Disclaimer  </pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
