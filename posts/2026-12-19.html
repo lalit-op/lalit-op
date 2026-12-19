@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 19 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">19 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        <h2 class="tagline">Saturday — Weekly Commodity Wrap</h2>
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25728.55078125</dd></div>
+        <div><dt>Sensex</dt><dd>83654.3984375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># Complete YouTube Video Script: Indian Stock Market &amp; Weekly Commodity Review
+
+**Date:** Saturday, 19 December 2026  
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Conversational Hindi (with standard English financial terms)
+
+---
+
+## [SCENE START]
+
+### 1. OPENING HOOK
+
+**(Camera on Host, Engaged and Energetic Tone)**
+
+**Host:** &quot;Namaskar dosto! Welcome back to our channel. Aaj hai Saturday, 19 December 2026, aur aaj ka ye episode aapke liye bahut hi important hone wala hai. 
+
+Is poore hafte Indian stock market ek tight range me phansa raha—Nifty 50 exact 25,000 se 26,100 ke consolidation zone me trade kar raha hai. Jahan ek taraf Global Markets me Central Banks ke rate decisions ne hulchul machai hai, wahi doosri taraf Crude Oil me sharp 5% se 6% ka jump dekha gaya hai Middle East geopolitics aur tanker attacks ki wajah se. 
+
+Lekin story yahin khatam nahi hoti! Is hafte hamare samne India-EU Free Trade Agreement ka ek ऐतिहासिक announcement aaya hai, Kotak Mahindra Bank ko IndusInd Bank me stake buy karne ka RBI approval mila hai, aur Patanjali Foods ke ₹965 crore ke buyback par hold lag gaya hai. Iske sath hi Gold aur Silver me sharp correction dekha gaya hai, jabki Natural Gas hafte bhar me 10% se zada toot chuka hai. 
+
+Kya agle hafte hamen Santa Claus Rally dekhne ko milegi? Ya phir market me breakdown hoga? Aaj ke is detailed video me hum Nifty, Sensex, Sectoral trends, Global cues, Macro factors aur Weekly Commodity Wrap ko bariki se decode karenge. To video ko bina skip kiye ant tak zaroor dekhiye!&quot;
+
+---
+
+### 2. TODAY'S INDIAN STOCK MARKET OVERVIEW
+
+**(Visual: Screen shows Nifty and Sensex weekly summary charts and key numbers)**
+
+**Host:** &quot;Sabse pehle baat karte hain Indian equity markets ke overall weekly performance ki. 18 December 2026 ko khatam hue is trading week me Indian benchmark indices me ek sideways se marginal divergence dekhne ko mila.
+
+Weekly basis par:
+* **Nifty 50** ne hafte ke dauran **+0.04%** ka flat return diya aur 18 December ko **25,728.55** par close hua.
+* **Sensex** me is hafte mild weakness rahi aur ye **-0.22%** ki girawat ke sath **83,654.40** par close hua.
+
+Aayeye ek nazar daalte hain is hafte ke daily closing levels par:
+
+**Nifty 50 Daily Closes:**
+* 10 December 2026: 25,719.45
+* 11 December 2026: 25,921.80
+* 14 December 2026: 25,931.50
+* 15 December 2026: 25,900.60
+* 16 December 2026: 25,666.70
+* 17 December 2026: 25,660.25
+* 18 December 2026: 25,728.55
+
+**Sensex Daily Closes:**
+* 10 December 2026: 83,839.77
+* 11 December 2026: 84,605.19
+* 14 December 2026: 84,602.55
+* 15 December 2026: 84,459.91
+* 16 December 2026: 83,537.32
+* 17 December 2026: 83,586.55
+* 18 December 2026: 83,654.40
+
+Is trend se saf jahir hota hai ki hafte ke shuruat me market me jo momentum bana tha, hafte ke aakhri dino me crude oil ke spile aur global rate uncertainty ke karan wo gain phiz out ho gaya. Benchmark indices ne apni do hafte ki winning streak ko break kar diya hai.&quot;
+
+---
+
+### 3. NIFTY 50 ANALYSIS
+
+**(Visual: Technical Chart showing Nifty 50 700-point consolidation range)**
+
+**Host:** &quot;Ab aate hain Nifty 50 ke detailed technical aur structural analysis par.
+
+Is waqt Nifty 50 chart par 25,000 se 26,100 ka ek strong consolidation zone bana hua hai. Market experts aur analysts ke mutabiq, Nifty pichle 17 sessions se lagbhag 700 points ke ek narrow range me phansa hua hai. 
+
+**Key Technical Takeaways:**
+1. **Range-bound Action:** Jab tak Nifty 26,100 ke upar decisiveness ke sath breakout nahi deta ya 25,000 ke neeche breakdown nahi karta, tab tak ye consolidation continuation ke hi sanket de raha hai.
+2. **Individual Technical Signals:**
+   * High momentum dekhte hue 5 stocks ne pichle 5 dino se continuous gains dikhaye hain (Concurrent Gainers).
+   * **APL Apollo Tubes** jaise 5 stocks me *White Marubozu* candlestick pattern dekha gaya hai, jo strong buying interest show karta hai.
+   * **ITC** sahit 4 stocks ne apne *VWAP (Volume Weighted Average Price)* ke upar closing di hai.
+   * **Sumitomo Chemical India** samet 4 stocks me *RSI Trending Up* ka signal mila hai.
+   * Iske alawa 5 key stocks ne apne **200-Day Moving Average (DMA)** ke upar positive breakout diya hai.
+
+Analysts ka manna hai ki Monday, 21 December ke trading session me Nifty me 26,000 ki taraf ek pullback attempt dekhne ko mil sakta hai, lekin upside par overhead resistance intact hai.&quot;
+
+---
+
+### 4. SENSEX ANALYSIS
+
+**(Visual: Sensex Intraday Volatility Graph &amp; Level highlights)**
+
+**Host:** &quot;BSE Sensex ki baat karein to Sensex **83,654.40** par close hua. Is hafte Sensex me Nifty ke muqable thodi zada weakness dekhi gayi.
+
+Friday, 18 December ke session me Sensex me zabardast intraday volatility dekhne ko mili. Sensex apne day's high se lagbhag 700 points tumble hua, wahi Nifty ne bhi apne highs se 250 points ki slip darj ki. 
+
+Is girawat ke peeche sabse bada reason tha global markets me Crude oil prices ka tez hona, debt markets me yields ka badhna, aur US Federal Reserve ke hawkish stance ke karan dollar index me aayi majbooti.&quot;
+
+---
+
+### 5. TOP IMPORTANT MARKET NEWS
+
+**(Visual: Bullet points of top news headlines with newspaper graphics)**
+
+**Host:** &quot;Is hafte aisi kai bari khabren aayi hain jinone market sentiment aur corporate India ko deeply impact kiya hai. Aayeye top headlines ko detail me samajhte hain:
+
+1. **Mother of All Trade Deals – India-EU FTA:**  
+   India aur European Union ke beech Free Trade Agreement (FTA) ko lekar ऐतिहासिक pragati hui hai. Is 'mother of all trade deals' ke zariye textile, chemicals, auto ancillary, aur IT services jaise 50 se zada stocks ke liye naye doors khulne ki sambhavna hai. Key concessions aur safeguards ke sath ye deal Indian exporters ke liye long-term game changer sabit ho sakti hai.
+
+2. **Kotak Mahindra Bank - IndusInd Bank Stake Deal:**  
+   Reserve Bank of India (RBI) ne Kotak Mahindra Bank ko permission de di hai ki wo IndusInd Bank me **9.99% tak stake acquire** kar sakta hai. Is M&amp;A announcement se private banking space me aage chal kar consolidation ke naye sansar ban sakte hain.
+
+3. **Patanjali Foods Buyback Stalled:**  
+   Patanjali Foods ke investors ke liye ek bada jhatka aaya hai. Company ne apna **₹965-crore ka share buyback put on hold** kar diya hai. Year-to-Date (YTD) 2026 me Patanjali Foods ka stock already **42% down** chal raha hai, aur buyback delay hone se stock par further pressure dekha gaya.
+
+4. **NSE CEO Statement on Domestic Savings:**  
+   National Stock Exchange (NSE) ke CEO ne ek program me kah ki India ki future economic growth पूरी tarah se effective mobilization of savings aur investments par hinge karti hai. Unhone bataya ki retail participation aur capital formation hi Indian markets ko global headwinds se protect karta hai.
+
+5. **SEBI Regulations on Celebrity Endorsements:**  
+   Market Regulator SEBI ne financial advertisements par shikanja kasa hai. Naye common code ke tehat ab financial ads me kisi bhi celebrity endorsement ke liye pehle SEBI ya concerned authority se prior approval lena mandatory hoga, taaki misleading financial claims ko roka ja sake.
+
+6. **BSE Overhauls Transaction Charges:**  
+   BSE ne announce kiya hai ki wo January 2027 se apne transaction charges aur Minimum Public Shareholding (MPS) fee structure me bada overhaul karne ja raha hai, jiska asar broking firms aur market intermediaries par padega.&quot;
+
+---
+
+### 6. SECTOR-WISE DISCUSSION
+
+**(Visual: Sectoral Performers — Pharma, Real Estate, Auto Ancillary, Exporters)**
+
+**Host:** &quot;Aayeye ab alag-alag sectors ki taraf nazar daalte hain aur dekhte hain ki kahan tezi thi aur kahan dabav:
+
+* **Pharma &amp; Healthcare Sector:**  
+  2026 me **Weight Loss Drugs Boom** ne pharma space me aag laga rakhi hai. Global demand ke chalte 5 Indian pharma stocks me YTD 2026 me **145% tak ka surge** dekha gaya hai. **Sun Pharma** ne is hafte 52-week high touch kiya aur pichle ek mahine me 16% tak ka rally dikhaya hai. Iske sath hi **Aurobindo Pharma** ki US arm ne supplement company *Lightning Intermediate* me 70% stake **$115.5 million** me acquire kiya hai.
+
+* **Real Estate &amp; Infrastructure:**  
+  Real estate sector me bade project announcements hue hain. **Aditya Birla Real Estate** ne Shipra Group ke sath partner karke Noida me **₹5,300 crore** ka housing project announce kiya hai. Wahi **Jain Group** ne West Bengal me agle 4 saal me real estate aur hospitality me **₹900 crore** ke investment ka plan banaya hai. Infrastructure me **Essar Ports** ne Greater Noida me **₹8,000 crore** ka India ka sabse bada multi-modal logistics hub banane ki bid jeet li hai.
+
+* **Auto Ancillary &amp; Capital Goods:**  
+  Auto ancillary space me zordar corporate action hua hai. Ek leading Auto ancillary stock ne **1-share-into-20** ka bonus + stock split announce kiya hai (pichle 3 saalo me is stock ne 168% return diya hai). Capital goods me L&amp;T (Larsen &amp; Toubro) ko Mexico ki refinery ke liye hydrotreating reactor banane ka order milne ki khabar aayi hai.
+
+* **Smallcaps &amp; Multibagger Performance:**  
+  2026 Smallcap space ke liye mix raha hai, lekin **HFCL**, **Honasa Consumer** sahit top 10 smallcaps ne outperformed kiya hai. Wahi 2026 ke **11 Multibagger IPOs** ne investors ko **200% tak ke return** diye hain. Nifty 500 ke 12 stocks ne is hafte 22% tak ke double-digit returns deliver kiye hain.&quot;
+
+---
+
+### 7. IMPORTANT COMPANIES MENTIONED IN THE NEWS
+
+**(Visual: Stock cards showing company logos, stock stats, and performance notes)**
+
+**Host:** &quot;Is hafte corporate news flow kaafi heavy tha. Chaliye un major companies ki baat karte hain jo limelight me rahi:
+
+1. **Reliance Industries Limited (RIL):**  
+   RIL ko lekar ek interesting shareholding insight samne aayi—Mukesh Ambani, Nita Ambani aur unke teeno bachon ke paas RIL me individual capacity me sirf **0.12% stake each** hai.
+
+2. **Tech Mahindra vs Wipro:**  
+   Tech Mahindra ne Market Capitalisation ke mamle me Wipro ko piche chor diya hai. Lekin jab hum total returns, revenue aur net profit comparison dekhte hain, to dono IT giants ke beech tough competition bane hua hai.
+
+3. **Sterlite Technologies:**  
+   YTD 2026 me 415% ki multibagger rally dene ke baad, Sterlite Tech pichle 3 mahino me **35% toot chuka hai**. Profit booking aur global demand slowdown iski mukhya wajah batayi ja rahi hai.
+
+4. **Vedanta Aluminium:**  
+   Vedanta Aluminium ka stock 2026 me **33% down** hai. Lekin market report ke mutabiq, FTSE index inclusion ke chalte stock me **$320 million (approx ₹2,700 crore)** ki passive buying trigger ho sakti hai.
+
+5. **L&amp;T Finance &amp; NBFC Space:**  
+   L&amp;T Finance ne pichle 5 saalo me **247% returns** diye hain. ICICI Securities ne is NBFC stock par **39% upside target** ke sath bullish view diya hai. Wahi InCred Holdings vs Poonawalla Fincorp ke beech investor debate tez ho chuki hai.
+
+6. **Promoter &amp; Leadership Changes:**  
+   * **Nazara Technologies:** Founder Nitish Mittersain ne 27 saal baad board se quit kar diya hai.
+   * **IndiGo Airlines:** Co-founder Rakesh Gangwal Adani Group ke sath airline venture ko lekar talks me bataye ja rahe hain.
+   * **Paytm Veteran:** Bhavesh Gupta ko Rishihood University ke Innovation Council ka chief appoint kiya gaya hai.&quot;
+
+---
+
+### 8. GLOBAL MARKET IMPACT
+
+**(Visual: Global Markets Ticker — Wall Street, European Central Banks, BOJ, Tech Crash)**
+
+**Host:** &quot;Ab aate hain Global Markets par, kyunki agle hafte ka trend global macro indicators par kafi depend karega.
+
+* **Central Bank Rate Decisions:**
+  * **Bank of Japan (BOJ):** BOJ ne market expectations ke mutabiq interest rate hike kar diya. Initial volatility ke baad Yen drop hua aur US Dollar 2023 ke baad ke sabse strong run par aa gaya.
+  * **European Central Bank (ECB):** ECB ne inflation pressures (jo Iran war aur energy uncertainty se badhi hain) ko dekhte hue interest rates me **quarter point (0.25%) ki hike** ki hai.
+  * **Bank of England (BOE):** BOE ne main interest rate ko **4% par hold** rakha hai, lekin संकेत diya hai ki February me hike possible hai.
+  * **US Federal Reserve:** Fed ke hawkish stance ne global bond yields ko upar rakha hai, jisase Gold aur Emerging Market equities par dabav pada hai.
+
+* **Wall Street &amp; US Tech Action:**  
+  US markets (Nasdaq &amp; S&amp;P 500) me pichle kuch dino me rebound dekha gaya, lekin AI memory chipmaker **Micron Technology** ke Q1 results aur sales outlook ke baad Micron ka stock **6% se 11% tak crash** ho gaya. Iska asar Nvidia, AMD aur chipmaker basket par pada. Wahi AI startup **Anthropic** ka valuation **$2 trillion** crossed kar gaya aur Nasdaq 100 inclusion se pehle stock 12% jump hua.&quot;
+
+---
+
+### 9. FII / DII DISCUSSION
+
+**(Visual: Graphic of Foreign vs Domestic Institutional Investors)**
+
+**Host:** &quot;Har video me hum Foreign Institutional Investors (FIIs) aur Domestic Institutional Investors (DIIs) ke net institutional flows par baat karte hain.
+
+*(Important Note for Viewers)*: Hamare paas available market data me 18 December 2026 ke specific **FII aur DII buy/sell figure numbers (in Crore Rupees) available nahi hain**. 
+
+Lekin market headlines se ye saaf pata chalta hai ki **Debt Market Outflows** aur Dollar Index me strength ke karan Indian Bond yields sink hue hain aur Indian Rupee US Dollar ke khilaf slip hakar **92.15 levels** ke paas agaya hai. Debt outflows ne domestic currency par temporary pressure create kiya hai.&quot;
+
+---
+
+### 10. CORPORATE DEVELOPMENTS
+
+**(Visual: Corporate Action Summary Card — Dividends, Splits, Special Payouts)**
+
+**Host:** &quot;Corporate actions aur upcoming events ki baat karein to investor calendars me agle hafte kaafi हलचल hone wali hai:
+
+* **Upcoming Dividend &amp; Split Record Dates (Dec 21–Dec 24):**  
+  Agle hafte **GAIL India**, **Bosch**, aur **Bambino Agro Industries** ke corporate action record dates aligned hain. Iske sath hi **Indian Oil Corporation (IOC)** agle hafte apne dividend payout ki announcement kar sakta hai.
+* **Special Dividends of 2026:**  
+  2026 me regular dividend ke alawa **Nestle India**, **ABB India**, aur **TCS** samet 6 badi companies ne special dividend payouts kiye hain.
+* **SEBI Settlement Case:**  
+  *Aavishkaar India Micro Venture Capital Fund* ne SEBI ke sath chal rahe case ko ₹10.87 lakh pay karke settle kar liya hai.&quot;
+
+---
+
+### 11. WEEKLY COMMODITY WRAP — SATURDAY
+
+**(Visual: Commodity Dashboard — Gold, Silver, Crude Oil WTI/Brent, Natural Gas)**
+
+**Host:** &quot;Aayeye ab hamare dedicated **Weekly Commodity Wrap** segment ki taraf chalte hain. Is hafte Commodities market me dramatic momentum dekhne ko mila hai. Hum data ko dekhenge aur headlines ke basis par iski analysis karenge.
+
+#### A. Gold Futures (COMEX - USD)
+* **Observed Data:**
+  * 11 December Close: **$3,743.70**
+  * 18 December Close: **$3,677.90**
+  * **Weekly Change: -1.76%**
+* **Daily Movement:**
+  * 14 Dec: $3,689.60 | 15 Dec: $3,738.10 | 16 Dec: $3,638.80 | 17 Dec: $3,734.60 | 18 Dec: $3,677.90
+* **Analysis &amp; Headlines:**  
+  Gold me ye consecutive second weekly fall hai. US Federal Reserve ke hawkish tone aur US 5% bond yields ke karan safe-haven demand thodi cool-off hui hai. Indian physical market me Motilal Oswal ke Navneet Damani ke mutabiq Gold lagbhag **₹1.23 lakh per 10 grams** ke range me trade kar raha hai.
+
+#### B. Silver Futures (COMEX - USD)
+* **Observed Data:**
+  * 11 December Close: **$43.292**
+  * 18 December Close: **$42.746**
+  * **Weekly Change: -1.26%**
+* **Daily Movement:**
+  * 14 Dec: $41.730 | 15 Dec: $42.938 | 16 Dec: $41.381 | 17 Dec: $43.322 | 18 Dec: $42.746
+* **Analysis &amp; Headlines:**  
+  Silver ne bhi Gold ke saath correlation dikhate hue decline darj kiya. Domestic physical markets me Silver ka buy range lagbhag **₹1.4 lakh per kg** ke aas-paas chal raha hai. High volatility ke beech Silver industrial metals ke sell-off se affect hua.
+
+#### C. WTI Crude Oil Futures (USD)
+* **Observed Data:**
+  * 11 December Close: **$77.20**
+  * 18 December Close: **$81.25**
+  * **Weekly Change: +5.25%**
+* **Daily Movement:**
+  * 14 Dec: $77.52 | 15 Dec: $76.08 | 16 Dec: $78.34 | 17 Dec: $81.51 | 18 Dec: $81.25
+
+#### D. Brent Crude Oil Futures (USD)
+* **Observed Data:**
+  * 11 December Close: **$84.77**
+  * 18 December Close: **$90.02**
+  * **Weekly Change: +6.19%**
+* **Daily Movement:**
+  * 14 Dec: $84.78 | 15 Dec: $83.17 | 16 Dec: $86.18 | 17 Dec: $89.66 | 18 Dec: $90.02
+
+* **Crude Oil Analysis &amp; Headlines:**  
+  Crude oil is hafte ka sabse bada story raha! Brent Crude 6.19% aur WTI 5.25% se surge hua. Middle East me **tanker attacks** ke karan geopolitics risk premium wapas reboot ho gaya hai. Iran conflict aur energy supply security ki chintaaon ke karan Crude oil spikes ne global equity market sentiments ko affect kiya aur Indian bond yield ko shock pahunchaya.
+
+#### E. Natural Gas Futures (USD)
+* **Observed Data:**
+  * 11 December Close: **$3.971**
+  * 18 December Close: **$3.571**
+  * **Weekly Change: -10.07%**
+* **Daily Movement:**
+  * 14 Dec: $3.939 | 15 Dec: $3.852 | 16 Dec: $3.897 | 17 Dec: $3.607 | 18 Dec: $3.571
+* **Analysis:**  
+  Natural gas futures me is hafte heavy sell-off dekha gaya aur ye **10.07% toot gaya**. Given supplied news data me Natural Gas drop ka exact direct corporate/geopolitical headline mention nahi tha, isliye hum is move ko purely observed futures price correction ke roop me report kar rahe hain.&quot;
+
+---
+
+### 12. IMPORTANT FACTORS FOR THE NEXT TRADING SESSION &amp; WEEK Ahead
+
+**(Visual: Calendar graphic showing Dec 21–25 key triggers)**
+
+**Host:** &quot;Agle hafte, yaani 21 December se shuru hone wale hafte me market ke liye kaun se key factors hain jinpar aapko nazar rakhni chahiye?
+
+1. **Holiday-Shortened Week:**  
+   BSE aur NSE **Wednesday, 25 December 2026 (Christmas Day)** ko trading ke liye closed rahenge. MCX timing schedule bhi change rahega.
+2. **US Inflation Data &amp; Santa Claus Rally:**  
+   US me inflation data aane wala hai. Wall Street ko umeed hai ki holiday week me Santa Claus Rally triggered ho sakti hai, jiska spill-over effect Indian equities par pad sakta hai.
+3. **Nifty 25,000-26,100 Breakout Target:**  
+   Technical charts par Nifty ke 26,000 level ke breakout attempt par sabki nazar rahegi. ICICI Direct ne 2027 ke liye top 10 stock picks release kiye hain jinme up to **28% upside potential** dikhaya gaya hai.
+4. **Crude Oil &amp; Currency Monitor:**  
+   Brent crude agar $90/barrel ke upar sustain karta hai, to Indian Rupee (jo 92.15 par hai) aur domestic inflation par further pressure ban sakta hai.&quot;
+
+---
+
+### 13. WHAT INVESTORS SHOULD MONITOR
+
+**(Visual: Checklist graphic for retail investors)**
+
+**Host:** &quot;Is market condition me ek smart retail investor ko kya karna chahiye? Here is your action checklist:
+
+* **Focus on Quality Stock-Specific Stories:** Range-bound market me index par bada bet lene ke bajaye quality individual stocks me focus karein (jaise India-EU trade deal beneficiaries, Pharma GLP-1 weight loss boom companies, etc.).
+* **Risk Management in Commodities:** Gold aur Silver me sharp momentum ke baad healthy buying range ka wait karein (Navneet Damani ke mutabiq Gold ₹1.23 Lakh/10g level ke paas attractive buy range hai).
+* **Track Macro Signals:** US Fed rate stance, Crude oil geopolitics, aur Bond yields ko tight watch me rakhein.&quot;
+
+---
+
+### 14. EDUCATIONAL MARKET LESSON
+
+**(Visual: Animated Graphics explaining 'Consolidation Breakout vs Risk Premium Shock')**
+
+**Host:** &quot;Aaj ke educational segment me hum seekhenge: **'How Geopolitics &amp; Energy Prices Impact Range-Bound Stock Markets'**.
+
+Jab bhi stock market ek tight range (jaise Nifty 25,000–26,100) me consolidation mode me hota hai, to kisi bhi side breakout ya breakdown ke liye ek strong *Catalyst* ki zaroorat hoti hai. 
+
+Is hafte humne dekha ki ek taraf India-EU FTA jaise positive domestic news the, lekin doosri taraf Middle East tanker attacks ki wajah se Crude Oil me +6% ka jump aa gaya. Crude Oil imported commodity hone ke karan India ke trade deficit, Rupee value (92.15 level), aur corporate profit margins par direct hit karti hai. 
+
+Isi wajah se Nifty range ke upper level (26,100) ko cross nahi kar paya aur 17 sessions se 700-point band me phansa hua hai. As an investor, jab tak macro headwinds (like high oil &amp; bond yields) clear nahi hote, range ke breakouts par fake-outs ka risk rehta hai. Isliye strict Stop-Loss aur Diversification maintain karna essential hai.&quot;
+
+---
+
+### 15. CONCLUSION
+
+**(Visual: Host wrap-up, Channel Subscribe Button Animation)**
+
+**Host:** &quot;To dosto, ye tha hamara detailed Indian Stock Market analysis aur Weekly Commodity Wrap 19 December 2026 tak ka. Agla hafta short trading week hone wala hai, lekin inflation data aur global energy movement market ke aage ka rasta tay karenge.
+
+Agar aapko ye comprehensive, factual analysis pasand aaya ho to video ko **LIKE** zaroor karein, apne trader dosto ke sath **SHARE** karein, aur channel ko **SUBSCRIBE** karke bell icon ko all par set kar lein taaki koi bhi market update miss na ho. 
+
+Niche comment karke batayein: Kya aapko lagta hai agle hafte Nifty 26,000 ko par karega? Ya Crude oil market ko neeche khenchega? Apni rai zaroor likhein!&quot;
+
+---
+
+### 16. FINANCIAL DISCLAIMER
+
+**(Visual: Full Screen Text Display of Mandatory Disclaimer)**
+
+**Host:** &quot;Before we wrap up, please read our mandatory disclaimer.&quot;
+
+&gt; **DISCLAIMER:** &quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+## [SCENE END]
+
+---
+
+# YOUTUBE METADATA &amp; ADDITIONAL ELEMENTS
+
+### SEO TITLE:
+Nifty Stuck in 25,000-26,100 Range! | India-EU FTA Impact | Gold Drop &amp; Crude Spike | Share Market News Hindi
+
+### THUMBNAIL TEXT:
+* Nifty 26,000 Breakout or Breakdown? 📉📈
+* India-EU Trade Deal &amp; Kotak-IndusInd Deal! 🚀
+* Gold Crash &amp; Crude Oil +6% Spike 💥
+
+### VIDEO DESCRIPTION:
+Indian Stock Market Analysis &amp; Weekly Commodity Review for Saturday, 19 December 2026.
+
+In this video, we decode the weekly performance of Nifty 50 (25,728.55) and Sensex (83,654.40), analyzing why Nifty has been consolidating in a 700-point range for 17 sessions. We cover top corporate news, including the historic India-EU Free Trade Agreement, Kotak Bank acquiring stake in IndusInd Bank, Patanjali Foods buyback hold, and Weight Loss Pharma stock boom.
+
+Also featuring our weekly commodity wrap:
+- Gold COMEX ($3,677.90 | -1.76%)
+- Silver COMEX ($42.746 | -1.26%)
+- Brent Crude ($90.02 | +6.19%) &amp; WTI Crude ($81.25 | +5.25%)
+- Natural Gas ($3.571 | -10.07%)
+
+Watch the full video for expert technical insights, global central bank rate decisions (BOJ, ECB, Fed), upcoming stock market holiday schedules, and key trading factors for next week.
+
+### HASHTAGS:
+#StockMarketHindi #Nifty50 #Sensex #IndiaEUFTA #GoldPriceToday #CrudeOil #ShareMarketNews #KotakBank #PatanjaliFoods #CommodityMarket #MarketAnalysis
+
+### PINNED COMMENT:
+&quot;Aapke mutabiq agle hafte Indian Market me Santa Claus Rally dekhne ko milegi ya Crude Oil ke spiking prices se market breakdown karega? Apni rai comments me zaroor share karein! 📊👇
+
+*Disclaimer: This video is for educational purposes only.*&quot;
+
+### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; Market Hook  
+01:30 - Indian Stock Market Weekly Overview (Nifty &amp; Sensex Closes)  
+03:15 - Nifty 50 Technical Analysis &amp; Key Chart Levels  
+05:00 - Sensex Volatility &amp; Intraday Swings Analysis  
+06:30 - Top Market News: India-EU FTA, Kotak-IndusInd Approval, SEBI Ads Code  
+09:15 - Sectoral Performance: Pharma Weight-Loss Surge, Real Estate &amp; Logistics  
+11:00 - Key Stocks in Spotlight: RIL, Tech Mahindra vs Wipro, Sterlite, Patanjali  
+12:45 - Global Markets: Bank of Japan Hike, ECB Rate Decision &amp; Micron Crash  
+14:15 - Debt Outflows &amp; Indian Rupee Pressure  
+15:15 - Corporate Actions: Dividends, Splits &amp; Special Payouts  
+16:45 - Weekly Commodity Wrap: Gold, Silver, Brent Crude &amp; Natural Gas  
+19:00 - Factors to Watch Next Week &amp; Holiday Schedule  
+20:15 - Educational Lesson &amp; Final Investment Checklist  
+21:30 - Mandatory Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
