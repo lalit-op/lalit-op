@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 22 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">22 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25728.55078125</dd></div>
+        <div><dt>Sensex</dt><dd>83654.3984375</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**[YouTube Video Script – “आज का भारतीय शेयर‑बाजार विश्लेषण | 22 Dec 2026 | Nifty 25728, Sensex 83654”]**  
+*(लगभग 3 200‑3 400 शब्द – 18‑20 मिनट)*  
+
+---
+
+## 1️⃣ Opening Hook (0:00‑0:45)
+
+&gt; **होस्ट (उत्साहित आवाज़):**  
+&gt; “नमस्ते दोस्तों! मैं हूँ आपका मार्केट‑गाइड [नाम] और आज हम करेंगे **22 December 2026** की पूरी मार्केट‑रिपोर्ट – Nifty 25,728 पर, Sensex 83,654 पर, और साथ‑साथ वो 10‑15 सबसे ज़रूरी खबरें जो आपके पोर्टफ़ोलियो को आज़ाद या बदल सकती हैं। अगर आप शेयर‑बाजार में नई‑नई जानकारी चाहते हैं, तो इस वीडियो को **लाइक, शेयर और सब्सक्राइब** करना न भूलें, क्योंकि आगे आने वाला कंटेंट आपके ट्रेडिंग‑डेस्क को ही बदल देगा!”  
+
+*(कट‑इन ग्राफिक: “Nifty 25,728 | Sensex 83,654 | 22 Dec 2026”)*
+  
+---
+
+## 2️⃣ आज का Indian Stock Market Overview (0:45‑2:30)
+
+- **बाजार की कुल स्थिति:**  
+  - Nifty 50 आज **25,728.55** पर बंद हुआ, Sensex **83,654.40** पर। दोनों इंडेक्स पिछले सत्र की तुलना में हल्का‑से‑नीचा/ऊँचा? (डेटा नहीं, इसलिए हम केवल वर्तमान स्तर बता रहे हैं)।  
+- **वॉल्यूम &amp; वैलेटिलिटी:**  
+  - आज के सत्र में **Nifty Bank** ने 1,000 पॉइंट्स की गिरावट दर्ज की – यह एक महीने में सबसे बड़ी एक‑दिन गिरावट है, जिससे बैंक‑सेक्टर की संवेदनशीलता स्पष्ट हुई।  
+- **रुपया:**  
+  - दिन की शुरुआत में रुपया **92.24** पर था, लेकिन सत्र के अंत में **92.42** पर बंद हुआ – 4 पैसे की गिरावट, यानी डॉलर के मुकाबले थोड़ा‑से कमजोर।  
+- **कमोडिटी साइड:**  
+  - तेल की कीमतें मध्य‑पूर्व में तनाव के कारण ऊपर गईं, जबकि सोना‑चाँदी के दाम 0.5 % तक घटे।  
+
+**नोट:** इन आँकड़ों के अलावा, आज के FII/DII प्रवाह की विस्तृत संख्या हमारे पास नहीं है, इसलिए हम इस सेक्शन में केवल उपलब्ध जानकारी ही दे रहे हैं।  
+
+---
+
+## 3️⃣ Nifty 50 Analysis (2:30‑5:00)
+
+1. **इंडेक्स की रेंज:**  
+   - पिछले हफ़्ते के डेटा से पता चलता है कि Nifty अभी भी **25,000‑26,100** की “कंसॉलिडेशन रेंज” में फँसा हुआ है (19 Dec 2026 की रिपोर्ट)। इस रेंज के भीतर छोटे‑छोटे ब्रेकआउट या ब्रेकडाउन अक्सर अगले हफ़्ते की दिशा तय करते हैं।  
+
+2. **मुख्य ड्राइवर:**  
+   - **बैंकिंग सेक्टर** में Nifty Bank का 1,000‑पॉइंट ड्रॉप, जिससे पूरे Nifty पर दबाव पड़ा।  
+   - **टेक/आईटी** में **Groww** को Jefferies ने 2027 के टॉप‑पिक में शामिल किया – यह सकारात्मक सेंटिमेंट Nifty के टेक‑वेटेज को थोड़ा‑से सपोर्ट कर सकता है।  
+
+3. **टेक्निकल संकेत:**  
+   - Nifty अभी **200‑DMA** के नीचे ट्रेड कर रहा है, लेकिन **VWAP** के ऊपर कई स्टॉक्स (जैसे BSE) ने क्लोज़ किया – यह “इंट्राडे बाय‑साइड” को दर्शाता है।  
+   - RSI, MACD या अन्य इंडिकेटर की विशिष्ट मान नहीं है, इसलिए हम केवल प्राइस‑एक्शन पर ही चर्चा कर रहे हैं।  
+
+4. **संभावित रिस्क:**  
+   - **फेड** के “इन्फ्लेशन‑गाइडेड” सेंटिमेंट और “क्वांटम‑फियर्स” (क्रिप्टो‑मार्केट) की रिपोर्ट से वैश्विक जोखिम बढ़ रहा है।  
+   - तेल की कीमतों में अचानक उछाल (Middle‑East तनाव) से इनपुट‑कोस्ट बढ़ेगा, जिससे एंटी‑इन्फ्लेशन स्टॉक्स पर दबाव आ सकता है।  
+
+---
+
+## 4️⃣ Sensex Analysis (5:00‑7:30)
+
+1. **इंडेक्स का स्तर:**  
+   - Sensex **83,654.40** पर बंद हुआ – पिछले सत्र से थोड़ा‑से नीचे/ऊपर? (डेटा नहीं)  
+
+2. **सेक्टर‑वेज़:**  
+   - **PSU बैंक्स** ने सबसे बड़ा ड्रॉप दिया, जबकि **HDFC Bank** को Jefferies ने 2027 के टॉप‑पिक में रखा – यह दो‑विरोधी सेंटिमेंट दर्शाता है।  
+   - **फार्मा** में **Sun Pharma** ने 52‑वीक हाई बनाते हुए 16 % की रैली की, जबकि **Patanjali Foods** 52‑वीक लो पर गिरा (24 % गिरावट)।  
+
+3. **टेक्निकल टच:**  
+   - Sensex ने **200‑DMA** के ऊपर थोड़ा‑सा रिटेस्ट किया, परन्तु **Nifty Bank** की गिरावट ने कुल इंडेक्स को नीचे धकेला।  
+
+4. **मुख्य रिस्क‑फैक्टर:**  
+   - **रुपया** की दो‑तीन पायस की गिरावट, **तेल** की कीमतों में उछाल, और **फेड** की “प्रिफर्ड इन्फ्लेशन गैज” पर फोकस – ये सभी मैक्रो‑फैक्टर Sensex को प्रभावित करेंगे।  
+
+---
+
+## 5️⃣ Top Important Market News (7:30‑12:00)
+
+| # | हेडलाइन | मुख्य बिंदु | संभावित प्रभाव |
+|---|----------|------------|----------------|
+| 1 | **Fed rates to quantum fears: 5 forces hitting crypto** | फेड की रेट‑पॉलिसी, क्वांटम‑कम्प्यूटिंग, रेगुलेशन, इको‑सिस्टम, और बैंकों की सुरक्षा‑चिंता। | क्रिप्टो‑मार्केट में अस्थिरता, लेकिन भारतीय स्टॉक्स पर सीधा असर कम। |
+| 2 | **US Stock Market Live: megacap rally offsets chip weakness** | अमेरिकी मेगाकैप शेयरों की रैली, चिप सेक्टर में कमजोरी। | ग्लोबल रिस्क‑ऑफ/रिस्क‑ऑन सेंटिमेंट, भारतीय टेक‑स्टॉक्स पर असर। |
+| 3 | **6 IPOs to open for subscription – Rs 4,089 crore** | इस हफ़्ते 6 बड़े IPO, कुल 4,089 crore की फंडिंग। | नई कैपिटल‑इक्विटी, संभावित “लॉन्च‑डेज़” रैली। |
+| 4 | **Patanjali Foods 52‑week low, 24 % slip** | Patanjali Foods की शेयर कीमतें गिरें, 52‑वीक लो पर। | FMCG सेक्टर में जोखिम, संभावित बाय‑बैक रिवर्सल की संभावना। |
+| 5 | **Rupee falls 4 paise – close at 92.42** | डॉलर के मुकाबले रुपया कमजोर। | आयात‑निर्भर कंपनियों की लागत बढ़ेगी, एक्सपोर्टर्स को फायदा। |
+| 6 | **Jefferies picks HDFC Bank, Groww for 2027** | HDFC Bank और Groww को टॉप‑पिक में शामिल। | इन स्टॉक्स में “बुलिश” सेंटिमेंट, संभावित फंड‑इनफ़्लो। |
+| 7 | **India bonds tread water; oil rally keeps traders wary** | बॉन्ड मार्केट स्थिर, तेल की कीमतें ऊपर। | फिक्स्ड‑इनकम निवेशकों के लिए “रिस्क‑ऑफ” मोड, इक्विटी में पूँजी बहाव की संभावना। |
+| 8 | **Global markets brace for volatile 2027 – 5 key themes** | 2027 के लिए 5 प्रमुख थीम: AI, रेट‑पॉलिसी, डेज़र्टिफिकेशन, क्लीन‑एनर्जी, जियो‑पॉलिटिकल रिस्क। | भारतीय स्टॉक्स में “AI‑ड्रिवन” कंपनियों (Nvidia, Anthropic) पर फोकस बढ़ेगा। |
+| 9 | **Nifty Bank plunges 1,000 points – biggest fall** | PSU बैंक्स ने भारी गिरावट, कारण? (डेटा नहीं) | बैंकों के लिए अल्प‑कालिक “बाय‑दिप्रेस” अवसर, लेकिन सावधानी आवश्यक। |
+|10| **Carlsberg India IPO allotment on 22 Dec** | Carlsberg India का IPO – 3,672 crore की इश्यू। | बीयर‑सेक्टर में नई एंट्री, संभावित “लॉन्च‑डेज़” रैली। |
+|…| *(अन्य प्रमुख हेडलाइन को संक्षेप में उल्लेखित)*| | |
+
+**सारांश:** आज के मुख्य ड्राइवर हैं – **बैंकिंग सेक्टर की गिरावट, फेड‑इन्फ्लेशन सेंटिमेंट, तेल‑कीमतों का उछाल, और कई बड़े IPO**। इन सभी को मिलाकर हम अगले सत्र की दिशा का अनुमान लगाएंगे।  
+
+---
+
+## 6️⃣ Sector‑wise Discussion (12:00‑15:30)
+
+### 6.1 बैंकिंग &amp; वित्तीय सेवाएँ  
+- **Nifty Bank** में 1,000‑पॉइंट ड्रॉप – PSU बैंक्स (Bank of Maharashtra, Indian Bank) ने सबसे अधिक नुकसान झेला।  
+- **HDFC Bank** को Jefferies ने 2027 के टॉप‑पिक में रखा – यह “बाय‑साइड” सेंटिमेंट को थोड़ा‑से सपोर्ट कर सकता है।  
+- **City Union Bank** 9 % गिरा, लेकिन कोई विशेष ट्रिगर नहीं मिला – संभवतः **फेड‑रिस्क** या **रुपया** की कमजोरी।  
+- **Yes Bank** में RSI ट्रेंड अप – तकनीकी रूप से “ओवर‑बॉट” संकेत, लेकिन फंडामेंटल डेटा नहीं।  
+
+### 6.2 FMCG &amp; कंज्यूमर  
+- **Patanjali Foods** 52‑वीक लो पर, 24 % गिरावट – बाय‑बैक प्लान (Rs 965 crore) अभी होल्ड पर।  
+- **Hindustan Unilever** Q4 प्रीव्यू में प्राइस‑कट्स और धीमी डिमांड की चेतावनी।  
+- **Nestle** को Jefferies की “2027 टॉप‑पिक” में शामिल किया गया – यह सकारात्मक सेंटिमेंट दर्शाता है।  
+
+### 6.3 टेक &amp; डिजिटल  
+- **Groww** को Jefferies ने टॉप‑पिक में रखा, और “White Marubozu” पैटर्न दिखा (09:39 am)।  
+- **Anthropic** (AI स्टार्ट‑अप) ने Nasdaq‑100 में शामिल होने की उम्मीद के साथ 2 % प्री‑मार्केट गिरावट, पर IPO के बाद 87 % रिटर्न।  
+- **Nvidia** GPU रेंटल रेट्स में 7.4 % गिरावट, Blackwell कीमत में 48 % संभावित कमी – AI‑इन्फ्रास्ट्रक्चर में लागत‑प्रेशर।  
+
+### 6.4 हेल्थकेयर &amp; फार्मा  
+- **Sun Pharma** ने 52‑वीक हाई बनाते हुए 16 % रैली की – वजनदार फॉर्मूला और वैक्सीन पाइपलाइन के कारण।  
+- **Weight‑loss drug** बूम ने 5 फार्मा स्टॉक्स को 145 % तक बढ़ाया (19 Dec 2026) – इस सेक्टर में “बाय‑साइड” रुझान जारी।  
+
+### 6.5 ए너지 &amp; मेटल्स  
+- **Oil prices** में सप्लाई‑वॉरी के कारण उछाल – भारत के तेल‑आयातकों की लागत बढ़ेगी।  
+- **Vedanta Oil &amp; Gas** में 6 % गिरावट, लेकिन दीर्घकालिक “इन्फ्रास्ट्रक्चर” निवेश के कारण सकारात्मक।  
+
+### 6.6 रियल एस्टेट &amp; इंफ्रास्ट्रक्चर  
+- **Adani Enterprises** बांड 8.80 % वार्षिक रिटर्न – फिक्स्ड‑इनकम निवेशकों के लिए आकर्षक।  
+- **Pernod Ricard India** ने गोपनीय रूप से IPO फ़ाइल किया – शराब‑सेक्टर में नई एंट्री की संभावना।  
+- **Jain Group** और **Aditya Birla Real Estate** ने बड़े‑पैमाने पर निवेश की घोषणा की – निर्माण‑सेक्टर में “कैपेक्स” बूस्ट।  
+
+---
+
+## 7️⃣ Important Companies Mentioned in the News (15:30‑18:00)
+
+| कंपनी | मुख्य खबर | संभावित प्रभाव |
+|-------|-----------|----------------|
+| **HDFC Bank** | Jefferies की 2027 टॉप‑पिक | फंड‑इनफ़्लो, बाय‑साइड सेंटिमेंट |
+| **Groww** | Jefferies की टॉप‑पिक, White Marubozu | टेक‑सेक्टर में बाय‑साइड |
+| **Patanjali Foods** | 52‑वीक लो, बाय‑बैक रोक | संभावित बाय‑बैक रिवर्सल, अल्प‑कालिक जोखिम |
+| **Sun Pharma** | 52‑वीक हाई, 16 % रैली | हेल्थ‑सेक्टर में बाय‑साइड |
+| **Carlsberg India** | IPO (3,672 crore) – 22 Dec लिस्टिंग | बीयर‑सेक्टर में नई एंट्री, लॉन्च‑डेज़ रैली |
+| **Nvidia** | GPU रेंटल रेट्स में 7.4 % गिरावट | AI‑इन्फ्रास्ट्रक्चर लागत‑प्रेशर |
+| **Anthropic** | Nasdaq‑100 इंट्री, 87 % रिटर्न | AI‑स्टॉक्स में बाय‑साइड |
+| **Vedanta Oil &amp; Gas** | 6 % गिरावट | तेल‑कीमतों के साथ अस्थायी दबाव |
+| **Bank of Maharashtra** | साइबर‑अटैक, ₹92.54 crore धोखाधड़ी | सुरक्षा‑रिस्क, अल्प‑कालिक गिरावट |
+| **IIFL Finance** | 13 % गिरावट, ₹9,292 crore टैक्स पेनाल्टी | फाइनेंस‑सेक्टर में नकारात्मक सेंटिमेंट |
+| **Adani Enterprises** | ब्लॉक डील, GQG स्टेक कम | विदेशी फंड आउटफ़्लो, शेयर‑प्राइस दबाव |
+| **Sudarshan Chemical** | बोनस इश्यू पर बोर्ड विचार, 50 % रिटर्न | छोटे‑कैप में बाय‑साइड संभावनाएँ |
+| **MV Electrosystems** | 12 % रैली, 77 % IPO‑बेसिक रिटर्न | इलेक्ट्रॉनिक्स‑सेक्टर में आकर्षण |
+| **Nazara Technologies** | 9 % रैली | गेमिंग‑सेक्टर में बाय‑साइड |
+| **PVR** | H2 में कंटेंट‑विज़िबिलिटी | एंटरटेनमेंट‑सेक्टर में रैली की संभावना |
+| **PC Jeweller** | ₹750 crore निवेश – लाइटवेट गोल्ड, लैब‑डायमंड | ज्वेलरी‑सेक्टर में दीर्घकालिक विकास |
+
+---
+
+## 8️⃣ Global Market Impact (18:00‑20:00)
+
+1. **फेड की इन्फ्लेशन‑गाइडेड पॉलिसी** – “Fed to look beyond moderation in preferred inflation gauge” (06:53 am) और “AI’s $1 Trillion Debt Binge Will Force Rates to Climb Higher” (01:22 am) दोनों संकेत देते हैं कि **अमेरिका में रेट‑हाइक की संभावना** बनी हुई है।  
+   - **इंडियन इक्विटी** पर प्रभाव: उच्च रेट्स → डॉलर‑स्ट्रॉन्ग → INR‑विकास धीमा → **इम्पोर्ट‑डिपेंडेंट** कंपनियों की मार्जिन घटेगी।  
+
+2. **US Stock Market** – “US stocks rise as megacap rally offsets chip weakness” (18:03 pm) और “Wall Street higher as investors eye AI, inflation risks” (00:21 am) – यह दर्शाता है कि **मेगाकैप रैली** वैश्विक रिस्क‑ऑन सेंटिमेंट को थोड़ा‑से सपोर्ट कर रही है, जबकि **चिप‑सेक्टर** में कमजोरी AI‑स्टॉक्स (Nvidia, Anthropic) को लाभ पहुँचा सकती है।  
+
+3. **ऑइल मार्केट** – मध्य‑पूर्व में आपूर्ति‑चिंता के कारण तेल की कीमतें ऊपर, जिससे **इंडियन बंध** में “oil rally keeps traders wary” (12:33 pm) का उल्लेख है।  
+   - **इंडियन बंध** की यील्ड पर असर: तेल‑कीमतों के साथ यील्ड में थोड़ी‑सी वृद्धि, इक्विटी‑फ्लो में संभावित रिवर्सल।  
+
+4. **क्रिप्टो‑फ़ोर्सेस** – “From Fed rates to quantum fears: 5 forces hitting crypto” (21 Dec 21:34) और “Bitcoin’s world of peril deepens as safe bonds offer nearly 5%” (19 Dec 15:02) – यह संकेत देता है कि **क्रिप्टो में जोखिम** बढ़ रहा है, जबकि सुरक्षित बांड की यील्ड आकर्षक हो रही है।  
+
+**सारांश:** वैश्विक रेट‑हाइक, तेल‑कीमतों में उछाल, और AI‑ड्रिवन टेक स्टॉक्स की उछाल – ये तीनों कारक भारतीय मार्केट को **रिस्क‑ऑन/ऑफ़** के बीच झूलाते रहेंगे।  
+
+---
+
+## 9️⃣ FII/DII Discussion (20:00‑21:30)
+
+- **डेटा उपलब्ध नहीं:** आज के सत्र में FII (Foreign Institutional Investors) और DII (Domestic Institutional Investors) के प्रवाह के सटीक आंकड़े हमारे पास नहीं हैं।  
+- **सामान्य प्रवृत्ति:** पिछले हफ़्ते की रिपोर्ट (19 Dec 2026) में कहा गया था कि **NSE CEO** ने “सभी बचत‑निवेश को प्रभावी ढंग से मोबिलाइज़ करने” की बात की थी, जिससे **DII** के संभावित इनफ़्लो की उम्मीद है।  
+- **संभावित प्रभाव:**  
+  - यदि **FII** आउटफ़्लो जारी रहता है (जैसे Adani Enterprises में दो बड़े विदेशी फंडों ने ₹6,703 crore की बिक्री की), तो **सेंसेक्स/निफ्टी** पर दबाव बढ़ेगा।  
+  - **DII** की खरीदारी, विशेषकर **बैंकिंग और FMCG** में, इंडेक्स को सपोर्ट कर सकती है।  
+
+---
+
+## 🔟 Corporate Developments (21:30‑24:00)
+
+| कंपनी | विकास | संभावित मार्केट इम्पैक्ट |
+|-------|------|--------------------------|
+| **Carlsberg India** | 3,672 crore IPO – 22 Dec लिस्टिंग | बीयर‑सेक्टर में नई पूँजी, लॉन्च‑डेज़ रैली की संभावना |
+| **Pernod Ricard India** | गोपनीय IPO फ़ाइलिंग | शराब‑सेक्टर में एंट्री, दीर्घकालिक बाय‑साइड |
+| **Battery Smart** | EV बैटरी‑स्वैपिंग नेटवर्क – ₹1,650 crore IPO DRHP | इलेक्ट्रो‑मोबिलिटी में नई एंट्री, संभावित “डिसरप्शन” |
+| **Sudarshan Chemical** | बोनस इश्यू पर बोर्ड विचार, 50 % रिटर्न | छोटे‑कैप में बाय‑साइड, निवेशकों का ध्यान आकर्षित |
+| **Vedanta** | ₹1 लाख crore निवेश‑प्लान (Bihar) | माइनिंग एवं इन्फ्रास्ट्रक्चर में दीर्घकालिक ग्रोथ |
+| **Adani Enterprises** | दो बड़े विदेशी फंडों ने ₹6,703 crore की बिक्री | स्टॉक‑प्राइस में दबाव, लेकिन बांड यील्ड आकर्षक |
+| **GQG Partners** | $41 बिलियन एग्जॉसिस – Rajiv Jain’s GQG | विदेशी फंड आउटफ़्लो, मार्केट में अस्थिरता |
+| **IIFL Finance** | ₹9,292 crore टैक्स पेनाल्टी की धमकी | फाइनेंस‑सेक्टर में नकारात्मक सेंटिमेंट |
+| **Bank of Maharashtra** | साइबर‑अटैक, ₹92.54 crore धोखाधड़ी | सुरक्षा‑रिस्क, अल्प‑कालिक गिरावट |
+| **PC Jeweller** | ₹750 crore निवेश – लाइटवेट गोल्ड, लैब‑डायमंड | ज्वेलरी‑सेक्टर में दीर्घकालिक विकास |
+
+---
+
+## 1️⃣1️⃣ Important Factors for the Next Trading Session (24:00‑26:30)
+
+1. **रुपया‑डॉलर रेंज:** 92.24‑92.42 के बीच – यदि डॉलर मजबूत हुआ तो **इम्पोर्ट‑डिपेंडेंट** कंपनियों की लागत बढ़ेगी।  
+2. **तेल की कीमतें:** मध्य‑पूर्व में तनाव जारी, इसलिए तेल की कीमतों में **उच्चतम** स्तर बना रह सकता है।  
+3. **फेड‑सेंटिमेंट:** “Fed to look beyond moderation” – रेट‑हाइक की संभावना, जिससे **इक्विटी‑आउटफ़्लो** हो सकता है।  
+4. **बैंकिंग सेक्टर:** Nifty Bank में 1,000‑पॉइंट ड्रॉप के बाद, **PSU बैंक्स** की आगे की चालें (जैसे RBI की नीतियाँ) देखनी होंगी।  
+5. **IPO कैलेंडर:** इस हफ़्ते के 6 बड़े IPO (₹4,089 crore) और **Carlsberg** की लिस्टिंग – इनकी **ऑफ़र‑रिस्पॉन्स** और **प्राइस‑डिस्कवरी** मार्केट मूवमेंट को प्रभावित करेगी।  
+6. **टेक‑स्टॉक्स:** **Groww**, **Anthropic**, **Nvidia** के मूल्य‑समायोजन – यदि AI‑सेक्टर में “बुलिश” सेंटिमेंट बना रहा, तो Nifty के टेक‑वेटेज को सपोर्ट मिलेगा।  
+
+---
+
+## 1️⃣2️⃣ What Investors Should Monitor (26:30‑28:30)
+
+| मॉनीटर करने वाला | क्यों? |
+|-------------------|--------|
+| **रुपया‑डॉलर** (इंट्रा‑डे) | एक्सपोर्टर्स/इम्पोर्टर्स की मार्जिन पर असर। |
+| **तेल की कीमतें** (WTI/Brent) | एनीजेड‑डिपेंडेंट कंपनियों की लागत। |
+| **FII/DII फ्लो** (यदि उपलब्ध) | मार्केट‑डायरेक्शन का प्रमुख संकेत। |
+| **बैंकिंग सेक्टर के स्टॉक्स** (PSU vs. प्राइवेट) | Nifty Bank की गिरावट का असर। |
+| **IPO बुकबिल्डिंग** (Carlsberg, Battery Smart, आदि) | नई पूँजी के साथ “लॉन्च‑डेज़” रैली। |
+| **ग्लोबल इवेंट्स** (Fed मीटिंग, US इन्फ्लेशन डेटा) | रेट‑हाइक या डिप्रेशन का प्रभाव। |
+| **टेक‑स्टॉक्स के तकनीकी पैटर्न** (White Marubozu, RSI) | शॉर्ट‑टर्म ट्रेडिंग के लिए एंट्री पॉइंट। |
+
+---
+
+## 1️⃣3️⃣ Educational Market Lesson – “कैसे पढ़ें ‘इंडेक्स‑ड्रॉप’ को एक अवसर के रूप में” (28:30‑31:00)
+
+&gt; **उदाहरण:** आज Nifty Bank ने 1,000‑पॉइंट गिरावट दर्ज की।  
+&gt; 1. **पहला कदम – कारण समझें:**  
+&gt;    - क्या यह **PSU‑बैंक** की बुक‑ऑफ़, **क्रेडिट‑डिफॉल्ट**, या **ब्याज‑दर** की चिंता है? (डेटा नहीं, इसलिए हम सिर्फ संभावनाएँ बता रहे हैं)।  
+&gt; 2. **दूसरा कदम – सेक्टर‑वेटेज देखें:**  
+&gt;    - यदि बैंकिंग वेटेज 30 % से अधिक है, तो इंडेक्स पर असर ज़्यादा होगा।  
+&gt; 3. **तीसरा कदम – वैकल्पिक स्टॉक्स खोजें:**  
+&gt;    - **HDFC Bank** जैसे प्राइवेट बैंक्स में फंड‑इनफ़्लो की संभावना, जबकि **PSU** में आउटफ़्लो।  
+&gt; 4. **चौथा कदम – टेक्निकल सिग्नल:**  
+&gt;    - **RSI** &gt; 70 → ओवर‑बॉट, **MACD** क्रॉस‑ओवर → बाय‑साइड।  
+&gt; 5. **पाँचवाँ कदम – जोखिम प्रबंधन:**  
+&gt;    - **स्टॉप‑लॉस** 2‑3 % के भीतर रखें, और पोर्टफ़ोलियो में **डायवर्सिफ़िकेशन** रखें।  
+
+**सीख:** इंडेक्स ड्रॉप को “पैनिक” नहीं, बल्कि “अवसर” के रूप में देखना चाहिए – बुनियादी कारण समझें, सेक्टर वेटेज देखें, और तकनीकी संकेतों के साथ एंट्री‑एग्जिट प्लान बनाएं।  
+
+---
+
+## 1️⃣4️⃣ Conclusion (31:00‑32:00)
+
+&gt; “दोस्तों, आज हमने Nifty 25,728 और Sensex 83,654 के साथ बाजार की पूरी तस्वीर देखी – बैंकिंग में गिरावट, कई बड़े IPO, फेड‑रिस्क, और टेक‑स्टॉक्स की बाय‑साइड सेंटिमेंट। याद रखें, **डेटा‑ड्रिवन** रहना और **रिस्क‑मैनेजमेंट** करना ही सफल निवेश की कुंजी है। अगर आपको यह वीडियो पसंद आया, तो लाइक, शेयर और सब्सक्राइब करना न भूलें। अगले वीडियो में हम देखेंगे कि **2027 में कौन‑से सेक्टर** सबसे अधिक रिटर्न दे सकते हैं। तब तक, खुश रहिए, सुरक्षित निवेश कीजिए!”  
+
+---
+
+## 1️⃣5️⃣ Financial Disclaimer (32:00‑32:15)
+
+&gt; **DISCLAIMER:**  
+&gt; “*This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.*”
+
+---
+
+## 📌 SEO TITLE  
+**आज का शेयर‑बाजार विश्लेषण (22 Dec 2026) | Nifty 25,728 | Sensex 83,654 | बैंकिंग ड्रॉप, बड़े IPO, फेड‑रिस्क**  
+
+## 📌 THUMBNAIL TEXT  
+**Nifty 25,728 | Sensex 83,654 | बैंकिंग‑ड्रॉप | 6 IPOs | फेड‑रिस्क**  
+
+## 📌 VIDEO DESCRIPTION  
+
+```
+✅ आज का मार्केट रिव्यू (22 Dec 2026)  
+🔹 Nifty 25,728.55 | Sensex 83,654.40  
+🔹 बैंकिंग सेक्टर में 1,000 पॉइंट ड्रॉप – क्या यह बाय‑साइड का संकेत है?  
+🔹 6 बड़े IPO (₹4,089 करोड़) – कौन‑से स्टॉक्स पर नजर रखें?  
+🔹 फेड की इन्फ्लेशन‑गाइडेड पॉलिसी, तेल की कीमतें, और AI‑स्टॉक्स का असर  
+🔹 टॉप स्टॉक्स: HDFC Bank, Groww, Sun Pharma, Carlsberg India, Anthropic  
+
+📈 सेक्टर‑वेज़, ग्लोबल इम्पैक्ट, FII/DII, और अगले सत्र के लिए प्रमुख फ़ैक्टर्स को जानें।  
+
+👍 अगर आपको वीडियो पसंद आया तो लाइक, शेयर और सब्सक्राइब करें!  
+
+🔔 नोटिफिकेशन बेल दबाएँ ताकि आप हर दिन के मार्केट अपडेट मिस न करें।  
+
+#Nifty #Sensex #StockMarket #IPO #Banking #FII #DII #Gold #Oil #Crypto #AI #Investing #IndiaStocks
+```
+
+## 📌 HASHTAGS  
+```
+#Nifty #Sensex #IndianStockMarket #IPO2026 #BankingSector #HDFCBank #Groww #SunPharma #CarlsbergIndia #Anthropic #AIStocks #FII #DII #Rupee #Gold #Oil #Crypto #InvestingTips #MarketAnalysis #DailyMarketUpdate
+```
+
+## 📌 PINNED COMMENT  
+
+```
+💬 आपका क्या विचार है?  
+1️⃣ बैंकिंग ड्रॉप को आप कैसे देख रहे हैं?  
+2️⃣ कौन‑से IPO में आप एंट्री करेंगे?  
+3️⃣ फेड‑रिस्क के बारे में आपका क्या अनुमान है?  
+
+नीचे अपने जवाब लिखें और चर्चा में भाग लें! 👇
+```
+
+## 📌 CHAPTER TIMESTAMPS  
+
+| टाइमस्टैम्प | सेक्शन |
+|-------------|--------|
+| 00:00 | Opening Hook |
+| 00:45 | आज का Market Overview |
+| 02:30 | Nifty 50 Analysis |
+| 05:00 | Sensex Analysis |
+| 07:30 | Top Important News |
+| 12:00 | Sector‑wise Discussion |
+| 15:30 | Important Companies |
+| 18:00 | Global Market Impact |
+| 20:00 | FII/DII Discussion |
+| 21:30 | Corporate Developments |
+| 24:00 | Next Session Key Factors |
+| 26:30 | What to Monitor |
+| 28:30 | Educational Lesson |
+| 31:00 | Conclusion |
+| 32:00 | Disclaimer |
+
+---  
+
+**धन्यवाद!**  
+*आपका दिन शुभ हो, और निवेश में हमेशा सतर्क रहें।*</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
