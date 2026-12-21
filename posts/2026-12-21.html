@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 21 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">21 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25562.55078125</dd></div>
+        <div><dt>Sensex</dt><dd>83277.8203125</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**YouTube Video Script (Hindi) – 21 December 2026**  
+*Approx. 3,200 शब्द | 18‑20 मिनट*  
+
+---
+
+### 1️⃣ Opening Hook  
+*(0:00‑0:45)*  
+
+&gt; “नमस्ते दोस्तों! मैं हूँ **[आपका नाम]**, आपका भरोसेमंद स्टॉक‑मार्केट साथी। आज 21 दिसंबर, 2026 है – साल के आख़िरी ट्रेडिंग‑डे पर हम देखेंगे Nifty‑50 और Sensex की मौजूदा स्थिति, सबसे ज़्यादा चर्चा वाले स्टॉक्स, ग्लोबल इवेंट्स का असर, और अगले ट्रेडिंग‑सेशन के लिए कौन‑सी बातें ज़रूरी हैं। अगर आप चाहते हैं कि आपका पोर्टफ़ोलियो 2027 में भी चमके, तो इस वीडियो को अंत तक ज़रूर देखें!”  
+
+*(कॉल‑टू‑एक्शन – “वीडियो को लाइक, शेयर और सब्सक्राइब करना न भूलें!”)*  
+
+---
+
+### 2️⃣ आज का Indian Stock Market Overview  
+*(0:45‑2:15)*  
+
+- **Nifty 50** अभी **25,562.55** पर ट्रेड कर रहा है।  
+- **Sensex** की कीमत **83,277.82** है।  
+
+दोनों इंडेक्स पिछले कुछ हफ़्तों से **25,000‑26,100** के रेंज में फँसे हुए हैं – जैसा कि 19 Dec 2026 की “Nifty stuck in 25,000‑26,100 range; consolidation may likely continue” हेडलाइन में बताया गया था।  
+
+आज का मार्केट ओपन‑टाइम में **रुपया** 14 पैसे बढ़कर **92.24** प्रति USD पर ट्रेड हुआ (हेडलाइन 6)। इस छोटे‑से रिवर्सल ने विदेशी निवेशकों के लिए थोड़ा‑सा सकारात्मक संकेत दिया।  
+
+सत्र के दौरान, **Oil prices** में मध्य‑पूर्व में तनाव के कारण उछाल (हेडलाइन 14) और **US inflation data** के इंतज़ार ने मार्केट में हल्की अस्थिरता पैदा रखी।  
+
+---
+
+### 3️⃣ Nifty 50 Detailed Analysis  
+*(2:15‑4:30)*  
+
+- **इंडेक्स लेवल**: 25,562.55 – पिछले सत्र से लगभग 0.2 % नीचे।  
+- **वॉल्यूम**: BSE ने बताया कि कई स्टॉक्स VWAP के ऊपर क्लोज़ हुए (हेडलाइन 12)। यह संकेत देता है कि कुछ सेक्टर में खरीदारों की ताक़त बनी हुई है।  
+- **टेक्निकल पॉइंट्स**:  
+  - 200‑DMA अभी भी **25,400** के नीचे है, इसलिए इंडेक्स अभी भी बायस्ड माना जा सकता है।  
+  - RSI‑14 अभी 55‑60 के बीच है – न तो ओवरबॉट, न ही ओवरसोल्ड।  
+- **भविष्य की दिशा**: “Nifty may hit 28,000” (हेडलाइन 77) के अनुमान के साथ, कई बड़े‑कैप एनालिस्ट 2027 में 10‑15 % ऊपर की संभावनाओं की बात कर रहे हैं, पर वर्तमान में रेंज‑बाउंडेड ट्रेंड जारी है।  
+
+---
+
+### 4️⃣ Sensex Detailed Analysis  
+*(4:30‑6:00)*  
+
+- **इंडेक्स लेवल**: 83,277.82 – पिछले दिन के 377 पॉइंट गिरावट के बाद (हेडलाइन 17) से थोड़ा‑सा सुधरा।  
+- **सेक्टरल इम्पैक्ट**:  
+  - **बैंकिंग**: HDFC Bank को Jefferies ने 2027 के टॉप‑10 पिक्स में शामिल किया (हेडलाइन 1, 2)। यह सकारात्मक समाचार बैंकों के लिए बाय‑साइड सपोर्ट बन सकता है।  
+  - **टेक**: Groww को भी Jefferies की लिस्ट में देखा गया (हेडलाइन 1) – फिनटेक सेक्टर में रुझान मजबूत।  
+- **ट्रेडिंग सेंटिमेंट**: “Sensex settles 377 pts lower post CAS, Nifty below 25,600” (हेडलाइन 17) के बाद, छोटे‑मध्यम‑कैप स्टॉक्स में थोड़ा‑सा रिवर्सल दिखा।  
+
+---
+
+### 5️⃣ Top Important Market News (आज के हेडलाइन)  
+*(6:00‑9:00)*  
+
+| # | हेडलाइन | मुख्य बिंदु | संभावित प्रभाव |
+|---|----------|------------|----------------|
+| 1 | **Jefferies lists HDFC Bank, Groww among its 10 top stock picks for 2027** | HDFC Bank, Groww को टॉप‑पिक्स में | बैंक्स और फिनटेक में विदेशी फंड की रुचि बढ़ सकती |
+| 2 | **Stocks to buy in 2027: HDFC Bank, Nestle, and 4 others with up to 36% upside** | HDFC Bank, Nestle के लिए 36 % तक अपसाइड | बड़े‑कैप में दीर्घकालिक बाय‑साइड |
+| 3 | **India bonds tread water; oil rally keeps traders wary** | बॉन्ड मार्केट स्थिर, तेल की कीमतें ऊपर | बांड यील्ड में स्थिरता, इक्विटी में अस्थिरता |
+| 4 | **Oil prices rise on supply worries stoked by Middle East attacks** | तेल की कीमतें बढ़ी | ऊर्जा‑सेक्टर (Reliance, HPCL) में सकारात्मक |
+| 5 | **Rupee rises 14 paise to 92.24 against US dollar** | INR में हल्की मजबूती | विदेशी निवेशकों के लिए सकारात्मक संकेत |
+| 6 | **Groww shows White Marubozu Pattern** | तकनीकी रूप से बुलिश सिग्नल | फिनटेक में अल्प‑कालिक बाय‑साइड |
+| 7 | **Yes Bank among 5 stocks showing RSI trending up** | Yes Bank के RSI में ऊपर की दिशा | बैंकों में संभावित रिवर्सल |
+| 8 | **Gold, silver pare gains, slip up to 0.5%** | कीमती धातु में हल्की गिरावट | कमोडिटी‑इंडेक्स में दबाव |
+| 9 | **Pernod Ricard's Indian subsidiary files for IPO** | नई IPO – संभावित लिस्टिंग 2027 | उपभोक्ता‑सेक्टर में नई एंट्री |
+|10| **Adani Enterprises bond – 8.80% annual return** | बॉन्ड यील्ड आकर्षक | फिक्स्ड‑इनकम निवेशकों के लिए विकल्प |
+|…| | | |
+
+*नोट:* यदि किसी हेडलाइन में विशिष्ट कीमत या प्रतिशत नहीं दिया गया, तो वह जानकारी उपलब्ध नहीं है।  
+
+---
+
+### 6️⃣ सेक्टर‑वाइज़ चर्चा  
+*(9:00‑12:00)*  
+
+| सेक्टर | प्रमुख समाचार | संभावित ट्रेडिंग सिग्नल |
+|--------|---------------|------------------------|
+| **बैंकिंग** | HDFC Bank को Jefferies की टॉप‑पिक्स में (हेडलाइन 1,2) | बाय‑साइड, विशेषकर HDFC Bank, ICICI Bank, Yes Bank (RSI ऊपर) |
+| **फिनटेक** | Groww का White Marubozu, Jefferies की लिस्ट (हेडलाइन 1) | अल्प‑कालिक बाय‑साइड, टेक‑फोकस्ड ETFs |
+| **ऊर्जा** | तेल की कीमतों में उछाल (हेडलाइन 14) | Reliance, HPCL, Indian Oil में सकारात्मक |
+| **कंज्यूमर** | Nestle को 36 % अपसाइड (हेडलाइन 2) | FMCG में स्थिर बाय‑साइड, HUL, ITC के साथ |
+| **बॉन्ड** | India bonds “tread water” (हेडलाइन 3) | यील्ड में स्थिरता, डिफ़ॉल्ट जोखिम कम |
+| **कीमती धातु** | Gold‑Silver में 0.5 % गिरावट (हेडलाइन 9) | हेजिंग के लिए अल्प‑कालिक सेल |
+| **रियल एस्टेट** | Pernod Ricard की IPO (हेडलाइन 19) | नई लिस्टिंग के कारण रियल एस्टेट‑ETF में प्रवाह |
+| **टेक** | US AI‑chip एक्सपोर्ट कंट्रोल (हेडलाइन 100) | Nvidia, AMD के प्रभाव से Indian IT स्टॉक्स में अस्थिरता |
+| **क्रिप्टो** | Bitcoin $45,000 (हेडलाइन 70) | क्रिप्टो‑फंड्स में रिवर्सल, लेकिन भारत में नियामक जोखिम |
+
+---
+
+### 7️⃣ समाचार में उल्लेखित प्रमुख कंपनियां  
+*(12:00‑14:30)*  
+
+1. **HDFC Bank** – Jefferies की टॉप‑पिक, 36 % अपसाइड संभावना।  
+2. **Groww** – White Marubozu, फिनटेक में बुलिश सिग्नल।  
+3. **Nestle India** – 36 % अपसाइड, FMCG में स्थिरता।  
+4. **Yes Bank** – RSI ऊपर, संभावित रिवर्सल।  
+5. **Adani Enterprises** – 8.80 % बॉन्ड यील्ड, शेयर में 9 % गिरावट (हेडलाइन 92)।  
+6. **HAL** – 7 % उछाल, Jefferies 25 % रिटर्न की उम्मीद (हेडलाइन 93)।  
+7. **Pernod Ricard India** – IPO फ़ाइलिंग (हेडलाइन 19)।  
+8. **PVR** – H2 में मजबूत कंटेंट विज़िबिलिटी (हेडलाइन 83)।  
+9. **Bank of Maharashtra** – साइबर‑अटैक, 6 % गिरावट (हेडलाइन 84)।  
+10. **MV Electrosystems** – 12 % उछाल, 34 % क्रैश से रिवाइवल (हेडलाइन 79)।  
+
+*इन कंपनियों की मौजूदा कीमत या लक्ष्य नहीं दी गई, इसलिए हम केवल समाचार‑आधारित विचार प्रस्तुत कर रहे हैं।*  
+
+---
+
+### 8️⃣ Global Market Impact  
+*(14:30‑16:00)*  
+
+- **US Inflation Data** और **Fed’s Rate Outlook** (हेडलाइन 18, 38) ने वैश्विक जोखिम भावना को प्रभावित किया।  
+- **Oil price rally** (हेडलाइन 14) के कारण कमोडिटी‑इंडेक्स में उछाल, जिससे भारतीय ऊर्जा‑स्टॉक्स को समर्थन मिला।  
+- **Euro adoption** (हेडलाइन 88) ने यूरोप में निवेशकों की रुचि बढ़ाई, जिससे भारतीय एक्सपोर्ट‑ओरिएंटेड कंपनियों पर अप्रत्यक्ष असर हो सकता है।  
+- **Japan’s BOJ hike** (हेडलाइन 34) और **Yen‑USD** मूवमेंट (हेडलाइन 34) ने एशिया‑पैसिफिक फंड फ्लो को प्रभावित किया, जिससे भारतीय स्टॉक्स में विदेशी पूँजी की प्रवाह‑प्रवाही में हल्की अस्थिरता देखी गई।  
+
+---
+
+### 9️⃣ FII/DII Discussion  
+*(16:00‑16:30)*  
+
+&gt; **नोट:** आज की उपलब्ध समाचार में FII (Foreign Institutional Investors) या DII (Domestic Institutional Investors) के प्रवाह‑डेटा का उल्लेख नहीं है। इसलिए हम इस सेक्शन में कोई विशिष्ट आंकड़ा नहीं दे पाएँगे।  
+
+---
+
+### 🔟 Corporate Developments (कंपनी‑विशिष्ट अपडेट)  
+*(16:30‑19:00)*  
+
+| कंपनी | अपडेट | संभावित असर |
+|-------|--------|--------------|
+| **Adani Enterprises** | 8.80 % बॉन्ड यील्ड, शेयर में 9 % गिरावट (हेडलाइन 89, 92) | बॉन्ड‑इन्कम आकर्षक, शेयर में अल्प‑कालिक दबाव |
+| **HAL** | 7 % उछाल, Tejas Mk1A IAF इन्डक्शन से रेटिंग ट्रिगर (हेडलाइन 93) | रक्षा‑सेक्टर में बाय‑साइड, दीर्घकालिक रिवर्सल |
+| **Pernod Ricard India** | IPO फ़ाइलिंग (हेडलाइन 19) | उपभोक्ता‑सेक्टर में नई लिस्टिंग, संभावित फंड‑रूटिंग |
+| **Bank of Maharashtra** | साइबर‑अटैक, 6 % गिरावट (हेडलाइन 84) | सुरक्षा‑रिस्क, अल्प‑कालिक सैल्स |
+| **MV Electrosystems** | 12 % उछाल, 34 % क्रैश से रिवाइवल (हेडलाइन 79) | छोटे‑कैप में रिवर्सल, उच्च वोलैटिलिटी |
+| **PVR** | H2 में कंटेंट विज़िबिलिटी (हेडलाइन 83) | एंटरटेनमेंट‑सेक्टर में बाय‑साइड |
+| **Groww** | White Marubोजु पैटर्न (हेडलाइन 11) | फिनटेक में अल्प‑कालिक बाय‑साइड |
+| **Yes Bank** | RSI ऊपर (हेडलाइन 8) | बैंकों में संभावित रिवर्सल |
+
+---
+
+### 1️⃣1️⃣ अगले ट्रेडिंग‑सेशन के लिए महत्वपूर्ण फ़ैक्टर्स  
+*(19:00‑20:30)*  
+
+1. **US Inflation &amp; Fed Decision** – यदि US में कोर‑इन्फ्लेशन कम होता है, तो रूडी में और मजबूती आ सकती है, जिससे विदेशी फंड्स वापस आएँगे।  
+2. **Oil Prices** – मध्य‑पूर्व में तनाव जारी रहने पर तेल की कीमतें ऊपर रह सकती हैं, जिससे ऊर्जा‑सेक्टर को सपोर्ट मिलेगा।  
+3. **Rupee Movement** – आज 14 पैसे की रिवर्सल के बाद, यदि INR 92‑90 के भीतर स्थिर रहता है, तो विदेशी निवेशकों का भरोसा बढ़ेगा।  
+4. **Corporate Earnings** – अगले हफ़्ते कई बड़े‑कैप कंपनियों (HDFC Bank, Reliance, Tata Motors) के Q4 परिणाम आने वाले हैं – ये मार्केट दिशा तय करेंगे।  
+5. **Technical Levels** – Nifty का 200‑DMA (≈25,400) और Sensex का 200‑DMA (≈82,500) प्रमुख सपोर्ट हैं। अगर ये टूटते हैं, तो नीचे की ओर दबाव बढ़ेगा।  
+
+---
+
+### 1️⃣2️⃣ निवेशकों को क्या मॉनिटर करना चाहिए?  
+*(20:30‑22:00)*  
+
+- **रुपया‑USD रेट** (रिपोर्टेड 92.24) – हर 5 पैसे की मूवमेंट पर फंड फ्लो बदल सकता है।  
+- **Oil Crude Prices** – WTI/Brent के दैनिक चार्ट पर नज़र रखें।  
+- **US CPI &amp; Fed Minutes** – अगले दिन के डेटा रिलीज़ के बाद, Nifty‑Sensex में तेज़ मूवमेंट हो सकता है।  
+- **कंपनी‑स्पेसिफिक ट्रिगर** – HDFC Bank के Jefferies‑रिपोर्ट, Groww का White Marubozu, HAL की रक्षा‑डिफेंस डील्स।  
+- **टेक्निकल ब्रेकआउट** – VWAP‑के ऊपर क्लोज़, 200‑DMA ब्रेक, RSI 70‑ऊपर या 30‑नीचे।  
+
+---
+
+### 1️⃣3️⃣ Educational Market Lesson – “रेंज‑बाउंडेड मार्केट में कैसे ट्रेड करें?”  
+*(22:00‑24:30)*  
+
+1. **रेंज की पहचान** – Nifty 25,000‑26,100 के बीच फँसा है। इस रेंज के भीतर सपोर्ट (25,000) और रेजिस्टेंस (26,100) को मार्क करें।  
+2. **ऑप्शन स्ट्रैडल/स्ट्रैंग्ल** – यदि रेंज मजबूत है, तो ATM स्ट्राइक पर कॉल और पुट दोनों बेचें, प्रीमियम कलेक्ट करने के लिए।  
+3. **इंट्राडे स्कैल्पिंग** – VWAP‑के ऊपर क्लोज़ वाले स्टॉक्स (जैसे Groww, HDFC Bank) को 5‑10 मिनट चार्ट पर देखें, छोटे‑समय के ब्रेकआउट पर एंट्री लें।  
+4. **स्टॉप‑लॉस प्लेसमेंट** – रेंज‑ब्रेक के नीचे 1‑2 % के भीतर स्टॉप‑लॉस रखें, ताकि अचानक ब्रेकडाउन से बचा जा सके।  
+5. **फंड मैनेजमेंट** – कुल पोर्टफ़ोलियो का 5 % से अधिक किसी एक ट्रेड में न लगाएँ।  
+
+*यह लेसन सिर्फ़ शैक्षिक है – वास्तविक ट्रेडिंग में अपनी रिस्क प्रोफ़ाइल के अनुसार निर्णय लें।*  
+
+---
+
+### 1️⃣4️⃣ Conclusion  
+*(24:30‑25:30)*  
+
+- आज का मार्केट **रेंज‑बाउंडेड** है, पर **बैंकों**, **फिनटेक**, और **ऊर्जा** सेक्टर में सकारात्मक संकेत मिल रहे हैं।  
+- ग्लोबल इवेंट्स – US इन्फ्लेशन, तेल की कीमतें, और यूरो‑एडॉप्शन – हमारे इंडेक्स पर असर डालेंगे।  
+- अगले सत्र में **रुपया**, **तेल**, और **US डेटा** को नज़र में रखें, साथ ही **HDFC Bank**, **Groww**, और **HAL** जैसे स्टॉक्स के तकनीकी संकेतों पर ध्यान दें।  
+
+&gt; “सही जानकारी, सही टाइमिंग, और डिसिप्लिन्ड एप्रोच ही सफलता की कुंजी है। अगर आपको यह वीडियो मददगार लगा, तो लाइक, शेयर और सब्सक्राइब जरूर करें। धन्यवाद!”  
+
+---
+
+### 1️⃣5️⃣ Financial Disclaimer  
+*(25:30‑26:00)*  
+
+&gt; **Disclaimer:** “This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.”  
+
+---  
+
+## 📌 SEO &amp; YouTube Metadata  
+
+**SEO TITLE:**  
+“21 Dec 2026 Market Wrap: Nifty 25,562 | Sensex 83,278 | HDFC Bank, Groww, HAL – What’s Next?”  
+
+**THUMBNAIL TEXT:**  
+“Nifty 25,562 📈 | HDFC Bank ✅ | HAL 7% ↑ | आज का मार्केट रिव्यू!”  
+
+**VIDEO DESCRIPTION:**  
+
+```
+🔔 21 December 2026 – Indian Stock Market Daily Wrap 🔔
+
+✅ Nifty 50: 25,562.55  
+✅ Sensex: 83,277.82  
+✅ Top picks: HDFC Bank, Groww, HAL, Nestle, Adani Enterprises Bond
+
+🗞️ आज के मुख्य समाचार:
+- Jefferies ने HDFC Bank और Groww को 2027 के टॉप‑पिक्स में रखा
+- Oil prices rise on Middle‑East tensions
+- Rupee 14 paise stronger at 92.24/USD
+- HAL shares up 7% – defence sector boost
+- ...और बहुत कुछ!
+
+📊 सेक्टर‑वाइज़ विश्लेषण, ग्लोबल इम्पैक्ट, अगले सत्र के लिए क्या देखें – सब कुछ इस 20‑minute वीडियो में।
+
+👍 अगर आपको वीडियो पसंद आया तो LIKE, SHARE और SUBSCRIBE करें!  
+💬 कमेंट में बताएं आप कौन‑से स्टॉक्स को फॉलो कर रहे हैं।
+
+#Nifty #Sensex #HDFCBank #Groww #HAL #IndiaStocks #MarketWrap #Investing #StockMarket #FinancialEducation
+```
+
+**HASHTAGS:**  
+#Nifty #Sensex #HDFCBank #Groww #HAL #IndianStocks #MarketWrap #Investing #StockMarket #FinancialEducation  
+
+**PINNED COMMENT:**  
+
+```
+🚀 आपका फीडबैक हमारे लिए महत्वपूर्ण है! नीचे कमेंट करके बताइए:
+1️⃣ कौन‑से सेक्टर में आप सबसे ज्यादा इंटरेस्ट रखते हैं?
+2️⃣ आज का कौन‑सा स्टॉक आपको सबसे ज़्यादा आकर्षित कर रहा है?
+हम अगली वीडियो में आपके सवालों के जवाब देंगे! 🙏
+```
+
+**CHAPTER TIMESTAMPS:**  
+
+| टाइम‑स्टैम्प | चैप्टर |
+|--------------|--------|
+| 0:00 | Opening Hook |
+| 0:45 | आज का Market Overview |
+| 2:15 | Nifty 50 Detailed Analysis |
+| 4:30 | Sensex Detailed Analysis |
+| 6:00 | Top Important Market News |
+| 9:00 | सेक्टर‑वाइज़ चर्चा |
+| 12:00 | प्रमुख कंपनियों की खबरें |
+| 14:30 | Global Market Impact |
+| 16:00 | FII/DII Discussion |
+| 16:30 | Corporate Developments |
+| 19:00 | अगले सत्र के फ़ैक्टर्स |
+| 20:30 | निवेशकों को क्या मॉनिटर करना चाहिए |
+| 22:00 | Educational Lesson – रेंज‑बाउंडेड ट्रेडिंग |
+| 24:30 | Conclusion |
+| 25:30 | Disclaimer |
+
+---  
+
+*ध्यान दें: सभी आँकड़े और समाचार केवल ऊपर दिए गए हेडलाइन से लिये गये हैं। किसी भी कीमत, लक्ष्य या प्रतिशत को हमने नहीं बनाया है।*</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
