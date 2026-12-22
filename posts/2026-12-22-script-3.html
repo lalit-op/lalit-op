@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 22 December · Script 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">22 December · Script 3</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25465.19921875</dd></div>
+        <div><dt>Sensex</dt><dd>82756.25</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script
+
+**Title (Working):** शेयर बाज़ार में बड़ा क्रैश? Nifty, Sensex गिरे! Vedanta Buyback, SpiceJet संकट, US Chip Curbs &amp; SEBI New SME Rules  
+**Date:** 22 December 2026  
+**Estimated Video Duration:** 18–20 Minutes  
+**Language:** Conversational Hindi (Hinglish financial terms)
+
+---
+
+## [SECTION 1: OPENING HOOK]
+
+**(Host facing the camera with an engaging, sharp, and confident tone. Dynamic graphics on screen showing Nifty 25,465.20, Sensex 82,756.25, and Rupee at 92.79)**
+
+**Host:** नमस्कार दोस्तों! स्वाग़त है आपका आज के 22 दिसंबर 2026 के इस स्पेशल मार्केट एनालिसिस वीडियो में। 
+
+आज भारतीय शेयर बाजार के साथ-साथ ग्लोबल मार्केट में भी जबरदस्त हलचल देखने को मिली है। एक तरफ जहां घरेलू बाजार में बिकवाली का दबाव बना रहा और Sensex तथा Nifty 50 में बड़ी गिरावट दर्ज की गई, वहीं दूसरी तरफ ग्लोबल मार्केट से भी कुछ ऐसी खबरें आ रही हैं जिसने ग्लोबल इंवेस्टर्स की चिंता बढ़ा दी है। अमेरिका में नए चिप एक्सपोर्ट नियमों (Chip Export Curbs) की वजह से AI ट्रेड और टेक शेयरों में बड़ी गिरावट देखने को मिली है, जिसका असर अमेरिकी बाजार Nasdaq पर साफ देखा गया।
+
+लेकिन दोस्तों, खबर सिर्फ इतनी ही नहीं है! भारतीय बाजार के अंदर आज कॉर्पोरेट फ्रंट पर कई बड़े अपडेट्स आए हैं। 
+
+- क्या आप Vedanta Aluminium में दांव लगाते हैं? कंपनी ने ₹3,400 करोड़ के बड़े बायबैक की घोषणा की है जिसकी रिकॉर्ड डेट 29 दिसंबर तय की गई है।
+- SpiceJet के शेयरधारकों के लिए संकट और गहरा गया है। DGCA से एयरलाइन का ऑपरेशन रोकने की मांग की गई है, 6 विमानों के लीज रद्द करने की अर्जी दी गई है और SEBI अब कंपनी के ऑडिटर के इस्तीफे की जांच करने जा रहा है।
+- नियामक SEBI ने आज दो बेहद महत्वपूर्ण फैसले लिए हैं—पहला, SME IPO नियमों में बड़ा बदलाव करते हुए मिनिमम एप्लिकेशन साइज ₹1 लाख कर दिया गया है, और दूसरा, FPIs के अतिरिक्त डिस्क्लोजर नियमों को हटा दिया गया है।
+- साथ ही, भारतीय रुपया अमेरिकी डॉलर के मुकाबले लगातार 5वें सेशन में गिरकर 92.79 के स्तर पर आ गया है।
+
+आज के इस वीडियो में हम Nifty 50, Sensex के टेक्निकल सेटअप, US AI Chip Selloff, IT Sector में 2026 के दौरान हुई भारी गिरावट, आने वाले IPOs जैसे Acko और Pernod Ricard, और 2027 के लिए टॉप ब्रोकरेज की पसंदीदा स्टॉक पिक्स का पूरा, सटीक और तथ्य-आधारित एनालिसिस करेंगे। 
+
+अगर आप शेयर बाजार में एक्टिव इन्वेस्टर या ट्रेडर हैं, तो आज का यह एपिसोड आपके लिए देखना बेहद जरूरी है। वीडियो को बिना स्किप किए पूरा देखिएगा, तो चलिए बिना किसी देरी के शुरू करते हैं आज का मार्केट एनालिसिस!
+
+---
+
+## [SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW]
+
+**(Screen shows market heat map, red indices, currency rates, and crude oil trend graphics)**
+
+**Host:** सबसे पहले बात करते हैं आज 22 दिसंबर 2026 को भारतीय शेयर बाजार के ओवरऑल प्रदर्शन की। 
+
+आज दलाल स्ट्रीट पर बियर्स (Bears) यानी बिकवालों का पलड़ा भारी रहा। बाजार की शुरुआत कमजोर रही और दिन चढ़ने के साथ दबाव बढ़ता चला गया। बाजार के बंद होने पर प्रमुख इंडेक्स लाल निशान में जा सिमटे।
+
+आज के कारोबार में भारतीय बाजार में गिरावट के पीछे मुख्य रूप से तीन बड़े मैक्रो फैक्टर्स रहे:
+
+1. **रुपये में लगातार पांचवें दिन गिरावट:** भारतीय रुपया (INR) अमेरिकी डॉलर (USD) के मुकाबले आज 39 पैसे फिसलकर 92.79 प्रति डॉलर के स्तर पर बंद हुआ। शुरुआती कारोबार में यह 92.54 पर था, लेकिन क्रूड ऑयल की कीमतों में उछाल और मजबूत डॉलर इंडेक्स के कारण रुपये पर दबाव और बढ़ गया।
+2. **कच्चे तेल (Brent Crude) में तेजी:** मिडिल ईस्ट में हुए हमलों के कारण सप्लाई की चिंताएं फिर से बढ़ गई हैं, जिससे ब्रेंट क्रूड की कीमतों में उछाल देखा गया। कच्चे तेल में तेजी भारत जैसे तेल-आयातक देश के लिए मैक्रो-इकोनॉमिक मोर्चे पर चिंता का विषय होती है।
+3. **ग्लोबल टेक बिकवाली का असर:** अमेरिकी बाजारों में चिप एक्सपोर्ट बिल (Chip Export Bill) को लेकर आई चिंताओं के कारण AI सेक्टर और सेमीकंडक्टर शेयरों में तेज गिरावट आई, जिसका असर भारतीय बाजारों के सेंटीमेंट पर भी देखने को मिला।
+
+आज के सेशन में चौतरफा बिकवाली देखी गई, विशेष रूप से लार्ज-कैप शेयरों और फाइनेंशियल सर्विसेज तथा आईटी इंडेक्स में दबाव देखा गया। हालांकि, ब्रॉडर मार्केट में कुछ चुनिंदा स्मॉलकैप और मिडकैप शेयरों ने आउटपरफॉर्म भी किया, जिसकी चर्चा हम आगे करेंगे।
+
+---
+
+## [SECTION 3: NIFTY 50 ANALYSIS]
+
+**(Screen shows Nifty 50 Daily Chart, key levels, RSI indicators, and Nifty-to-Gold Ratio graphic)**
+
+**Host:** आइए अब बात करते हैं हमारे प्रमुख सूचकांक Nifty 50 की।
+
+आज 22 दिसंबर 2026 को Nifty 50 इंडेक्स 25,465.20 के स्तर पर बंद हुआ है। टेक्निकल चार्ट्स और आज के प्राइस एक्शन को देखें तो निफ्टी ने दिन के दौरान 25,450 के निचले स्तरों का भी परीक्षण किया और दबाव में कारोबार करता दिखा।
+
+**Nifty 50 के लिए Key Levels और टेक्निकल पॉइंट्स:**
+
+- **रेजिस्टेंस लेवल:** कल यानी 23 दिसंबर के ट्रेडिंग सेशन के लिए Nifty 50 के पास 25,600 का स्तर एक बेहद कड़ा रेजिस्टेंस (Tough Test) साबित होने वाला है। बुल (Bulls) जब तक 25,600 के ऊपर मजबूती से टिक नहीं जाते, तब तक ऊपरी स्तरों पर बिकवाली का दबाव बना रह सकता है।
+- **सपोर्ट लेवल:** नीचे की तरफ निफ्टी के लिए 25,300 से 25,400 का जोन एक इमीडिएट सपोर्ट के रूप में काम कर रहा है। आज Nifty 50 intraday गिरावट में 25,300 के करीब पहुंच गया था।
+- **Nifty 50 to Gold Ratio:** आज के आंकड़ों के अनुसार, 'Nifty 50 to Gold Ratio' घटकर 2 के स्तर पर आ गया है। मार्केट एक्सपर्ट्स के मुताबिक जब यह रेशियो घटता है, तो यह दर्शाता है कि इक्विटी बाजारों के मुकाबले गोल्ड एक सेफ-हेवन के रूप में आउटपरफॉर्म कर रहा है या इक्विटी का वैल्यूएशन गोल्ड के मुकाबले एडजस्ट हो रहा है।
+
+**सांता क्लॉज़ रैली (Santa Rally 2026) की संभावना:**  
+दिसंबर के आखिरी हफ्ते में ऐतिहासिक डेटा के आधार पर कुछ शेयरों में पॉजिटिव रिटर्न की उच्च संभावना देखी जाती है। आज के एनालिस्ट डेटा के अनुसार, SAIL, YES Bank, BHEL और REC उन 8 शेयरों में शामिल हैं, जिनकी ऐतिहासिक रूप से इस अवधि में पॉजिटिव रिटर्न देने की संभावना 90% या उससे अधिक रही है। हालांकि, मौजूदा बाजार के दबाव को देखते हुए स्टॉप-लॉस का ध्यान रखना बेहद आवश्यक है।
+
+---
+
+## [SECTION 4: SENSEX ANALYSIS]
+
+**(Screen shows Sensex Intraday chart, Index Movers &amp; Shakers)**
+
+**Host:** अब नजर डालते हैं बॉम्बे स्टॉक एक्सचेंज के बेंचमार्क इंडेक्स Sensex पर।
+
+Sensex आज 82,756.25 के स्तर पर बंद हुआ। आज के सेशन में Sensex में भारी गिरावट दर्ज की गई। बाजार के प्रमुख समाचारों के अनुसार, दिन के कारोबार में Sensex 446 अंक गिरकर बंद हुआ, जबकि इंट्राडे में इसमें 1100 अंकों से भी अधिक की बड़ी गिरावट दर्ज की गई थी।
+
+**Sensex में गिरावट के मुख्य ड्रैगर्स (Draggers):**
+- **SBI Life Insurance** और **Asian Paints**: इन दोनों दिग्गज शेयरों में आज 2% से अधिक की गिरावट दर्ज की गई, जिसने सेंसेक्स को नीचे खींचने में बड़ा योगदान दिया।
+- **बैंकिंग और हैवीवेट्स:** HDFC Bank, ICICI Bank और Reliance Industries जैसे दिग्गजों में भी मुनाफावसूली (Profit-booking) देखी गई, जिससे इंडेक्स रिकवर नहीं कर सका।
+
+टेक्निकल नजरिए से देखें तो Sensex अपने महत्वपूर्ण मूविंग एवरेज के आसपास ट्रेड कर रहा है। जब तक Sensex दोबारा 83,000 के मनोवैज्ञानिक स्तर को पार करके क्लोजिंग नहीं देता, तब तक शॉर्ट-टर्म ट्रेडर्स को संभलकर काम करने की सलाह दी जाती है।
+
+---
+
+## [SECTION 5: TOP IMPORTANT MARKET NEWS]
+
+**(Screen shows News Headlines Graphic Cards sequentially)**
+
+**Host:** चलिए अब बात करते हैं आज की उन बड़ी और महत्वपूर्ण खबरों की, जिन्होंने बाजार के सेंटीमेंट को सीधे तौर पर प्रभावित किया है।
+
+### 1. Vedanta Aluminium का ₹3,400 करोड़ का शेयर बायबैक (Share Buyback)
+आज कॉर्पोरेट जगत की सबसे बड़ी खबर अनिल अग्रवाल की अगुवाई वाली कंपनी Vedanta Aluminium से आई है। कंपनी ने ₹3,400 करोड़ के शेयर बायबैक (Share Repurchase Plan) का ऐलान किया है। 
+- **बायबैक प्राइस:** कंपनी ने ₹425 प्रति शेयर की कीमत पर शेयरों को वापस खरीदने की मंजूरी दी है।
+- **रिकॉर्ड डेट (Record Date):** इस बायबैक के लिए पात्रता (Eligibility) तय करने की रिकॉर्ड डेट **29 दिसंबर 2026** निश्चित की गई है। इस बायबैक न्यूज से निवेशकों का ध्यान कंपनी के शेयर पर बना हुआ है।
+
+### 2. SEBI का बड़ा फैसला: SME IPO नियमों में रीसेट और FPI डिस्क्लोजर में राहत
+कैपिटल मार्केट रेगुलेटर SEBI (Securities and Exchange Board of India) ने आज दो बहुत बड़े नीतिगत बदलाव किए हैं:
+- **SME IPO Rules Reset:** रिटेल निवेशकों की सुरक्षा और सट्टेबाजी रोकने के लिए SEBI ने SME IPOs के लिए न्यूनतम एप्लिकेशन राशि बढ़ाकर **₹1 लाख (₹1 Lakh Minimum Application)** कर दी है। इसके अलावा सिंगल-शेयर ट्रेडिंग और पात्रता के कड़े नियम लागू किए गए हैं।
+- **FPI Disclosure Rules Scrapped:** SEBI ने विदेशी पोर्टफोलियो निवेशकों (FPIs) के लिए अतिरिक्त स्वामित्व प्रकटीकरण (Additional Ownership Disclosure) नियमों को समाप्त कर दिया है। इससे FPIs के लिए भारत में निवेश करना और आसान हो जाएगा।
+
+### 3. D-Street पर आने वाले बड़े IPOs: Acko Insurance और Pernod Ricard
+आईपीओ मार्केट में फिर से हलचल बढ़ने वाली है:
+- **Acko General Insurance:** Amazon के समर्थन वाली भारतीय इंश्योरेंस कंपनी Acko अपना IPO लाने की तैयारी में है। खबरों के मुताबिक, Acko अपने IPO इश्यू के जरिए $135 मिलियन (लगभग ₹1,100+ करोड़) जुटाने की योजना बना रही है।
+- **Pernod Ricard India:** दिग्गज वाइन और स्पिरिट्स कंपनी Pernod Ricard की भारतीय सहायक कंपनी ने भी गोपनीय रूप से (Confidential Filing) IPO के लिए SEBI के पास ड्राफ्ट जमा कराया है।
+- इसके अलावा, इस हफ्ते कुल 6 IPOs खुलने वाले हैं जो बाजार से ₹4,089 करोड़ जुटाएंगे।
+
+---
+
+## [SECTION 6: SECTOR-WISE DISCUSSION]
+
+**(Screen shows Sector Performance Graphics: IT, Banking, Defence, Consumer Durables)**
+
+**Host:** आइए अब विभिन्न सेक्टर्स के प्रदर्शन और उनसे जुड़ी खबरों का विश्लेषण करते हैं।
+
+### 1. IT Sector (सूचना प्रौद्योगिकी में कोहराम)
+वर्ष 2026 आईटी सेक्टर्स के लिए काफी चुनौतीपूर्ण रहा है। आज जारी एक रिपोर्ट के मुताबिक, 2026 में Infosys, Wipro, और LTIMindtree जैसे दिग्गज IT शेयर **31% तक टूट चुके हैं**। यूएस में आईटी खर्च में सुस्ती, एआई ट्रांसफॉर्मेशन का दबाव और ग्लोबल अनिश्चितताओं ने आईटी कंपनियों के मार्जिन पर गहरा असर डाला है। 
+
+हालांकि, इस बीच **HCLTech** से एक पॉजिटिव अपडेट आया है। HCLTech ने स्वीडिश कमर्शियल व्हीकल मैन्युफैक्चरर के साथ अपनी पार्टनरशिप का विस्तार किया है, जिसके तहत कंपनी AI-पावर्ड 'सेल्फ-हीलिंग' IT सिस्टम्स को तैनात करेगी। HCLTech के Q3 नतीजों और डिविडेंड के ऐलान पर भी बाजार की नजर बनी हुई है।
+
+### 2. Aviation &amp; Defence Sector (विमानन में निराशा, डिफेंस में तेजी)
+- **Aviation:** स्पाइसजेट (SpiceJet) के संकट के कारण एविएशन सेक्टर पर दबाव है।
+- **Defence:** डिफेंस शेयरों में आज मिली-जुला लेकिन पॉजिटिव मोमेंटम दिखा। Religare ने 2027 के अपने पोर्टफोलियो के लिए **HAL (Hindustan Aeronautics Limited)** को टॉप पिक चुना है। वहीं, बाजार विशेषज्ञ आजाद इंजीनियरिंग (Azad Engineering), MTAR Tech, और PTC Industries जैसे डिफेंस स्मॉलकैप्स पर बुलिश नजर आ रहे हैं। एक स्मॉलकैप डिफेंस शेयर में आज 15% की जबरदस्त तेजी देखी गई, जो बीते एक महीने में 38% चढ़ चुका है।
+
+### 3. Banking &amp; Financial Services (FPI Inflows vs Doji Pattern)
+बैंकिंग सेक्टर से एक बेहद मजबूत डेटा सामने आया है। FPIs (Foreign Portfolio Investors) ने नवंबर 2026 से लेकर अब तक भारतीय **फाइनेंशियल सर्विसेज सेक्टर्स में ₹1.06 लाख करोड़** की भारी खरीदारी की है। 
+
+हालांकि, शॉर्ट-टर्म चार्ट्स की बात करें तो **Bank Nifty** ने आज डेली चार्ट पर एक **'Doji'** कैंडलस्टिक पैटर्न बनाया है। Doji पैटर्न बाजार में अनिश्चितता (Indecision) को दर्शाता है, जिसका मतलब है कि बुल्स और बियर्स दोनों में से कोई भी स्पष्ट बढ़त नहीं बना पाया है।
+
+### 4. Consumer Durables &amp; Electronics (AC महंगे होंगे)
+कच्चे माल, विशेष रूप से तांबे (Copper) की बढ़ती कीमतों के कारण जनवरी 2027 से एयर कंडीशनर (AC) की कीमतें बढ़ने वाली हैं। एक्सपर्ट्स का मानना है कि इस प्राइस हाइक से **Voltas, Blue Star, और LG** जैसी कंपनियों के मार्जिन और रिवेन्यू पर असर पड़ेगा, और निवेशक यह देख रहे हैं कि किस कंपनी को इसका सबसे ज्यादा फायदा मिलेगा।
+
+---
+
+## [SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS]
+
+**(Screen displaying company logos, share performance charts, and key bullet points)**
+
+**Host:** अब नजर डालते हैं उन विशिष्ट कंपनियों पर जो आज अपनी किसी खबर, ब्लॉक डील या प्राइस एक्शन की वजह से बाजार में चर्चा का विषय बनी रहीं।
+
+1. **Angel One:** 
+   ब्रोकिंग दिग्गज Angel One का शेयर आज **5% टूट गया**। गिरावट की मुख्य वजह खबरें थीं कि इसके प्रमोटर ₹1,400 करोड़ तक की हिस्सेदारी (Promoter Stake Sale) बेचने की योजना बना रहे हैं। ध्यान देने योग्य बात यह है कि इस गिरावट के बावजूद 2026 में यह स्टॉक 60% से अधिक चढ़ चुका है।
+
+2. **Quick Heal Technologies:** 
+   साइबर सुरक्षा कंपनी Quick Heal का शेयर आज ब्लॉक डील की खबर के बाद **लोअर सर्किट (Lower Circuit)** पर बंद हुआ। हालांकि, पिछले एक महीने में यह शेयर 88% की मल्टीबैगर रैली दिखा चुका था, इसलिए तकनीकी रूप से मुनाफावसूली स्वाभाविक मानी जा रही है।
+
+3. **AGI Infra &amp; South Indian Bank:** 
+   - AGI Infra का शेयर मुख्य बोर्ड (Mainboard) लिस्टिंग के बाद की अपनी सबसे बड़ी गिरावट दर्ज करते हुए **20% के लोअर सर्किट** पर क्रैश हो गया।
+   - South Indian Bank के शेयर में भी आज **5% की गिरावट** देखी गई। निवेशक संशय में हैं कि क्या यह खरीदारी का मौका है या वैल्यू ट्रैप।
+
+4. **Kross Ltd &amp; Welspun Living:** 
+   - Kross के शेयरों में IPO लिस्टिंग के बाद की सबसे बड़ी तेजी देखी गई और यह **19% उछल गया**, जिसे भारी ट्रेडिंग वॉल्यूम का समर्थन मिला।
+   - Welspun Living, जिसने 2026 में निवेशकों को **99% का रिटर्न** दिया है, आज 5% की गिरावट के बावजूद टेक्निकल एनालिस्ट्स की पसंदीदा सूची में बना हुआ है।
+
+5. **Adani Enterprises:** 
+   अदानी एंटरप्राइजेज का शेयर पिछले 3 महीनों में **24% टूट चुका है**। आज कंपनी ने उन रिपोर्टों को पूरी तरह खारिज (Play down) कर दिया जिनमें कहा जा रहा था कि वे इंडिगो (IndiGo) के सह-संस्थापक राकेश गंगवाल के साथ मिलकर एयरलाइन वेंटर शुरू करने जा रहे हैं।
+
+6. **Waaree Energies &amp; Patanjali Foods:** 
+   ये दोनों बड़े नाम उन शेयरों की सूची में शामिल हो गए हैं जिन्होंने अपने **52-वीक लो (52-week Low)** को छुआ है। Waaree Energies पिछले एक महीने में 22% और Patanjali Foods 24% तक फिसल चुका है।
+
+7. **Pradip Halder's Stocks Under ₹100:** 
+   मार्केट एनालिस्ट प्रदीप हलधर ने ₹100 से कम कीमत वाले शेयरों में **IFCI** और **GMR Airports** को चुना है, जिनमें उनके अनुसार 50% तक के रिटर्न देने की क्षमता है।
+
+---
+
+## [SECTION 8: GLOBAL MARKET IMPACT]
+
+**(Screen showing Wall Street, Nasdaq 100, Nvidia, AMD, and Commodity Trends)**
+
+**Host:** भारतीय बाजार कभी भी अलग-थलग होकर काम नहीं करते। चलिए नजर डालते हैं ग्लोबल मार्केट्स में क्या घट रहा है और उसका भारत पर क्या असर होगा।
+
+### US Markets &amp; The AI Chip Selloff:
+अमेरिकी शेयर बाजारों में मंगलवार को बड़ी गिरावट देखी गई। **Nasdaq 1.4%** टूटा, जबकि **Nasdaq 100 में 2% की भारी गिरावट** दर्ज की गई। 
+- **कारण:** US रेगुलेटर्स द्वारा नए 'Chip Export Bill' की घोषणा के बाद सेमीकंडक्टर और AI स्टॉक्स में भारी बिकवाली (AI Trade Selloff) हुई।
+- **Nvidia &amp; AMD:** AI की पोस्टर-चाइल्ड कंपनी **Nvidia 5% गिर गई**, जबकि **AMD के शेयरों में 8% की बड़ी गिरावट** दर्ज की गई। Nvidia के CEO जेन्सेन हुआंग (Jensen Huang) ने कर्मचारियों को वर्ष-अंत के ईमेल में 'All in' रहने का भरोसा दिया है, फिर भी शेयरधारकों का दबाव बोर्ड अकाउंटेबिलिटी पर बढ़ता जा रहा है।
+- **Intel &amp; China:** रिपोर्टों के मुताबिक, Nvidia पर बढ़ती सख्ती के बीच ByteDance, Tencent, और Alibaba जैसी चीनी टेक कंपनियां Intel के 'Crescent Island' चिप्स खरीदने में रुचि दिखा रही हैं।
+
+### Alphabet (Google) Outperformance:
+गिरावट के इस माहौल के बीच **Alphabet (Google)** के शेयरों में रैली देखने को मिली। गूगल के नए AI मॉडल **'Gemini Helium'** के लॉन्च ने निवेशकों को प्रभावित किया है, जिसे AI रेस में गेम-चेंजर माना जा रहा है।
+
+### Commodities (Crude Oil &amp; Gold):
+- **Oil:** मिडिल ईस्ट में बढ़ते तनाव और सप्लाई बाधाओं के कारण कच्चे तेल में उबाल है, जो भारतीय अर्थव्यवस्था के लिए एक प्रमुख रिस्क फैक्टर बना हुआ है।
+- **Gold:** सोना (Gold) अपने 3-हफ्ते के निचले स्तर के करीब कारोबार कर रहा है। निवेशक अमेरिका के आगामी इन्फ्लेशन डेटा (US Inflation Data) का इंतजार कर रहे हैं ताकि फेडरल रिजर्व (Fed) के ब्याज दरों पर रुख का सही अनुमान लगाया जा सके। World Gold Council (WGC) के 2027 आउटलुक के अनुसार, सोना या तो रेंजबाउंड रहेगा या फिर इसमें 20% तक का उछाल आ सकता है।
+
+---
+
+## [SECTION 9: FII / DII DISCUSSION]
+
+**(Screen showing FPI investment flow graphics and institutional trend charts)**
+
+**Host:** दोस्तों, जब हम भारतीय बाजार का विश्लेषण करते हैं, तो institutional निवेशकों यानी FIIs और DIIs की गतिविधियों को समझना बहुत जरूरी होता है।
+
+**पारदर्शिता संबंधी स्पष्टीकरण (Factual Clarification):**  
+सबसे पहले हम आपको स्पष्ट कर दें कि आज 22 दिसंबर 2026 के दैनिक FII (Foreign Institutional Investors) और DII (Domestic Institutional Investors) के सटीक नेट कैश बाय/सेल के आंकड़े आज की उपलब्ध रिपोर्ट में शामिल नहीं हैं।
+
+**उपलब्ध संस्थागत रुझान (Institutional Trends):**  
+इसके बावजूद, FPIs के हालिया रुझानों से जुड़े महत्वपूर्ण आंकड़े आज जारी हुए हैं:
+- **फाइनेंशियल सेक्टर्स में भारी खरीदारी:** FPIs ने नवंबर 2026 से लेकर अब तक भारतीय फाइनेंशियल सर्विसेज शेयरों में **₹1.06 लाख करोड़ (₹1.06 lakh crore)** का शुद्ध निवेश किया है। यह डेटा दर्शाता है कि विदेशी संस्थागत निवेशकों का भरोसा भारत के बैंकिंग और वित्तीय क्षेत्र पर मजबूती से बना हुआ है।
+- **GQG Partners Update:** राजीव जैन की प्रसिद्ध निवेश फर्म **GQG Partners** को इस समय एक कड़ी परीक्षा का सामना करना पड़ रहा है, क्योंकि हाल के दिनों में उनके फंड्स से $41 बिलियन का आउटफ्लो (Exodus) देखने को मिला है।
+- **SEBI का FPI Ease-of-Doing-Business कदम:** जैसा कि हमने पहले बताया, SEBI द्वारा FPIs के अतिरिक्त प्रकटीकरण नियमों को हटाने से संस्थागत प्रवाह (Institutional Inflows) को भविष्य में और बल मिल सकता है।
+
+---
+
+## [SECTION 10: CORPORATE DEVELOPMENTS]
+
+**(Screen displaying company news cards: SpiceJet, Wow! Momo, JSW Group, OYO)**
+
+**Host:** आइए अब कॉर्पोरेट जगत के कुछ अन्य बेहद महत्वपूर्ण डेवलपमेंट और बिजनेस खबरों पर नजर डालते हैं।
+
+### 1. SpiceJet का गहराता संकट (Deepening Crisis)
+बजट एयरलाइन SpiceJet के लिए मुश्किलें कम होने का नाम नहीं ले रही हैं:
+- **DGCA से गुहार:** SpiceJet के पायलट्स की एसोसिएशन ने एविएशन रेगुलेटर DGCA को पत्र लिखकर मांग की है कि जब तक एयरलाइन कर्मचारियों के बकाए (Staff Dues) का भुगतान नहीं कर देती, तब तक उसकी उड़ानों के संचालन (Operations) पर रोक लगा दी जाए।
+- **Lessors की कार्रवाई:** एयरलाइन के लीजदाताओं (Lessors) ने 6 ग्राउंडेड बोइंग 737 (Boeing 737) विमानों का रजिस्ट्रेशन रद्द (Deregistration) करने की मांग की है।
+- **SEBI Probe:** SEBI चेयरमैन तुहिन कांत पांडे ने पुष्टि की है कि SEBI स्पाइसजेट के ऑडिटर के अचानक दिए गए इस्तीफे की प्राथमिक जांच (Probe) कर रहा है।
+
+### 2. Wow! Momo का बर्गर मार्केट में धमाका
+प्रसिद्ध क्विक-सर्विस रेस्टोरेंट (QSR) ब्रांड **Wow! Momo** ने बर्गर सेगमेंट में कदम रख दिया है। कंपनी ने **'Drip Burger'** ब्रांड लॉन्च किया है और McDonald's तथा Burger King जैसी दिग्गज वैश्विक कंपनियों को टक्कर देने के लिए ₹50 करोड़ के शुरुआती निवेश की योजना बनाई है।
+
+### 3. JSW Group का सिंगूर में EV प्लान
+पश्चिम बंगाल के सिंगूर (Singur) में पहिया एक बार फिर घूम गया है। JSW Group वहां अपने नए इलेक्ट्रिक व्हीकल (EV) प्लांट और प्रोजेक्ट्स लगाने की योजना बना रहा है, जिससे उस क्षेत्र में औद्योगिक गतिविधियों को नया जीवन मिलने की उम्मीद है।
+
+### 4. OYO के रितेश अग्रवाल की प्रेरणादायक कहानी
+IPO की सफलता के बाद, OYO के संस्थापक रितेश अग्रवाल ने अपनी यात्रा साझा की कि कैसे 19 साल की उम्र में सिम कार्ड बेचने और होटल के कमरे साफ करने से लेकर उन्होंने आज देश की सबसे बड़ी हॉस्पिटैलिटी कंपनियों में से एक खड़ी की।
+
+---
+
+## [SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION]
+
+**(Screen showing Key Catalysts Checklist for 23 December 2026)**
+
+**Host:** कल यानी बुधवार, 23 दिसंबर 2026 के ट्रेडिंग सेशन में उतरने से पहले, वे कौन से मुख्य कारक हैं जिन पर हर ट्रेडर और इन्वेस्टर को नजर रखनी चाहिए? आइए देखते हैं:
+
+1. **US Inflation Data &amp; Fed Rate Clues:**  
+   अमेरिका के महंगाई के आंकड़े आने वाले हैं। यह डेटा तय करेगा कि US Fed ब्याज दरों में कटौती को लेकर क्या रुख अपनाता है। अगर आंकड़े अनुमान से खराब आते हैं, तो टेक शेयरों पर दबाव और बढ़ सकता है।
+
+2. **रुपये की चाल (INR @ 92.79):**  
+   रुपया लगातार गिर रहा है। क्या यह 93 का स्तर छुएगा या यहां से रिकवरी दिखाएगा? USD-INR की चाल पर बैंकिंग और IT शेयरों की त्वरित प्रतिक्रिया होगी।
+
+3. **क्रूड ऑयल (Brent Crude Spikes):**  
+   मिडिल ईस्ट के घटनाक्रमों के बाद कच्चे तेल की कीमतों पर नजर रखें। यदि क्रूड में और तेजी आती है, तो पेंट, टायर, और ऑयल मार्केटिंग कंपनियों (OMCs) पर नकारात्मक प्रभाव पड़ सकता है।
+
+4. **US Tech Market Rebound or Contagion:**  
+   आज रात अमेरिकी बाजारों में Nvidia, AMD और Alphabet कैसा प्रदर्शन करते हैं, इसका सीधा असर कल सुबह एशियाई बाजारों और Nifty IT पर पड़ेगा।
+
+---
+
+## [SECTION 12: WHAT INVESTORS SHOULD MONITOR]
+
+**(Screen showing 2027 Stock Picks, Calendar, and Technical Levels)**
+
+**Host:** एक समझदार इन्वेस्टर के रूप में, आपको केवल आज के उतार-चढ़ाव को नहीं, बल्कि मीडियम से लॉन्ग-टर्म के अवसरों को भी ट्रैक करना चाहिए।
+
+### 1. 2027 के लिए टॉप ब्रोकरेज की स्टॉक पिक्स (Top Stock Picks for 2027)
+साल का अंत करीब है और वैश्विक ब्रोकरेज हाउसों ने 2027 के लिए अपने पसंदीदा शेयरों की सूची जारी कर दी है:
+- **Religare’s 2027 Portfolio:** रेलिगेयर ने अपने 2027 के पोर्टफोलियो में 10 शेयर चुने हैं जिनमें **M&amp;M (Mahindra &amp; Mahindra), HAL, और PNB (Punjab National Bank)** प्रमुख हैं, जिनमें 31% तक की तेजी की संभावना जताई गई है।
+- **Jefferies Top Picks:** दिग्गज ब्रोकरेज जेफरीज ने 2027 के लिए **HDFC Bank और Groww** को अपने टॉप 10 स्टॉक्स में जगह दी है।
+- **Top Dividend Stocks:** वैश्विक स्तर पर उच्च डिविडेंड यील्ड के लिए Coca-Cola और Realty Income जैसे स्टॉक्स विश्लेषकों की पसंद बने हुए हैं।
+
+### 2. HCL Tech Q3 Earnings Schedule
+IT सेक्टर की प्रमुख कंपनी HCL Tech के तीसरी तिमाही (Q3) के वित्तीय नतीजे और डिविडेंड की घोषणा की तारीखें नजदीक आ रही हैं। इस पर नजर रखना बेहद जरूरी है।
+
+### 3. Stock Market Trading Holidays 2027
+BSE और NSE ने वर्ष 2027 के लिए ट्रेडिंग छुट्टियों का कैलेंडर (Trading Holiday Calendar 2027) जारी कर दिया है। 2027 में शेयर बाजार **10 कार्यदिवसों (Weekdays)** पर बंद रहेंगे, जिसमें गणतंत्र दिवस से लेकर दिवाली तक की छुट्टियां शामिल हैं।
+
+---
+
+## [SECTION 13: EDUCATIONAL MARKET LESSON]
+
+**(Screen showing Candlestick Chart Educational Diagrams: Doji, VWAP, 200-DMA, White Marubozu)**
+
+**Host:** चलिए अब आते हैं हमारे पसंदीदा सेगमेंट—**'Educational Market Lesson'** पर। हमारा उद्देश्य सिर्फ आपको खबरें देना नहीं, बल्कि आपको एक बेहतर और आत्मनिर्भर ट्रेडर बनाना है।
+
+आज के बाजार के आंकड़ों में कई दिलचस्प टेक्निकल पैटर्न्स देखने को मिले हैं। आइए उन्हें सरल हिंदी में समझते हैं:
+
+### 1. Doji Candlestick Pattern (डोजी पैटर्न क्या है?)
+आज हमने देखा कि **Bank Nifty** ने डेली चार्ट पर एक **Doji** पैटर्न बनाया है। 
+- **अर्थ:** Doji तब बनता है जब किसी स्टॉक या इंडेक्स का ओपनिंग प्राइस और क्लोजिंग प्राइस लगभग एक समान होता है। यह दर्शाता है कि दिन भर बुल्स और बियर्स के बीच कड़ी फाइट हुई, लेकिन अंत में कोई नहीं जीता। यह बाजार में **Indecision (असमंजस)** का संकेत देता है और अक्सर किसी बड़े ट्रेंड रिवर्सल का अग्रदूत होता है।
+
+### 2. VWAP (Volume Weighted Average Price)
+आज की रिपोर्ट में:
+- **BSE** उन 6 शेयरों में शामिल था जो अपने **VWAP के ऊपर (Above VWAP)** बंद हुए, जो इंट्राडे मजबूती को दर्शाता है।
+- **Bank of India** उन शेयरों में था जो **VWAP के नीचे (Below VWAP)** बंद हुए, जो इंट्राडे कमजोरी का संकेत है।
+- **टिप:** यदि आप इंट्राडे ट्रेडिंग करते हैं, तो हमेशा VWAP के ऊपर बाइंग और VWAP के नीचे सेलिंग अपॉर्चुनिटी तलाशें।
+
+### 3. White Marubozu Pattern &amp; 200-DMA
+- **Groww** के शेयर ने चार्ट पर **'White Marubozu'** पैटर्न दिखाया है। यह एक बेहद बुलिश कैंडल होती है, जिसमें लगभग कोई शैडो (Wick) नहीं होती, जिसका मतलब है कि खरीदार शुरुआत से अंत तक पूरी तरह नियंत्रण में थे।
+- आज 4 शेयरों ने अपने **200-DMA (200-Day Moving Average)** के ऊपर ब्रेकआउट (Positive Breakout) दिया, जबकि 4 शेयरों ने 200-DMA के नीचे नेगेटिव ब्रेकआउट दिया। 200-DMA लॉन्ग-टर्म ट्रेंड को पहचानने का सबसे विश्वसनीय तरीका है।
+
+### 4. Gen Z और मार्केट डेमोग्राफिक्स
+आज जारी आंकड़ों के अनुसार, शेयर बाजार में आने वाले **10 नए निवेशकों में से लगभग 6 निवेशक 30 वर्ष से कम उम्र (Under 30)** के हैं। Gen Z का भारतीय शेयर बाजार में यह प्रवेश दिखाता है कि भारत में फाइनेंशियल लिटरेसी और इक्विटी कल्चर कितनी तेजी से बदल रहा है!
+
+---
+
+## [SECTION 14: CONCLUSION]
+
+**(Host back on main camera, speaking in a warm, summarizing tone)**
+
+**Host:** तो दोस्तों, यह था आज यानी 22 दिसंबर 2026 के भारतीय और वैश्विक शेयर बाजार का पूरा लेखा-जोखा!
+
+आज हमने देखा कि कैसे Nifty और Sensex दबाव में रहे, लेकिन Vedanta Aluminium के ₹3,400 करोड़ बायबैक और SEBI के SME IPO नियमों के ऐतिहासिक बदलावों ने बाजार में नई चर्चाएं छेड़ दी हैं। वहीं US Chip Exposing Curbs के कारण टेक सेक्टर में सतर्कता बरतने की जरूरत है।
+
+साल का अंत करीब है, इसलिए बाजार में वॉल्यूम थोड़ा कम हो सकता है और वोलेटिलिटी (उतार-चढ़ाव) बढ़ सकती है। ऐसे समय में रिस्क मैनेजमेंट और प्रॉपर स्टॉप-लॉस के साथ ही ट्रेड करें।
+
+अगर आपको आज का यह इन-डेप्थ एनालिसिस पसंद आया हो, तो इस वीडियो को **Like** जरूर करें और अपने ट्रेडर दोस्तों के साथ **Share** करें। अगर आप चैनल पर नए हैं, तो **Subscribe** करना न भूलें और बेल आइकॉन (Bell Icon) को दबाएं ताकि आप बाजार का कोई भी अपडेट मिस न करें।
+
+आपके क्या विचार हैं—क्या Nifty कल 25,600 के लेवल को पार कर पाएगा? अपनी राय हमें **Comments** में जरूर बताएं!
+
+---
+
+## [SECTION 15: FINANCIAL DISCLAIMER]
+
+**(Screen shows written legal disclaimer while Host speaks the final lines)**
+
+**Host:** अंतिम और सबसे महत्वपूर्ण बात—
+
+&quot;यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए बनाया गया है और इसे किसी भी प्रकार की वित्तीय या निवेश सलाह (Financial Advice) नहीं माना जाना चाहिए। शेयर बाजार में निवेश जोखिमों के अधीन है। कोई भी निवेश निर्णय लेने से पहले अपना स्वयं का शोध (Research) करें या अपने पंजीकृत वित्तीय सलाहकार (Qualified Financial Advisor) से परामर्श अवश्य लें।&quot;
+
+बहुत-बहुत धन्यवाद! जय हिंद, मिलते हैं अगले वीडियो में!
+
+---
+
+# YOUTUBE METADATA &amp; ADDITIONAL REQUIREMENTS
+
+### SEO TITLE:
+Share Market Fall Today! Nifty Below 25470 | Vedanta Buyback ₹3400 Cr | SpiceJet Crisis | Market News 22 Dec 2026
+
+### THUMBNAIL TEXT:
+- बाजार में बड़ी गिरावट! 📉
+- Nifty 25,465 | Sensex Down!
+- Vedanta ₹3,400 Cr Buyback! 🚀
+- SpiceJet DGCA Crisis &amp; SEBI Action!
+
+### VIDEO DESCRIPTION:
+Indian Stock Market Daily Analysis | 22 December 2026
+
+In today's video, we cover a comprehensive analysis of the Indian Stock Market for December 22, 2026. Get in-depth technical analysis for Nifty 50 and Sensex, along with major corporate updates including Vedanta Aluminium's ₹3,400 Crore buyback plan, SEBI's new SME IPO rules, and the US Chip export curbs impacting AI stocks globally.
+
+Key Highlights Covered:
+- Nifty 50 Closes at 25,465.20 &amp; Sensex at 82,756.25
+- Rupee Slips to 5-Session Low at 92.79 vs USD
+- Vedanta Aluminium Announces ₹3,400 Cr Buyback at ₹425/Share
+- SEBI Resets SME IPO Rules (₹1 Lakh Min Bid) &amp; Scraps FPI Disclosure Norms
+- US Market Fall: Nasdaq Down 1.4%, Nvidia &amp; AMD Drop on AI Chip Curbs
+- SpiceJet Crisis Deepens: DGCA Operational Ban Push &amp; SEBI Auditor Probe
+- Top Stock Picks for 2027 by Religare &amp; Jefferies
+- Technical Market Lesson: Doji Pattern, VWAP, and White Marubozu
+
+#StockMarket #Nifty50 #Sensex #VedantaBuyback #SpiceJet #SEBIRules #USMarkets #IndianStockMarket #MarketUpdate #ShareMarketNews
+
+---
+
+### HASHTAGS:
+#StockMarketIndia #NiftyAnalysis #SensexToday #Vedanta #SpiceJetNews #SEBI #IPOAlert #USMarket #TradingStrategy #FinanceNews
+
+---
+
+### PINNED COMMENT:
+📌 **आज की मुख्य चर्चा:**  
+क्या आप Vedanta Aluminium के बायबैक (₹425/share, Record Date: 29 Dec) में भाग ले रहे हैं? और क्या आपको लगता है कि Nifty कल 25,600 के रेजिस्टेंस को तोड़ पाएगा? अपनी राय और सवाल नीचे कमेंट्स में शेयर करें! 👇
+
+*डिस्क्लेमर: यह वीडियो केवल एजुकेशनल परपज के लिए है। निवेश से पहले अपने फाइनेंशियल एडवाइजर से सलाह लें।*
+
+---
+
+### CHAPTER TIMESTAMPS:
+- `00:00` - Opening Hook &amp; Headlines
+- `01:45` - Today's Indian Market Overview
+- `03:30` - Nifty 50 Technical Analysis &amp; Levels
+- `05:15` - Sensex Performance &amp; Top Draggers
+- `06:50` - Big News: Vedanta Buyback &amp; SEBI Rule Changes
+- `09:10` - Sector Analysis: IT, Aviation, Defence &amp; Banking
+- `11:30` - Major Stocks in Focus (Angel One, Quick Heal, Adani Ent.)
+- `13:45` - Global Market Impact &amp; US AI Chip Selloff
+- `15:10` - Institutional Flow (FPIs Inflows in Financials)
+- `16:20` - Corporate Updates: SpiceJet Crisis &amp; Wow! Momo
+- `17:40` - Key Factors for Tomorrow's Trading Session
+- `18:50` - Top 2027 Stock Picks &amp; Holiday Calendar
+- `20:10` - Educational Lesson: Doji, VWAP &amp; Marubozu
+- `21:40` - Conclusion &amp; Disclaimer
+
+---
+
+### DISCLAIMER (EXACT MANDATED TEXT):
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
