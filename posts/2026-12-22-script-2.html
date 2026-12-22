@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 22 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">22 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25465.19921875</dd></div>
+        <div><dt>Sensex</dt><dd>82756.25</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**🎥 YouTube Video Script – “दैनिक भारतीय शेयर बाजार अपडेट | 22 Dec 2026 | Nifty 25,465 • Sensex 82,756”**  
+*(≈ 3 200 शब्द – 18‑20 मिनट)*  
+
+---
+
+## 1️⃣ Opening Hook (0:00‑0:45)
+
+&gt; **[उत्साहित आवाज]**  
+&gt; “नमस्ते दोस्तों! मैं हूँ [आपका नाम] और आपका स्वागत है हमारे ‘डेली मार्केट ब्रिफ़’ में। आज 22 दिसंबर, 2026 है – साल के अंत की तैयारी, और बाजार में कई हॉट टॉपिक चल रहे हैं: Acko का IPO, IT‑स्टॉक्स का धक्का, रूपी की गिरावट, और ग्लोबल इकोनॉमी में अलर्ट! अगर आप चाहते हैं कि आपका पोर्टफ़ोलियो इस साल के आख़िरी महीने में भी मजबूत रहे, तो इस वीडियो को अंत तक ज़रूर देखें। चलिए, शुरू करते हैं आज का मार्केट ओवरव्यू!”  
+
+---
+
+## 2️⃣ आज का Indian Stock Market Overview (0:45‑2:30)
+
+- **Nifty 50** आज **25,465.20** पर क्लोज़ हुआ, जो पिछले ट्रेडिंग सत्र से थोड़ा नीचे है।  
+- **Sensex** **82,756.25** पर बंद हुआ, लगभग **446 पॉइंट** नीचे, क्योंकि कैश‑अस्सेट‑सेल (CAS) की वजह से मार्केट में बेच‑बिक्री का माहौल बना।  
+- दोनों इंडेक्स 25,000‑26,100 के रेंज में फँसे हुए हैं (जैसा कि 19 Dec 2026 की रिपोर्ट में बताया गया)। इस रेंज को “कंसॉलिडेशन ज़ोन” कहा जाता है – यहाँ छोटे‑छोटे ब्रेकआउट ही बड़े मूवमेंट को ट्रिगर कर सकते हैं।  
+
+**मुख्य तकनीकी संकेत**  
+- Nifty ने 25,450 के सपोर्ट को थोड़ा टेस्ट किया, पर नीचे नहीं गया।  
+- Sensex ने 82,600 के लेवल को चैलेंज किया, पर 82,500 के नीचे नहीं गिरा।  
+
+**आज का ट्रेडिंग वॉल्यूम** – डेटा उपलब्ध नहीं है, इसलिए हम इस पर टिप्पणी नहीं कर सकते।  
+
+---
+
+## 3️⃣ Nifty 50 Detailed Analysis (2:30‑5:00)
+
+1. **इंडेक्स की संरचना** – आज Nifty में **Financials** (HDFC Bank, SBI Life), **Consumer Staples** (Asian Paints), और **Metals** (Bharat Coking Coal) ने भारी दबाव झेला।  
+2. **टॉप ड्रॉवर्स** –  
+   - **SBI Life** और **Asian Paints** दोनों लगभग **2 %** गिरे, जैसा कि 07:01 am की “Sensex Today” हेडलाइन में बताया गया।  
+   - **IT सेक्टर** ने Nifty में **7.5 %** की गिरावट दर्ज की (9:58 am की “IT stocks mayhem!” रिपोर्ट)।  
+3. **टॉप गेनर्स** –  
+   - **Titagarh Rail Systems** RSI ट्रेंडिंग अप, यानी मोमेंटम में सुधार।  
+   - **Bank of India** VWAP के नीचे क्लोज़ हुआ, लेकिन यह एक अल्पकालिक तकनीकी ब्रीक है।  
+
+**तकनीकी लेवल** – 200‑DMA अभी भी 25,200 के आसपास है; यदि Nifty इस लेवल को नीचे तोड़ेगा, तो अगले सपोर्ट 24,800 पर देखना पड़ेगा।  
+
+---
+
+## 4️⃣ Sensex Detailed Analysis (5:00‑7:30)
+
+1. **सेक्टरल ब्रेकडाउन** –  
+   - **Financials**: HDFC Bank ने 17 % की रिटर्न की उम्मीदों के बावजूद 1‑2 % गिरावट दिखायी।  
+   - **Energy &amp; Utilities**: GAIL vs PETRONET की तुलना में दोनों स्टॉक्स में हल्की गिरावट, क्योंकि “GAIL vs PETRONet” (16:03 am) में बताया गया कि LNG सेक्टर में सावधानी बरती जा रही है।  
+2. **टॉप ड्रॉवर्स** –  
+   - **Adani Enterprises** ने 3 महीने में **24 %** गिरावट देखी (15:50 am)।  
+   - **South Indian Bank** ने 5 % की गिरावट दर्ज की (14:20 am)।  
+3. **टॉप गेनर्स** –  
+   - **SAIL**, **YES Bank**, **BHEL**, **REC** – “Santa Rally 2026” (15:08 am) के अनुसार, इन स्टॉक्स में 90 % संभावना है कि वे सकारात्मक रिटर्न देंगे।  
+
+**तकनीकी संकेत** – Sensex ने 82,500 के स्तर को मजबूत समर्थन के रूप में बनाए रखा है। यदि 82,200 के नीचे गिरा, तो अगले बड़े सपोर्ट 81,800 पर देखना होगा।  
+
+---
+
+## 5️⃣ आज की सबसे महत्वपूर्ण मार्केट न्यूज़ (7:30‑12:00)
+
+| # | हेडलाइन | मुख्य बिंदु |
+|---|----------|------------|
+| 1 | **Acko IPO** – “Acko is bringing its IPO to D‑Street” (14:21) | Amazon‑बैक्ड इंश्योरर $135 M की फंडिंग, 5‑की‑नॉज़: प्राइस बैंड, उपयोगिता, डीलरशिप, वैल्यूएशन, और IPO टाइमलाइन। |
+| 2 | **Religare picks HAL** (13:28) | HAL को 2027 पोर्टफोलियो में टॉप‑10 में चुना गया – डिफेन्स सेक्टर में रुचि बढ़ रही है। |
+| 3 | **India Bonds** – “Supply fears trigger sell‑off” (12:05) | बॉन्ड मार्केट में सप्लाई फियर के कारण फॉल, लेकिन अब फंड्स ने फिर से फूट पकड़ ली। |
+| 4 | **Alphabet Gemini Helium AI** (11:53) | गूगल का नया AI मॉडल “Gemini Helium” टेक‑सेक्टर को रिवाइंड कर रहा है, लेकिन अभी तक भारतीय स्टॉक्स पर सीधा असर नहीं। |
+| 5 | **Rupee falls to 92.54** (10:03) | डॉलर के मुकाबले 14 पैसे गिरावट, US डॉलर की मजबूती के कारण। |
+| 6 | **IT stocks mayhem** (09:51) | Infosys, Wipro, LTM सहित कई IT‑जायंट्स ने 31 % तक गिरावट दर्ज की – कारण: ग्लोबल सिलिकॉन वैली में Nvidia‑क्राइसिस और US टेक‑सेक्टर की सॉफ्टनिंग। |
+| 7 | **Titagarh Rail RSI Up** (09:25) | RSI ट्रेंडिंग अप, संभावित बाय‑सिग्नल। |
+| 8 | **Bank of India VWAP** (08:58) | VWAP के नीचे क्लोज़, अल्पकालिक बियरिश सिग्नल। |
+| 9 | **Negative Breakout – 4 stocks below 200‑DMA** (08:41) | तकनीकी रूप से कमजोर, डिवेस्टमेंट के संकेत। |
+|10 | **Gold near 3‑week low** (07:50) | US इन्फ्लेशन डेटा की प्रतीक्षा में, गोल्ड की कीमतें गिर रही हैं। |
+|…|…|…|
+
+**सारांश** – आज का मार्केट कई “ट्रिगर” इवेंट्स से प्रभावित है: Acko IPO, IT‑सेक्टर की गिरावट, रूपी की कमजोरी, और ग्लोबल इन्फ्लेशन डेटा। इन सभी को समझना जरूरी है ताकि आप अगले ट्रेडिंग सत्र में सही निर्णय ले सकें।  
+
+---
+
+## 6️⃣ सेक्टर‑वाइज़ चर्चा (12:00‑15:30)
+
+### a) **इंश्योरेंस / फिनटेक**  
+- **Acko** का IPO – $135 M की फंडिंग, Amazon की बैकिंग, और “Expense limit breach” (12:27 am) के कारण IRDAI एक्सेम्प्शन की संभावना।  
+- **Religare** ने HAL को चुना – डिफेन्स‑इन्श्योरेंस में संभावित बंडलिंग अवसर।  
+
+### b) **डिफेन्स &amp; एयरोस्पेस**  
+- **HAL** (हिंदुस्तान एयरोनॉटिक्स) को Religare ने पोर्टफोलियो में रखा, और **Tejas** इंडक्शन क्लियरेंस ने डिलीवरी को तेज़ किया (12:34 am)।  
+- **Azad Engineering vs MTAR Tech vs PTC Industries vs Raymond** – डिफेन्स स्टॉक्स में कौन सा बेहतर? (14:46 am) – विश्लेषकों के अनुसार, **Azad Engineering** को सबसे अधिक upside दिख रहा है।  
+
+### c) **बॉन्ड्स &amp; फिक्स्ड इनकम**  
+- “India bonds find footing after supply fears trigger sell‑off” (12:05 am) – फंड्स ने अब 5‑% के करीब यील्ड पर भरोसा दिखाया।  
+- “Bond traders look beyond holidays and expect testing January” (08:14 am) – जनवरी में रेंज‑टेस्ट की उम्मीद।  
+
+### d) **टेक / IT**  
+- **IT‑सेक्टर** में 7.5 % की गिरावट (09:58 am) – कारण: **Nvidia** की समस्याएँ (07:57 am) और US‑टेक स्टॉक्स में रैली का धीमा होना।  
+- **Alphabet** का Gemini Helium AI – अल्पकालिक में भारतीय IT कंपनियों पर सीधा असर नहीं, पर AI‑ड्रिवन स्टॉक्स में निवेशकों को सतर्क रहना चाहिए।  
+
+### e) **मेटल्स &amp; स्टील**  
+- **Bharat Coking Coal** ने 14 % रिवाइवल दिखाया (12:39 am) – रिकॉर्ड लो के बाद, 6‑दिन की गिरावट को तोड़ते हुए।  
+- **Shyam Metalics** ने ₹1,800 क्रोड़ के निवेश की घोषणा की (12:03 am) – पाइप और कोल्ड‑रोलिंग में विस्तार।  
+
+### f) **बैंकिंग &amp; वित्तीय सेवाएँ**  
+- **Bank of India** VWAP के नीचे, **City Union Bank** ने बड़े फॉल के बाद रिवाइवल दिखाया (10:55 am)।  
+- **FPIs** ने Financial Services में ₹1.06 लाख करोड़ की खरीदारी की (14:00 am) – यह प्रवाह अगले सत्र में जारी रह सकता है।  
+
+### g) **रियल एस्टेट &amp; इंफ्रास्ट्रक्चर**  
+- **Japan’s Marubeni &amp; Mt K Kapital** ने $450 M का India रियल एस्टेट फंड लॉन्च किया (10:28 am) – विदेशी पूँजी का भारतीय रियल एस्टेट में प्रवेश।  
+
+---
+
+## 7️⃣ आज के न्यूज़ में उल्लेखित प्रमुख कंपनियाँ (15:30‑18:00)
+
+| कंपनी | मुख्य समाचार | संभावित इम्पैक्ट |
+|-------|--------------|-----------------|
+| **Acko** | IPO, $135 M फंडिंग, IRDAI एक्सेम्प्शन | नई इन्श्योरटेक लीडर, अल्प‑मध्यम अवधि में वोलैटिलिटी |
+| **HAL** | Religare पोर्टफोलियो, Tejas क्लियरेंस | डिफेन्स सेक्टर में बाय‑सिग्नल |
+| **GAIL** | LNG सेक्टर में सावधानी (GAIL vs PETRONET) | तेल‑गैस स्टॉक्स में दबाव |
+| **Adani Enterprises** | 3 महीने में 24 % गिरावट | हाई‑वोलैटिलिटी, डिवेस्टमेंट की संभावना |
+| **Titagarh Rail** | RSI Up | शॉर्ट‑टर्म बाय‑सिग्नल |
+| **Bank of India** | VWAP नीचे | अल्पकालिक बियरिश |
+| **South Indian Bank** | 5 % गिरावट | संभावित बॉटम‑फाइंडिंग |
+| **Bharat Coking Coal** | 14 % रिवाइवल | मेटल्स में रिवाइवल सिग्नल |
+| **Shyam Metalics** | ₹1,800 क्रोड़ निवेश | स्टील सेक्टर में कैपेक्स बूस्ट |
+| **Alphabet (Google)** | Gemini Helium AI | टेक इनोवेशन, पर भारतीय स्टॉक्स पर अप्रत्यक्ष असर |
+| **Nvidia** | बोर्ड अकाउंटेबिलिटी पुश (07:57 am) | ग्लोबल टेक सेंटिमेंट पर असर |
+
+---
+
+## 8️⃣ ग्लोबल मार्केट इम्पैक्ट (18:00‑20:00)
+
+1. **US Dollar** – आज 92.54 ₹ पर गिरा, लेकिन पिछले दिन 92.42 ₹ पर क्लोज़ (21 Dec) था। डॉलर की मजबूती का कारण: US में इन्फ्लेशन डेटा की प्रतीक्षा (07:47 am) और Fed की “preferred inflation gauge” पर फोकस (06:53 am)।  
+2. **Gold &amp; Silver** – Gold ने 3‑वीक लो पर पहुँच गया (07:50 am) जबकि US इन्फ्लेशन डेटा के बाद फिर से रिवाइवल की उम्मीद है (07:31 am)।  
+3. **Alphabet &amp; Meta** – US स्टॉक्स में रैली (18:03 am) – भारतीय टेक सेक्टर में निवेशकों को विदेशी टेक रैली से सीख लेनी चाहिए, पर साथ ही Nvidia‑क्राइसिस से सतर्क रहना चाहिए।  
+4. **Oil Prices** – मध्य‑पूर्व में सप्लाई वॉरीज़ के कारण तेल की कीमतें बढ़ी (07:35 am), जिससे भारत में तेल‑आधारित स्टॉक्स (जैसे रिफायनिंग) पर दबाव बढ़ा।  
+
+**निष्कर्ष** – ग्लोबल इकोनॉमी की दिशा सीधे भारतीय मार्केट को प्रभावित कर रही है, विशेषकर डॉलर‑रुपिया, कमोडिटी (गोल्ड/ऑइल), और टेक‑सेक्टर में।  
+
+---
+
+## 9️⃣ FII / DII इनफ़्लो‑आउट (20:00‑21:00)
+
+- **डेटा उपलब्ध नहीं** – आज के समाचार में FII या DII के ख़ास इनफ़्लो/आउटफ़्लो का उल्लेख नहीं है।  
+- **संदेश** – जब भी FII/DII डेटा उपलब्ध हो, वह इंडेक्स के मूवमेंट को समझने में मदद करता है। आप NSE/ BSE की आधिकारिक वेबसाइट या Bloomberg/ Reuters से रियल‑टाइम डेटा देख सकते हैं।  
+
+---
+
+## 🔟 कॉर्पोरेट डेवलपमेंट्स (21:00‑23:30)
+
+| कंपनी | विकास | संभावित प्रभाव |
+|-------|-------|----------------|
+| **Acko** | IPO, $135 M फंडिंग, Expense limit breach (12:27 am) | फंडिंग से प्रोडक्ट विस्तार, लेकिन वैल्यूएशन पर सावधानी |
+| **HAL** | Tejas इंडक्शन क्लियरेंस (12:34 am) | डिफेन्स डिलिवरी में सुधार, स्टॉक में बाय‑सिग्नल |
+| **GAIL** | LNG सेक्टर में सतर्कता (16:03 am) | LNG प्राइसिंग में अस्थिरता, स्टॉक में बियरिश |
+| **Adani Enterprises** | 24 % गिरावट (15:50 am) | हाई‑वोलैटिलिटी, संभावित डिवेस्टमेंट |
+| **SAIL, YES Bank, BHEL, REC** | “Santa Rally 2026” (15:08 am) | साल‑अंत में पॉज़िटिव रिटर्न की संभावना |
+| **Kross** | 19 % रैली (14:02 am) | हाई‑वॉल्यूम ट्रेडिंग, अल्प‑कालिक बाय‑सिग्नल |
+| **Capri Global Capital** | 15 % गिरावट, QIP फंडरेज़िंग (12:23 am) | फंडरेज़िंग के बाद शेयर प्राइस में अस्थिरता |
+| **SpiceJet** | दो चुनौतियाँ – ऑपरेशनल और लीज़र इश्यू (13:20 am, 13:12 am) | एरियल सेक्टर में जोखिम, स्टॉक में बियरिश |
+| **Microsoft Voluntary Exit Offer** | 12:24 am | टेक‑सेक्टर में HR‑पॉलिसी अपडेट, लेकिन शेयर पर कोई बड़ा असर नहीं |
+
+---
+
+## 1️⃣1️⃣ अगले ट्रेडिंग सत्र के लिए महत्वपूर्ण फ़ैक्टर्स (23:30‑25:30)
+
+1. **आगामी IPOs** – इस हफ़्ते 6 IPOs मिलकर **₹4,089 crore** जुटाने वाले हैं (21 Dec)। Acko के साथ, यह फंड‑रैज़िंग माह का प्रमुख ड्राइवर रहेगा।  
+2. **रुकी हुई छुट्टियों का कैलेंडर** – 2027 के लिए **Republic Day, Holi, Independence Day, Diwali** आदि बंद रहेंगे (15:04 am)। ट्रेडिंग वॉल्यूम में इन दिनों के आसपास असामान्य उतार‑चढ़ाव हो सकता है।  
+3. **US इन्फ्लेशन डेटा** – आज US में इन्फ्लेशन रीडिंग जारी होने वाली है; अगर डेटा सॉफ्ट रहा, तो डॉलर कमजोर हो सकता है, जिससे रूपी को समर्थन मिलेगा।  
+4. **बॉन्ड मार्केट** – सप्लाई फियर के बाद बॉन्ड यील्ड्स में स्थिरता, लेकिन जनवरी में टेस्टिंग की संभावना (08:14 am)। बॉन्ड‑इंडेक्स की दिशा इक्विटी मार्केट को भी प्रभावित कर सकती है।  
+5. **टेक सेक्टर की अस्थिरता** – Nvidia‑क्राइसिस के बाद IT स्टॉक्स में निरंतर गिरावट, इसलिए इस सेक्टर में एंट्री‑टाइम पर विशेष ध्यान दें।  
+
+---
+
+## 1️⃣2️⃣ निवेशकों को क्या मॉनिटर करना चाहिए? (25:30‑27:30)
+
+- **टेक्निकल लेवल्स** – 200‑DMA, VWAP, और RSI (जैसे Titagarh Rail) पर नज़र रखें।  
+- **फंडामेंटल ट्रिगर्स** – IPO फाइलिंग, डिविडेंड डेट (Bambino, Digital Fibre, Intelligent Supply Chain Trust – 13:29 am), और बॉन्ड यील्ड्स।  
+- **ग्लोबल इवेंट्स** – US फेड की इन्फ्लेशन रिपोर्ट, तेल की कीमतें, और यूरोपीय मार्केट की रैली/ड्रॉप।  
+- **सेक्टर‑स्पेसिफिक समाचार** – डिफेन्स (HAL, Azad Engineering), मेटल्स (Shyam Metalics), और फिनटेक (Acko)।  
+
+---
+
+## 1️⃣3️⃣ आज का शैक्षिक मार्केट लेसन – “VWAP और 200‑DMA का महत्व” (27:30‑30:00)
+
+&gt; **[शिक्षात्मक टोन]**  
+&gt; “दो सबसे महत्वपूर्ण तकनीकी संकेतक हैं – **VWAP (Volume Weighted Average Price)** और **200‑Day Moving Average**।  
+&gt; - **VWAP** बताता है कि दिन भर के ट्रेडिंग वॉल्यूम के हिसाब से औसत कीमत क्या रही। अगर स्टॉक VWAP के ऊपर ट्रेड करता है, तो बाय‑साइड की ताकत मजबूत होती है; नीचे रहने पर बियरिश सिग्नल मिलता है। आज **Bank of India** VWAP के नीचे बंद हुआ, जो अल्प‑कालिक बियरिश संकेत है।  
+&gt; - **200‑DMA** एक लॉन्ग‑टर्म ट्रेंड इंडिकेटर है। जब कीमत 200‑DMA के ऊपर रहती है, तो बुलिश ट्रेंड माना जाता है; नीचे गिरने पर बियरिश ट्रेंड शुरू हो सकता है। Nifty ने अभी 200‑DMA (≈25,200) को टेस्ट किया है, इसलिए इस लेवल को ब्रेक या रिवाइवल के लिए नज़र में रखें।  
+&gt; इन दो संकेतकों को मिलाकर आप बेहतर एंट्री‑एग्जिट पॉइंट्स तय कर सकते हैं, खासकर जब मार्केट रेंज‑बाउंड हो।”
+
+---
+
+## 1️⃣4️⃣ निष्कर्ष (30:00‑31:00)
+
+- आज का मार्केट **रेंज‑बाउंड** है, लेकिन कई “ट्रिगर इवेंट्स” (Acko IPO, IT‑सेक्टर की गिरावट, रूपी की कमजोरी) संभावित ब्रेकआउट की दिशा तय करेंगे।  
+- **सुरक्षा** के लिए तकनीकी लेवल्स (VWAP, 200‑DMA) और फंडामेंटल अपडेट (IPO, डिविडेंड, बॉन्ड यील्ड) पर लगातार नज़र रखें।  
+- **ग्लोबल इकोनॉमी** की खबरें (US इन्फ्लेशन, तेल की कीमतें) भारतीय शेयर बाजार को सीधे प्रभावित करती हैं – इसलिए इन्हें भी नजरअंदाज न करें।  
+
+**अगर आपको यह अपडेट पसंद आया, तो लाइक, शेयर और सब्सक्राइब ज़रूर करें!** अगले वीडियो में हम देखेंगे कि **Acko IPO** के बाद फाइनेंशियल सेक्टर में कौन‑सी नई अवसर उभरते हैं।  
+
+---
+
+## 1️⃣5️⃣ डिस्क्लेमर (31:00‑31:15)
+
+&gt; **[साफ़ आवाज़]**  
+&gt; “**यह वीडियो केवल शैक्षिक और सूचना‑उद्देश्य के लिए है, न कि वित्तीय सलाह।** कृपया अपने स्वयं के रिसर्च करें या किसी योग्य वित्तीय पेशेवर से सलाह लें, इससे पहले कि आप कोई निवेश निर्णय लें।”  
+
+---  
+
+## SEO &amp; सोशल मेटा
+
+**SEO TITLE:**  
+“22 Dec 2026 Daily Stock Market Update – Nifty 25,465 | Sensex 82,756 | Acko IPO, IT Crash, Rupee 92.54”
+
+**THUMBNAIL TEXT:**  
+“Nifty 25,465 | Sensex 82,756 | Acko IPO | IT‑Stocks Crash 📉”
+
+**VIDEO DESCRIPTION:**  
+```
+🔔 आज का मार्केट ब्रिफ़ (22 Dec 2026) – Nifty 25,465.20 | Sensex 82,756.25  
+✅ Acko IPO की 5 मुख्य बातें  
+✅ IT‑सेक्टर में 31% गिरावट के कारण  
+✅ रूपी 92.54 पर, डॉलर के मुकाबले  
+✅ GAIL vs PETRONET, HAL, Adani Enterprises, और कई अन्य स्टॉक्स का विश्लेषण  
+📊 सेक्टर‑वाइज़ चर्चा, ग्लोबल इम्पैक्ट, और अगले ट्रेडिंग सत्र के लिए टॉप फॅक्टर्स  
+
+👉 सब्सक्राइब करें: [Channel Link]  
+👍 लाइक और शेयर करें अगर आपको वीडियो पसंद आया!  
+
+#Nifty #Sensex #AckoIPO #ITStocks #Rupee #IndiaBonds #MarketAnalysis #StockMarketIndia #Investing #FinancialEducation
+```
+
+**HASHTAGS:**  
+`#Nifty #Sensex #AckoIPO #ITStocks #Rupee #IndiaBonds #GlobalMarkets #Investing #StockMarketIndia #FinancialEducation`
+
+**PINNED COMMENT:**  
+```
+💬 आपका क्या विचार है आज के मार्केट पर? कौन सा स्टॉक आपके पोर्टफ़ोलियो में है? नीचे कमेंट करके बताइए और चर्चा में शामिल हों! 👇
+```
+
+**CHAPTER TIMESTAMPS:**  
+```
+0:00  Opening Hook  
+0:45  आज का Market Overview  
+2:30  Nifty 50 Detailed Analysis  
+5:00  Sensex Detailed Analysis  
+7:30  Top Market News (22 Dec 2026)  
+12:00 Sector‑wise Discussion  
+15:30 Important Companies in News  
+18:00 Global Market Impact  
+20:00 FII/DII Update (Data Not Available)  
+21:00 Corporate Developments  
+23:30 Next Session Key Factors  
+25:30 What Investors Should Monitor  
+27:30 Educational Lesson – VWAP &amp; 200‑DMA  
+30:00 Conclusion  
+31:00 Disclaimer
+```
+
+---  
+
+**धन्यवाद!**  
+अगर आप इस तरह के दैनिक मार्केट अपडेट चाहते हैं, तो **बेल आइकन** दबाना न भूलें। मिलते हैं अगले वीडियो में – तब तक के लिए, ट्रेडिंग में सतर्क रहें और हमेशा अपने रिस्क को मैनेज करें! 🚀</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
