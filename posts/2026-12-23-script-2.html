@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 23 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">23 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25526.0</dd></div>
+        <div><dt>Sensex</dt><dd>82815.046875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script: 23 दिसंबर 2026 - भारतीय शेयर बाजार का पूरा विश्लेषण
+
+**Host:** Namaskar dosto, swagat hai aapka humare channel par! Aaj 23 December 2026 hai. Aaj ke iss daily market update video mein hum Indian Stock Market ke har chhote-bade movement, global markets ke signals, SEBI ke bade regulatory decisions, aur sector-specific news ka ek dam accurate aur in-depth analysis karenge.
+
+---
+
+## 1. Opening Hook (ओपनिंग हुक)
+
+**[Visual: Dynamic charts showing Nifty above 25,500, stock ticker, SEBI logo, and EV bus graphics]**
+
+**Host:** Kya aap jante hain ki aaj jahan Nifty 50 ne 25,500 ke upar ki closing di hai aur Sensex mein 134 points ki barhat dekhi gayi, wahan dusri taraf SEBI ne unauthorized investment advisers par ek bada chabuk chalate hue 47.59 crore rupees impound kiye hain?
+
+Itna hi nahi, Delhi government ke 6,130 electric buses ke mega expansion plan ne JBM Auto aur Olectra Greentech jaise EV stocks mein 19% se 20% tak ka zabardast upper circuit lagawa diya! Lekin kya solar energy stocks mein chal rahi 82% tak ki गिरावट ab rukne wali hai? Aur US Inflation data se pehle Rupee 92.95 ke level par kyun phisla?
+
+Aaj ke video mein hum in sabhi sawalon ke jawab khojenge. Hum Nifty aur Sensex ke key technical levels, IT sector mein chal rahi 31% ki bikwali, Vedanta Aluminium ka 3,400 crore rupees ka share buyback, L&amp;T ki nayi mega deal, aur 2027 ke liye market outlook ka poora hisab-kitab samjhenge. Toh video ko bina skip kiye ant tak zaroor dekhiye!
+
+---
+
+## 2. Today's Indian Stock Market Overview (बाजार का विवरण)
+
+**[Visual: Market Summary Graphics - Nifty &amp; Sensex Closing Figures]**
+
+**Host:** Sabse pehle baat karte hain aaj ke overall market performance ki. Wednesday, 23 December 2026 ko Indian equity benchmarks bhot hi cautious lekin positive note par band hue.
+
+Aaj BSE Sensex 134 points ki barhat ke sath **82,815.05** ke level par settle hua. Wahi dusri taraf, NSE Nifty 50 index **25,526.0** ke level par band hone mein kamyab raha.
+
+Market mein aaj overall momentum range-bound raha. Continuous Assessment System (CAS) ke baad Sensex mein ek halki recovery dekhi gayi, jisme Eternal aur Hindustan Unilever (HUL) jaise heavyweights ne 3% tak ki tezi dikhakar market ko support kiya. 
+
+Lekin agar hum poore saal 2026 ke context mein dekhein, toh jahan Sensex aur Nifty overall kareeb 3% down rahe hain, wahi D-Street par lagbhag 10 aise multibagger stocks bhi hain jinhone 2026 mein 430% tak ke mind-boggling returns diye hain. 
+
+Aadhe market mein jahan year-end profit booking dekhi ja rahi hai, wahi select midcap aur sectoral stocks mein zabardast buying frenzy ban rahi hai.
+
+---
+
+## 3. Nifty 50 Analysis (निफ्टी 50 का विश्लेषण)
+
+**[Visual: Technical Chart of Nifty 50 with Support and Resistance Lines]**
+
+**Host:** Ab aaiye Nifty 50 ke technical structure ko bariki se samjhte hain.
+
+Aaj Nifty 25,526.0 par band hua hai, jo ki psychological level 25,500 ke upar hai. Technical analysts aur market experts ke mutabiq, kal yaani Thursday, 24 December 2026 ke trading session mein bulls ki nazar **26,000** ke level par hogi. Lekin dhyan rakhne wali baat ye hai ki 25,650 se 25,700 ka zone ek imortant resistance ki tarah kaam kar sakta hai, jo bulls ka khel bigad bhi sakta hai.
+
+**Technical Momentum Indicators:**
+* **RSI Trending Up:** Voltas aur Titagarh Rail Systems jaise Nifty 500 stocks mein aaj RSI Trending Up signal dekha gaya hai, jo in stocks mein short-term bullishness ka ishara kar raha hai.
+* **VWAP Breakout/Breakdown:** Brainbees Solutions aur Bank of India jaise Nifty 500 stocks aaj apne Volume Weighted Average Price (VWAP) ke niche band hue hain, jo intraday weakness ko darshata hai.
+* **200-DMA Breakdown:** 7 prominent stocks ne aaj apne 200-Day Moving Average (200-DMA) ke niche closing di hai, jo inme long-term trend reversal ya weakness ka indicator hai.
+
+Brokerage house Emkay ne Nifty 50 ke liye December 2027 tak ka bull-case target **32,500** set kiya hai. Emkay Financials aur Consumer Discretionary sectors par kafi bullish aur overweight hai.
+
+---
+
+## 4. Sensex Analysis (सेंसक्स का विश्लेषण)
+
+**[Visual: Sensex Chart &amp; Top Gainers/Losers]**
+
+**Host:** Ab baat karte hain Sensex ki. Sensex aaj **82,815.05** ke level par 134 points ki tezi ke sath band hua.
+
+Sensex ki iss tezi ko lead kiya FMCG aur defensive heavyweights ne. HUL (Hindustan Unilever) aur Eternal mein 3% tak ki tezi dekhi gayi. Year-end liquidity flows aur global uncertainties ke beech investors defensive stocks ki taraf shift hote hue nazar aa rahe hain.
+
+Lekin Sensex ke top components mein volatility abhi bhi bani hui hai. Currency depreciation aur FII activity ka asar Sensex ke banking aur auto stocks par saf dekha ja sakta hai.
+
+---
+
+## 5. Top Important Market News (मुख्य बाजार समाचार)
+
+**[Visual: Headlines Graphic - SEBI, Solar Stocks, IT Mayhem]**
+
+**Host:** Aaiye ab aaj ki sabse badi market news par nazar dalte hain jo aapke portfolio ko sidhe prabhavit kar sakti hain:
+
+### 1. SEBI Regulatory Action aur FPI Framework Updates
+* **SEBI's Crackdown on Unregistered Advisory:** Market regulator SEBI ne 12 unregistered investment advisory entities—jinme Infinite Intelligence, Infinix Infotech, aur Winwealth Algos shamil hain—par ban laga diya hai. In sabhi entities se kul **₹47.59 crore** ki illegal kamai ko impound karne ka aadesh diya gaya hai.
+* **FPI Disclosure Framework Relaxed:** SEBI ne Foreign Portfolio Investors (FPIs) ke liye additional disclosure framework ko hata diya hai, jisse videshi niveshakon ke liye Indian market mein invest karna aasan aur streamlined ho jayega.
+* **SpiceJet Auditor Investigation:** SEBI Chairman Tuhin Kanta Pandey ne confirm kiya hai ki SEBI SpiceJet ke auditors ke sudden resignation ki jaanch karega.
+
+### 2. Rooftop Solar Sector mein Bada Breakout aur Subsidy Shift
+* **PM Surya Ghar Pause:** PM Surya Ghar Yojana ke pause aur potential subsidy/billing changes (jo March 2027 ke baad expected hain) ki khabar se solar stocks mein aag lagi hui hai.
+* Bernstein ki report ke mutabiq, top 7 solar stocks apne all-time peak se **82% tak toot chuke hain**. Waaree Energies jaise marquee solar stocks apne 52-week low par phisal gaye hain aur pichle ek mahine mein 22% tak gire hain.
+
+### 3. IT Sector Mayhem: 2026 mein IT Stocks 31% tak toote
+* Year 2026 IT investors ke liye ek sapne jaisa bura raha hai. Infosys, Wipro, aur LTIMindtree jaise large-cap IT stocks 2026 mein **31% tak crash** ho chuke hain.
+* Iss beech, Tata Consultancy Services (TCS) ne apne Q3 financial results aur dividend announcement ki date declare kar di hai.
+
+---
+
+## 6. Sector-Wise Discussion (सेक्टर अनुसार चर्चा)
+
+**[Visual: Sectoral Heatmap - Auto Green, Solar Red, IT Red, Banking Mixed]**
+
+**Host:** Aaiye ab alag-alag sectors ke performance par vistar se charcha karte hain:
+
+### A. Auto &amp; Electric Vehicle (EV) Sector
+Aaj ka din EV aur Auto stocks ke naam raha!
+* **JBM Auto &amp; Olectra Greentech:** JBM Auto ka share price aaj **19% se 20% tak rocket** ho gaya, jabki Olectra Greentech mein bhi 20% tak ka uppercircuit dekha gaya. Iska mukhya karan Delhi Government dwara 6,130 electric buses ke massive expansion project ka announcement hai.
+* **Hyundai Motor India:** Hyundai ki engineering arm ko Telangana mein **408 acres zameen** allocate hui hai, jo unke ₹8,250 crore ke R&amp;D centre launch ke kuch hi hafton baad aayi hai.
+* **Bosch:** Auto ancillary giant Bosch ne stock split aur bonus issue ke baad naya **52-week high** chhua hai. Pichele ek mahine mein ye stock 33% tak bhaag chuka hai.
+* **TVS Motor:** TVS ne Norton Motorcycle ki dual leadership ko khatam karke Ducati ke veteran ko global expansion lead karne ke liye appoint kiya hai.
+
+### B. Banking &amp; Financial Services
+* **Bank of Maharashtra:** Cyber-attack ki khabron ke dar ke baad stock ne zabardast comeback kiya aur aaj **6% recover** hua. Year 2026 mein ye PSU bank stock 50% up raha hai.
+* **AU Small Finance Bank:** Jefferies ne AU Small Finance Bank ko apna preferred midcap banking pick bataya hai aur 11% ki haaliye girawat ke baad isme **32% upside** ka target diya hai.
+* **Swatantra Microfin Listing:** Ananya Birla ki company Swatantra D-Street par list hui. Listing ke dauran Ananya Birla ne recall kiya ki 18 saal ki umar mein unhe pehla loan Kotak Bank se mila tha.
+* **Gold Loan Stocks:** FM Nirmala Sitharaman ke gold auction par diye gaye bayan ke baad kal gire Muthoot Finance, Manappuram Finance aur IIFL Finance ke shares mein aaj recovery dekhi gayi.
+* **ICICI Bank:** Bank ne apne Q3 results aur board meeting ki date announce kar di hai.
+
+### C. Energy, Commodities &amp; Metals
+* **Gold &amp; Silver:** MCX par Gold ₹1.23 lakh se ₹1.27 lakh per 10 grams ki range mein trade kar raha hai. 2026 mein gold rates mein 16% se adhik ki correction aayi hai, lekin Gold aur Silver ETFs mein abhi bhi bada money inflow ho raha hai.
+* **Suzlon Energy:** 2026 mein 40% girne ke baad Suzlon ke share ne aaj apne 52-week low se halki recovery dikhai.
+* **Essar Group:** Abu Dhabi ki IRH (International Resources Holding) Essar Group ke energy business mein **$1.25 billion** ka bada investment karegi.
+* **FII Outflows:** Data ke mutabiq, CY26 mein FIIs ne Power, Oil &amp; Gas, aur Auto samet 6 major sectors mein se har ek sector se **₹10,000 crore se zyada** ki rashi nikali hai.
+
+---
+
+## 7. Important Companies Mentioned in News (प्रमुख कंपनियां)
+
+**[Visual: Corporate Graphics - Vedanta, L&amp;T, Shalimar Paints, CUPID]**
+
+**Host:** Ab baat karte hain un individual companies ki jo aaj kisi corporate action ya news ke wajah se charcha mein rahe:
+
+1. **Vedanta Aluminium:** Company ne **₹3,400 crore ke share buyback** ka elaan kiya hai. Iske liye **29 December 2026** ko record date tay ki gayi hai.
+2. **Larsen &amp; Toubro (L&amp;T):** L&amp;T ne Mitsubishi ke saath apne do power equipment joint ventures mein unka 49% stake **₹661.5 crore** mein khareedne ka karar kiya hai. Iske alawa L&amp;T ne Mexico refinery ke liye hydrotreating reactor manufacture kiya hai.
+3. **Shalimar Paints:** Enforcement Directorate (ED) raid ki afwahon ko khareez karne ke baad iss chemical stock (under ₹200) mein ubaal aaya. Ye multibagger stock apne 52-week low se 227% upar travel kar chuka hai.
+4. **CUPID Ltd:** Promoter Aditya Kumar Halwasiya dwara 9,20,000 fresh shares khareedne ke baad stock mein jump dekha gaya. Pichle 6 mahino mein ye stock 115% bhaag chuka hai.
+5. **Indian Oil Corporation (IOC):** IOC ke shareholders ke liye achhi khabar! PSU oil major ne **₹3 per share** ke interim dividend ka elaan kiya hai.
+6. **AGI Infra &amp; Motisons Jewellers (Penny Stock Alert):** Small-cap stock AGI Infra mein 20% ka lower circuit laga aur do dino mein stock 40% crash ho gaya. Wahi Motisons Jewellers (under ₹10) pichle 6 dino mein 46% toot kar continuous lower circuits hit kar raha hai.
+7. **Acko General Insurance:** Amazon-backed insurer Acko D-Street par apna IPO la raha hai, jisme company **$135 million** raise karne ki koshish karegi.
+8. **ITC Hotels:** Nomura ne valuation comfort ke chalte target price 17% se badha diya hai. Stock apne 52-week low se 45% recover ho chuka hai.
+
+---
+
+## 8. Global Market Impact (ग्लोबल मार्केट का प्रभाव)
+
+**[Visual: World Map with US, Asian, and Energy Commodity Tickers]**
+
+**Host:** Global markets se aaj kis tarah ke signals mil rahe hain? Aaiye dekhte hain:
+
+* **US Markets &amp; Inflation Data:** US stock markets mein seesaw movement dekha gaya. Defensive stocks mein gain raha jabki Megacap Tech stocks phisale. Investors Fed ke rate-hike outlook aur aane wale US Inflation data ka intezar kar rahe hain. US Dollar index apne 21-month high ke paas steady bana hua hai.
+* **US Tech &amp; Chip Stocks:** Chip export restriction bill ke dar se US Tech stocks mein sell-off raha. Nasdaq 1.4% gira. **AMD ka share 6% gira** (halanki YTD ye 113% up hai), Intel aur AMD dono toote. Nvidia ke CEO Jensen Huang ne compliance overhaul ka aadesh diya hai jabki board accountability par pressure badh raha hai.
+* **Alphabet (Google):** Alphabet ke shares mein tezi dekhi gayi jab unke nayi **Gemini Helium AI model** ne market mein excitement banayi.
+* **Moderna:** Health sector ki giant Moderna 2026 mein S&amp;P 500 ki sabse badi winner rahi, jisine **730% ke returns** diye!
+* **Oracle Job Cuts:** Oracle apne $95 billion ke massive AI bet ke beech apne workforce ko 1,00,000 se kam karne ke liye **41,000 se zyada jobs cut** karne par vichar kar raha hai.
+* **Crude Oil &amp; Currency:** US President Donald Trump ke us bayan ke baad ki Iran par attack ka koi plan nahi hai, Crude Oil prices mein halki girawat aayi. Isse Indian Bond market ko bargain buying se rahat mili. Lekin year-end flows aur dollar strength ke karann **Indian Rupee 13 paise phisal kar 92.95 per US Dollar** par pahunch gaya.
+
+---
+
+## 9. FII / DII Discussion (FII और DII की हलचल)
+
+**[Visual: Institutional Money Flow Bar Graph]**
+
+**Host:** Foreign Institutional Investors (FIIs) aur Domestic Institutional Investors (DIIs) ki activity par nazar dalein toh:
+
+Year 2026 mein FIIs ne Indian markets se heavy profit booking ki hai. Report ke mutabiq, Power, Oil &amp; Gas, Auto samet 6 pramukh sectors mein se FIIs ne **₹10,000 crore se adhik** har sector se nikale hain. 
+
+Lekin SEBI dwara FPIs ke additional disclosure framework ko hataye jaane ke baad, market experts ko ummeed hai ki January 2027 se FPI inflows mein phir se aagman dekhne ko mil sakta hai. Year-end ke chalte abhi institutional trading volume thoda dull hai.
+
+---
+
+## 10. Corporate Developments (कॉर्पोरेट हलचल)
+
+**[Visual: News Snippets - Tata, SpiceJet, Shoffr]**
+
+**Host:** Kuch aur mahatvapurna corporate updates jinpar aapki nazar honi chahiye:
+
+1. **Tata Sons Chairman Letter:** Tata Sons ke Chairman N. Chandrasekaran ne apne annual employee letter mein caution (sawdhani) baratne ka sandesh diya hai aur global headwinds ko dekhte hue ek conservative tone set ki hai.
+2. **Tata Cybersecurity Push:** AI threats ke badhte khatre ko dekhte hue Tata Group ek dedicated cybersecurity platform build karne ja raha hai.
+3. **SpiceJet Aircraft Inspection:** Delhi High Court ne SpiceJet ke aircraft lessor ko unke leased aircraft assets ko inspect karne ki anumati de di hai.
+4. **EV Startup Shoffr Crisis:** Funds ki kami (fund crunch) ke chalte EV ride-hailing startup Shoffr ne Bengaluru aur Delhi mein apni rides halt kar di hain, cabs seize ho rahi hain aur customer refunds atke hue hain.
+5. **Forbes India Rich List:** Steel magnate Lakshmi Mittal ki wealth 74% badhkar $34.7 billion ho gayi hai, jo iss saal ki Forbes list par sabse bada percentage jump hai.
+
+---
+
+## 11. Important Factors for the Next Trading Session (अगले सेशन के लिए महत्वपूर्ण कारक)
+
+**[Visual: Checklist for December 24, 2026]**
+
+**Host:** Kal yaani **24 December 2026 (Thursday)** ke trading session mein aapko kin cheezon par dhyan rakhna chahiye?
+
+1. **Nifty's Battle for 26,000:** Nifty 25,526 par hai. Kya bulls 25,650-25,700 ke resistance barrier ko tod kar 26,000 ki taraf badhenge ya profit booking aayegi?
+2. **US Inflation Outcome &amp; Dollar Index:** Aaj raat aane wale US Inflation data se tay hoga ki US Fed interest rate hike karega ya nahi, jiska sidha asar kal subah Asian markets aur Rupee (92.95) par padega.
+3. **Brokerage Stock Picks for Tomorrow:** 
+   * **SBI Securities** ne kal ke liye **Groww** aur **SJS Enterprises** ko khareedne ki salah di hai.
+   * Market Trading Guides ke mutabiq **Paytm** aur **Medanta** (Global Health) ko solid returns ke liye buy list mein rakha gaya hai (Cyient aur BEML ke saath).
+
+---
+
+## 12. What Investors Should Monitor (निवेशकों के लिए सलाह)
+
+**[Visual: Risk Warning Graphic - Falling Knives]**
+
+**Host:** Retails investors ke liye iss samay sabse badi warning ye hai: **&quot;Is buying the dip becoming dangerous?&quot;**
+
+Har girte hue stock ko khareedna samajhdari nahi hai. Misal ke taur par, Solar sector aur IT sector mein jis tarah ki structural slowdown aur policy change dekhi ja rahi hai, wahan bina research ke &quot;buy the dip&quot; karna ek falling knife ko pakadne jaisa ho sakta hai. 
+
+Sath hi, BSE aur NSE ne **Year 2027 ki Stock Market Holidays** ki list jaari kar di hai. 2027 mein kul 10 weekdays par markets band rahenge. Iss holiday calendar ko dhyan mein rakh kar apna derivative aur cash margin plan karein.
+
+---
+
+## 13. Educational Market Lesson (शैक्षणिक पाठ)
+
+**[Visual: Educational Slate - Indicator Explanation: VWAP vs RSI]**
+
+**Host:** Aaiye ab baat karte hain aaj ke **Educational Segment** ki. Aaj hum do bohot hi popular technical indicators ke baare mein samjhenge: **VWAP** aur **RSI Trending Up**, aur sath hi **Regulatory Risk Management**.
+
+### Lesson: VWAP aur RSI Signal ko kaise read karein?
+
+1. **VWAP (Volume Weighted Average Price):**
+   * VWAP yeh batata hai ki kisi stock ka average trading price volume ke hisab se kya hai.
+   * Agar koi stock apne VWAP ke niche band hota hai (jaise aaj **Brainbees Solutions** aur **Bank of India** hue), toh iska matlab hai ki sellers intraday control mein the. Short-term traders ko VWAP ke niche aggressive long positions lene se bachna chahiye.
+
+2. **RSI Trending Up (Relative Strength Index):**
+   * RSI jab 40-50 zone se upar ki taraf turn leta hai aur 60 ki taraf badhta hai (jaise aaj **Voltas** aur **Titagarh Rail** mein dekha gaya), toh yeh indicate karta hai ki stock mein buying momentum build ho raha hai.
+
+3. **SEBI Regulation Lesson:**
+   * SEBI dwara aaj 12 unregistered advisory firms par ₹47.59 crore ka impoundment hume sikhata hai ki Telegram, WhatsApp ya unauthorized YouTube channels ke &quot;Sure-shot Tips&quot; par kabhi blind trust na karein. Hamesha SEBI-Registered Investment Advisers (RIA) ya Research Analysts (RA) ki hi salah lein.
+
+---
+
+## 14. Conclusion (निष्कर्ष)
+
+**[Visual: Host Summary &amp; Call to Action Overlay]**
+
+**Host:** Toh dosto, ye tha 23 December 2026 ka poora stock market breakdown. Market mein jahan Nifty 25,500 ke upar stable hai, wahi stock-specific action aur sectoral rotation zabardast bana hua hai. Year-end volatility ke beech apne risk ko manage karke chalein, stop-loss ka upyog karein aur quality fundamental stocks par hi focus karein.
+
+Agar aapko ye detailed analysis pasand aaya ho, toh iss video ko **Like** zaroor karein, apne dosto aur trader groups ke saath **Share** karein, aur channel ko **Subscribe** karke bell icon ko dabana na bhoolein taaki aap koi bhi daily market update miss na karein!
+
+Aapka aaj ke market par kya nazariya hai? Kya Nifty 26,000 ko touch karega? Comment karke hume zaroor batayein.
+
+---
+
+## 15. Financial Disclaimer (अस्वीकरण)
+
+**[Visual: Formal Disclaimer Slide on Screen]**
+
+**Host:** *(Reading disclaimer text)* 
+
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+Dhanyawad, aur Happy Investing!
+
+---
+---
+
+# METADATA &amp; ADDITIONAL REQUIREMENTS
+
+### SEO TITLE:
+Share Market Update 23 Dec 2026: Nifty Crosses 25500 | JBM Auto 19% Surge | Solar Stocks Crash | SEBI Action
+
+### THUMBNAIL TEXT:
+NIFTY 25,500 UP! 🚀
+JBM Auto +19% Circuit!⚡
+Solar Stocks 82% Crash! 😱
+SEBI Big Ban: ₹47.59 Cr Fine!
+
+### VIDEO DESCRIPTION:
+Indian Stock Market Analysis for Wednesday, 23 December 2026. 
+
+In this video, we cover:
+- Sensex closes 134 pts higher at 82,815.05 post CAS; Nifty holds above 25,500 at 25,526.0.
+- SEBI bans 12 unregistered investment advisory entities, impounds ₹47.59 crore, and removes FPI additional disclosure framework.
+- JBM Auto rockets 19% &amp; Olectra Greentech surges up to 20% on Delhi Govt's 6,130 electric bus order.
+- Solar stocks plunge up to 82% from peak amid PM Surya Ghar pause &amp; policy changes; Waaree Energies hits 52-week low.
+- IT stocks down up to 31% in 2026; TCS announces Q3 result date.
+- Corporate updates: Vedanta Aluminium ₹3,400 Cr Buyback, L&amp;T JV acquisition, Indian Oil ₹3 Dividend, Shalimar Paints &amp; CUPID rallies.
+- Global markets: US Tech seesaw, AMD drops 6%, Moderna 2026 big winner (+730%), Rupee slips to 92.95 against US Dollar.
+- Educational lesson on VWAP and RSI Trending Up signals.
+
+#StockMarket #Nifty50 #Sensex #JBMAuto #EVStocks #SolarStocks #SEBI #IndianShareMarket #MarketAnalysis2026 #DailyShareMarketNews
+
+### HASHTAGS:
+#StockMarketIndia #NiftyPrediction #SensexToday #JBMAutoShare #SolarEnergyStocks #SEBINews #ITStocks #RupeeVsDollar #ShareMarketHindi #TradingStrategy
+
+### PINNED COMMENT:
+📌 **Aaj Ka Market Question:** Kya aapko lagta hai ki Nifty kal (24 Dec) 26,000 ke level ko touch kar payega? Aur kya aap abhi Solar ya IT stocks mein 'Buy the Dip' kar rahe hain ya wait kar rahe hain? Apne views comment section mein zaroor share karein! 👇
+
+*(Disclaimer: Yeh video kewal educational purposes ke liye hai. Koi bhi investment faisla lene se pehle apne financial advisor se consult zaroor karein.)*
+
+### CHAPTER TIMESTAMPS:
+00:00 - Introduction &amp; Key Highlights
+01:15 - Today's Indian Stock Market Overview
+02:30 - Nifty 50 Technical Analysis &amp; Tomorrow's Levels
+04:10 - Sensex Performance &amp; Key Gainers
+05:15 - Top News: SEBI Action &amp; FPI Rule Changes
+07:00 - Solar Sector Breakdown &amp; PM Surya Ghar Impact
+08:20 - Sector Analysis: EV Bus Expansion (JBM Auto &amp; Olectra)
+09:45 - Banking &amp; Financial Sector Updates (Bank of Maharashtra, AU Bank)
+11:15 - Corporate News: Vedanta Buyback, L&amp;T, IOC Dividend
+13:00 - Global Market Signals, US Tech &amp; Rupee at 92.95
+14:30 - FII &amp; DII Money Flow Analysis
+15:45 - Important Factors for Next Trading Session (24 Dec)
+17:00 - Educational Market Lesson: VWAP &amp; RSI Signals
+18:30 - Conclusion &amp; Financial Disclaimer
+
+---
+
+### DISCLAIMER:
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
