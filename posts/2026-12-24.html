@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 24 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">24 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25280.400390625</dd></div>
+        <div><dt>Sensex</dt><dd>82179.203125</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script: Daily Indian Stock Market Update (24 December 2026)
+
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Conversational Hindi (with natural English financial terminology)  
+
+---
+
+## 1. OPENING HOOK (प्रारंभिक आकर्षण)
+
+[CAMERA ON HOST – ENGAGING, ENERGETIC &amp; PROFESSIONAL]
+
+**Host (Hindi):**  
+&quot;नमस्कार दोस्तों! 'शेयर बाजार की बात' के एक और बेहद खास और इंफॉर्मेटिव एपिसोड में आपका स्वागत है। आज है 24 दिसंबर 2026, और कल यानी 25 दिसंबर को क्रिसमस के अवसर पर भारतीय शेयर बाजार बंद रहने वाले हैं। 
+
+लेकिन छुट्टी पर जाने से ठीक पहले, आज दलाल स्ट्रीट (D-Street) पर जबरदस्त हलचल देखने को मिली है! एक तरफ जहां SEBI ने FPIs और SME IPOs के लिए ऐतिहासिक नियम लागू किए हैं, वहीं दूसरी तरफ UPI MDR के फैसले के टलने से बड़े फिनटेक शेयरों में 6% तक की जोरदार गिरावट देखने को मिली। 
+
+इतना ही नहीं, आज जहां Sensex में 786 अंकों की बड़ी गिरावट आई और Nifty 25,300 के नीचे फिसल गया, वहीं दूसरी ओर Adani Group के शेयर, YES Bank, OYO Hotels, और Rare-Earth से जुड़े शेयरों में तूफानी तेजी दर्ज की गई।
+
+अगर आप जानना चाहते हैं कि आज बाजार क्यों गिरा, Tech Mahindra और BEL क्यों 3% टूटे, SEBI के नए फैसलों का आपके पोर्टफोलियो पर क्या असर पड़ेगा, और 2027 के लिए दिग्गज ब्रोकरेज हाउसेज की क्या रणनीति है—तो इस वीडियो को बिना स्किप किए पूरा देखिएगा! 
+
+आगे बढ़ने से पहले चैनल को सब्सक्राइब कर लीजिए और बेल आइकॉन को जरूर दबाएं ताकि कोई भी मार्केट अपडेट आपसे मिस न हो। तो चलिए, बिना देर किए शुरू करते हैं आज का मार्केट एनालिसिस!&quot;
+
+---
+
+## 2. TODAY'S INDIAN STOCK MARKET OVERVIEW (बाजार का संपूर्ण विवरण)
+
+**Host (Hindi):**  
+&quot;दोस्तों, आज 24 दिसंबर 2026 का ट्रेडिंग सेशन निवेशकों के लिए काफी उतार-चढ़ाव भरा रहा। कल के दिन बाजार में जो हल्की रिकवरी दिखी थी, आज वह कायम नहीं रह सकी और पोस्ट-CAS (Call Auction Session) बाजार में बिकवाली का भारी दबाव देखा गया।
+
+आज भारतीय शेयर बाजार के मुख्य सूचकांक लाल निशान में बंद हुए हैं। Nifty 50 आज 25,300 के अहम साइकोलॉजिकल स्तर के नीचे फिसलकर **25,280.40** के स्तर पर बंद हुआ। वहीं BSE Sensex में आज 786 अंकों की भारी गिरावट दर्ज की गई और यह **82,179.20** के स्तर पर सेटल हुआ।
+
+बाजार में आज ब्रॉड-बेस्ड प्रेशर देखा गया, जहां IT और डिफेंस शेयरों ने बाजार को नीचे खींचने का काम किया। Tech Mahindra और Bharat Electronics Limited (BEL) जैसे दिग्गजों में 3% से ज्यादा की गिरावट देखने को मिली। 
+
+हालांकि, इस चौतरफा गिरावट के बावजूद कुछ चुनिंदा पॉकेट्स और स्टॉक्स में बेहतरीन खरीदारी देखने को मिली, जिसके बारे में हम आगे विस्तार से चर्चा करेंगे। कल 25 दिसंबर को क्रिसमस के अवसर पर NSE और BSE में ट्रेडिंग पूरी तरह से बंद रहेगी, इसलिए अब अगली ट्रेडिंग गतिविधि परसों देखने को मिलेगी।&quot;
+
+---
+
+## 3. NIFTY 50 ANALYSIS (निफ्टी 50 विश्लेषण)
+
+**Host (Hindi):**  
+&quot;आइए अब विस्तार से बात करते हैं Nifty 50 सूचकांक की। 
+
+आज Nifty 50 का क्लोजिंग लेवल **25,280.40** रहा। अगर आज के टेक्निकल स्ट्रक्चर को देखें, तो निफ्टी ने दिन के ऊपरी स्तरों को गंवा दिया और अंत में 25,300 के महत्वपूर्ण सपोर्ट लेवल के नीचे बंद हुआ।
+
+**Key Heavyweights Action:**
+* आज के सेशन में Nifty को सबसे ज्यादा नुकसान **Tech Mahindra** और **BEL (Bharat Electronics Limited)** से पहुंचा, जिनमें करीब **3% तक की गिरावट** दर्ज की गई। 
+* इसके अलावा, IT और ऑटो सेक्टर के अन्य शेयरों में भी मुनाफावसूली का दौर देखा गया।
+
+**Technical Chart Indicators &amp; Breakouts:**
+अगर हम आज के टेक्निकल डेटा को देखें:
+1. **200-DMA Breakout:** आज के बाजार में 4 प्रमुख स्टॉक्स ने अपने 200-डे मूविंग एवरेज (200-DMA) के ऊपर पॉजिटिव ब्रेकआउट देकर क्लोजिंग दी है। वहीं दूसरी तरफ, 7 स्टॉक्स ऐसे रहे जिन्होंने अपने 200-DMA के नीचे नेगेटिव ब्रेकआउट के साथ क्लोजिंग दिखाई है।
+2. **RSI Trending Up:** Momentum इंडिकेटर RSI की बात करें तो JBM Auto उन 4 शेयरों में शामिल रहा जहां RSI Trending Up का बुलिश सिग्नल मिला। इसके अलावा Nifty 500 स्पेस से Voltas सहित 5 शेयरों में RSI Trending Up का सिग्नल देखा गया।
+3. **VWAP Crossover:** तकनीकी रूप से मजबूत स्थिति दिखाते हुए Bosch सहित 3 स्टॉक्स अपने VWAP (Volume Weighted Average Price) के ऊपर बंद होने में कामयाब रहे, जबकि Brainbees Solutions (FirstCry) सहित 8 स्टॉक्स VWAP के नीचे बंद हुए।
+4. **Candlestick Patterns:** 'Eternal' उन 3 स्टॉक्स में शामिल रहा जहां डेली चार्ट पर शक्तिशाली 'White Marubozu' बुलिश कैंडलस्टिक पैटर्न देखने को मिला।&quot;
+
+---
+
+## 4. SENSEX ANALYSIS (सेंसेक्स विश्लेषण)
+
+**Host (Hindi):**  
+&quot;अब नजर डालते हैं BSE Sensex के प्रदर्शन पर। 
+
+आज Sensex **82,179.20** के स्तर पर बंद हुआ, जिसमें **786 अंकों की बड़ी गिरावट** दर्ज की गई। 
+
+Sensex में यह गिरावट मुख्य रूप से कॉल ऑक्शन सेशन (CAS) के बाद देखने को मिली। बाजार में एफआईआई की लगातार सेक्टर-विशिष्ट बिकवाली और अंतराष्ट्रीय अनिश्चितताओं का असर Sensex के हैवीवेट्स पर साफ नजर आया। 
+
+बैंकिंग और FMCG सेक्टर के कुछ शेयरों ने निचले स्तरों पर बाजार को संभालने की कोशिश की, लेकिन IT, ऑटो और मेटल शेयरों में आई बिकवाली के सामने Sensex टिक नहीं सका और 786 अंक टूटकर बंद हुआ। 
+
+हालांकि, इस गिरावट के बीच भी BSE पर लिस्टेड स्मॉलकैप और मिडकैप कैटेगरी के कई शेयरों में व्यक्तिगत खबरों के दम पर जोरदार अपर सर्किट और रैलियां भी देखने को मिलीं।&quot;
+
+---
+
+## 5. TOP IMPORTANT MARKET NEWS (आज की सबसे बड़ी बाजार खबरें)
+
+**Host (Hindi):**  
+&quot;चलिए दोस्तों, अब रुख करते हैं आज की उन बड़ी और महत्वपूर्ण खबरों की तरफ जिन्होंने आज बाजार की चाल तय की और जिनका असर आने वाले दिनों में भी दिखने वाला है।
+
+### 1. SEBI का ऐतिहासिक फैसला: FPI Relief और SME IPO ओवरहाल
+आज पूंजी बाजार नियामक SEBI ने कई बड़े नियमों में ऐतिहासिक बदलाव का ऐलान किया है:
+* **FPI Relief:** SEBI ने Foreign Portfolio Investors (FPIs) के लिए एडिशनल डिस्क्लोजर फ्रेमवर्क (Additional Disclosure Framework) को हटाने की मंजूरी दे दी है। इससे विदेशी निवेशकों के लिए भारतीय बाजार में कंप्लायंस आसान होगा और निवेश की प्रक्रिया सुगम बनेगी।
+* **SME IPO Overhaul:** SME प्लेटफॉर्म पर लिस्ट होने वाली कंपनियों के नियमों को कड़ा कर दिया गया है ताकि रिटेल निवेशकों के हितों की रक्षा की जा सके और फर्जीवाड़े पर रोक लग सके।
+* **SpiceJet Probe:** इसके अलावा, SEBI अध्यक्ष तुहिन कांत पांडे ने स्पष्ट किया है कि नियामक SpiceJet के ऑडिटर्स के इस्तीफे की गंभीरता से जांच करेगा।
+
+### 2. UPI MDR टलने से Fintech शेयरों में जोरदार क्रैश
+पेमेंट कंपनियों और फिनटेक निवेशकों के लिए आज एक निराशाजनक खबर आई। सरकार द्वारा UPI MDR (Merchant Discount Rate) रोलआउट के फैसले को फिलहाल टाल दिया गया है। 
+* इस खबर के आते ही मार्केट में पैनिक देखने को मिला।
+* **Paytm (One97 Communications), Pine Labs, और Mobikwik** के शेयरों में आज **6% तक की भारी गिरावट** दर्ज की गई। एक्सपर्ट्स का मानना है कि MDR लागू न होने से इन कंपनियों के मॉनेटाइजेशन और मार्जिन पर दबाव बना रहेगा।
+
+### 3. China Rare-Earth Curbs और Metal Rally
+चीन द्वारा Rare-Earth एलिमेंट्स के निर्यात पर नई पाबंदियां लगाने की खबर से वैश्विक और घरेलू बाजारों में हलचल मच गई:
+* इस खबर के बाद **REalloys** के शेयर में तूफानी तेजी देखी गई। 
+* अंतरराष्ट्रीय बाजार में US-लिस्टेड **MP Materials** का शेयर 13% उछल गया। 
+* भारत में भी डोमेस्टिक मेटल और रेयर-अर्थ से जुड़ी कंपनियों में तगड़ी खरीदारी देखने को मिली।
+
+### 4. Global Crude Oil और Geopolitics
+कच्चे तेल (Crude Oil) की कीमतों में आज गिरावट दर्ज की गई। अमेरिकी राष्ट्रपति डोनाल्ड ट्रंप द्वारा ईरान पर तत्काल किसी सैन्य कार्रवाई से इनकार करने के बाद अंतरराष्ट्रीय बाजार में क्रूड ऑयल की सप्लाई को लेकर चिंताएं कम हुई हैं, जिससे तेल की कीमतों में नरमी आई है।&quot;
+
+---
+
+## 6. SECTOR-WISE DISCUSSION (सेक्टर अनुसार विस्तृत चर्चा)
+
+```
+================================================================================
+VISUAL GRAPHIC: Sectoral Performance Summary Table
+================================================================================
+Sector                  | Sentiment / Performance        | Key Drivers / News Events
+--------------------------------------------------------------------------------
+IT &amp; Cyber Security     | Under Pressure / Selective     | TechM down 3%; Cyber-attacks boost Quick Heal, eMudhra
+Fintech &amp; Banking       | Mixed / High Volatility        | UPI MDR delay hits Paytm (-6%); YES Bank surges 9.5%
+Solar &amp; Clean Energy    | Rebound Ahead / Volatile       | PM Surya Ghar portal re-opens Jan 4, 2027
+Metals &amp; Mining         | Strongly Bullish               | China rare-earth curbs; GMDC rallies &gt;10%
+================================================================================
+```
+
+**Host (Hindi):**  
+&quot;आइए अब अलग-अलग सेक्टर्स का विस्तार से जायजा लेते हैं:
+
+### A. IT &amp; Cybersecurity Sector
+* आज IT इंडेक्स दबाव में रहा, जिसमें **Tech Mahindra 3% से ज्यादा टूटकर** बंद हुआ।
+* मोटिलाल ओसवाल (Motilal Oswal) ने अपने Q3 नटिजों के प्रिव्यू में बताया है कि TCS, Infosys, HCLTech और Tech Mahindra जैसी दिग्गज कंपनियों के नतीजों पर हालिया 'रुपये की मजबूती' (Rupee Appreciation) का थोड़ा असर देखने को मिल सकता है।
+* दूसरी तरफ, AI-आधारित साइबर हमलों में बढ़ोतरी के चलते एक्सपर्ट्स के मुताबिक **Quick Heal, TechD, TAC Infosec और eMudhra** जैसी 6 प्रमुख Cybersecurity कंपनियों को दीर्घकालिक लाभ मिलने की उम्मीद जताई जा रही है।
+
+### B. Banking, Financial Services &amp; Fintech
+* फिनटेक स्पेस में जहां Paytm और Mobikwik MDR न्यूज के कारण 6% तक टूटे, वहीं बैंकिंग स्पेस से **YES Bank** में शानदार रिकवरी दिखी। YES Bank का शेयर **9.5% उछलकर 2-महीने के उच्चतम स्तर ₹20 के पार** निकल गया (यह अपने अक्टूबर के निचले स्तर से 34% रिकवर हो चुका है)।
+* माइक्रोफाइनेंस क्षेत्र में Swatantra Company की D-Street पर लिस्टिंग हुई। लिस्टिंग के दौरान इसके फाउंडर अनन्या बिड़ला ने याद किया कि 18 साल की उम्र में उन्हें पहला लोन Kotak Bank से मिला था।
+* कॉर्पोरेट क्रेडिट के मोर्चे पर Certus Capital अब रीयल एस्टेट से इतर भारत के कॉर्पोरेट क्रेडिट गैप को पूरा करने पर ध्यान केंद्रित कर रहा है।
+
+### C. Solar &amp; Clean Energy Sector
+* सोलर शेयरों में पिछले कुछ समय में भारी गिरावट देखी गई है। डेटा के अनुसार, 'PM Surya Ghar' योजना में आए अस्थायी ठहराव (Pause) के कारण 7 प्रमुख सोलर स्टॉक्स अपने ऑल-टाइम हाई से **82% तक टूट चुके हैं**।
+* हालांकि, निवेशकों के लिए बड़ी राहत की खबर यह है कि **PM Surya Ghar Portal 4 जनवरी 2027 से दोबारा खुलने जा रहा है**। इसके चलते आज **Waaree Energies, Vikram Solar, और Acme Solar** जैसे शेयरों में निवेशकों की फिर से दिलचस्पी लौटती दिखी है।
+
+### D. Metals, Power &amp; PSUs
+* मेटल सेक्टर आज पूरे बाजार के विपरीत मजबूती से खड़ा रहा। 
+* state-run कंपनी **MMTC का शेयर आज 13% उछल गया**, जबकि 2026 में अब तक यह 17% गिर चुका था।
+* **GMDC (Gujarat Mineral Development Corp)** का शेयर **10% से अधिक चढ़ा**, क्योंकि गुजरात नर्मदा वैली फर्टिलाइजर्स (GNFC) ने GMDC के साथ 'Coal-to-Chemicals' वैल्यू चेन तलाशने के लिए एक MoU साइन किया है।
+* स्टील सेक्टर की बात करें तो उद्योगपति नवीन जिंदल ने यूरोपीय स्टील सौदों के तहत रोमानियाई मिल (Romanian Mill) के लिए तीसरी बार बोली लगाई है।&quot;
+
+---
+
+## 7. IMPORTANT COMPANIES MENTIONED IN THE NEWS (प्रमुख स्टॉक्स की विस्तृत हलचल)
+
+**Host (Hindi):**  
+&quot;दोस्तों, आइए अब उन चुनिंदा स्टॉक्स की बात करते हैं जो आज खबरों के आधार पर सबसे ज्यादा चर्चा में रहे:
+
+### 1. Adani Group Stocks
+आज Adani Group के शेयर (Adani Enterprises, Adani Ports, Adani Power, Adani Green Energy) पूरी तरह से एक्शन में रहे और इनमें जोरदार तेजी देखी गई।
+* **प्रमुख खबर:** Adani Group ने मुंबई एयरपोर्ट से 12 विदेशी एयरलाइंस को दूसरे टर्मिनल पर शिफ्ट करने का अपना फैसला वापस ले लिया है। यह फैसला महाराष्ट्र के मुख्यमंत्री/उपमुख्यमंत्री देवेंद्र फडणवीस के हस्तक्षेप के बाद लिया गया।
+* **ब्रोकरेज व्यू:** Emkay Global ने 2027 के लिए अपने टॉप स्टॉक्स की सूची जारी की है, जिसमें **Adani Ports और HDFC Bank** को शामिल किया गया है, और इनमें **37% तक की अपसाइड पोटेंशियल** जताई है।
+
+### 2. OYO Hotels (Oravel Stays)
+OYO के शेयर में आज **15% की तूफानी तेजी** दर्ज की गई। यह शेयर अपने IPO प्राइस से अब तक **31% ऊपर** आ चुका है। जिन निवेशकों ने IPO में दांव लगाया था, उनके लिए यह शानदार रिटर्न साबित हो रहा है।
+
+### 3. TVS Supply Chain Solutions
+टीविएस सप्लाई चेन के शेयर में आज **7% का बड़ा क्रैश** देखने को मिला। बाजार विशेषज्ञों के अनुसार, बड़ी ब्लॉक डील (Large Trade) के कारण शेयर में यह गिरावट आई है।
+
+### 4. Bosch Limited
+ऑटो एंसीलरी दिग्गज Bosch के शेयर में आज विरोधाभासी हलचल दिखी। 
+* एक तरफ स्टॉक ने अपने VWAP को क्रॉस किया और हाल ही में 52-वीक हाई भी छुआ (एक महीने में 33% तक की रैली)। 
+* लेकिन आज बोनस शेयर्स और स्टॉक स्प्लिट की रिकॉर्ड डेट तय होने के बाद **Bosch का शेयर 6% नीचे क्रैश** होकर बंद हुआ।
+
+### 5. Penny &amp; Smallcap Actions
+* **Smallcap Metal Stock:** एक स्मॉलकैप मेटल स्टॉक आज बाजार की गिरावट के बावजूद **18% की तेजी** के साथ बंद हुआ।
+* **₹200 Crore Fundraise:** एक अन्य स्मॉलकैप शेयर ₹200 करोड़ के फंड जुटाने, कैपेक्स और यूएसी (US Entry) प्लान की खबर पर 6% उछला (यह शेयर YTD 174% का रिटर्न दे चुका है)।
+* **Cautionary Penny Stocks:** Penny stock स्पेस में ₹10 से नीचे वाला एक तंबाकू (tobacco) शेयर 2026 में 95% क्रैश हो चुका है। वहीं ₹100 के नीचे का एक फार्मा स्टॉक 1 साल में 92% टूटने के बाद आज खबर के दम पर 5% के अपर सर्किट पर बंद हुआ।&quot;
+
+---
+
+## 8. GLOBAL MARKET IMPACT (वैश्विक बाजारों का असर)
+
+**Host (Hindi):**  
+&quot;अंतरराष्ट्रीय बाजारों से आज मिले-जुले संकेत देखने को मिले, जिनका असर भारतीय बाजार पर भी पड़ा:
+
+### 1. US Markets &amp; Technology
+* अमेरिकी बाजारों में डाउ जोन्स और नैस्डैक में उतार-चढ़ाव (Choppy Trading) बना रहा। हालांकि, **Nvidia** के नेतृत्व में चिप शेयरों में रिकवरी से अमेरिकी बाजार बढ़त पर बंद होने में कामयाब रहे।
+* हालांकि, अमेरिकी मुद्रास्फीति (US Inflation) के डेटा ने फेडरल रिजर्व द्वारा ब्याज दरों में कटौती या बढ़ोतरी की आशंकाओं को बढ़ा दिया है, जिससे निवेशकों में सतर्कता है।
+* AI एक्सपोर्ट बिल की चिंताओं के चलते बीते दिनों Intel और AMD के शेयरों में 8% तक की बड़ी गिरावट देखी गई थी, पर Nvidia के CEO जेन्सन हुआंग ने अनुपालन (Compliance) को पूरी तरह दुरुस्त करने का भरोसा दिया है।
+
+### 2. Asian Markets &amp; Japan
+* एशियाई बाजारों में टेक रिबाउंड और ट्रेड ट्रस (Trade Truce) की खबरों के चलते मजबूती देखी गई।
+* **Japan Market:** जापान में 10-वर्षीय बॉन्ड यील्ड स्थिर रही क्योंकि सरकार ने बॉन्ड जारी करने की योजना को अपरिवर्तित रखा है। वहीं, **Nissan के शेयरों में 15% का विशाल उछाल** आया, जब Toyota के साथ संभावित गठजोड़ (Tie-up Talks) की खबरें सामने आईं।
+
+### 3. Currency &amp; Commodities (रुपया, सोना और क्रूड)
+* **Indian Rupee:** अमेरिकी डॉलर के मुकाबले भारतीय रुपया शुरुआती कारोबार में **8 पैसे मजबूत होकर 92.71** के स्तर पर पहुंचा (बीते दिन यह 92.95 के स्तर पर बंद हुआ था)। 
+* **Gold:** सोने की कीमतों में सुस्ती (Subdued) बनी हुई है क्योंकि अमेरिका के महंगाई आंकड़ों के बाद Fed Rate Hikes की शर्तें मजबूत हो रही हैं।
+* **Crude Oil:** डोनाल्ड ट्रंप द्वारा ईरान पर तुरंत सैन्य कार्रवाई न करने के बयान के बाद कच्चे तेल की कीमतें नरम हुई हैं, जिससे भारतीय बॉन्ड मार्केट को हल्की राहत मिली है।&quot;
+
+---
+
+## 9. FII / DII DISCUSSION (विदेशी और घरेलू निवेशकों का रुझान)
+
+**Host (Hindi):**  
+&quot;आइए अब बात करते हैं institutional investors यानी FIIs और DIIs की।
+
+* **FII Outflow Trend (CY26):** वर्ष 2026 के आंकड़ों का विश्लेषण करें तो Foreign Institutional Investors (FIIs) ने कैलेंडर वर्ष 2026 (CY26) में भारतीय बाजार के 6 मुख्य सेक्टर्स में से प्रत्येक से **₹10,000 करोड़ से अधिक की निकासी** की है। इनमें प्रमुख रूप से **Power, Oil &amp; Gas, और Auto** सेक्टर्स शामिल हैं, जहां FIIs ने भारी बिकवाली की है।
+* **Today's FII/DII Net Data:** *ध्यान दें, आज 24 दिसंबर 2026 के दैनिक FII और DII खरीदारी या बिकवाली के सटीक आंकड़े डेटा में उपलब्ध नहीं हैं,* इसलिए हम केवल पूरे साल के ट्रेंड पर ही चर्चा कर रहे हैं। 
+
+FIIs की इस लगातार सेक्टोरल निकासी के बावजूद घरेलू निवेशकों (DIIs) और रिटेल SIPs के दम पर भारतीय बाजार निचले स्तरों को होल्ड करने का प्रयास कर रहे हैं।&quot;
+
+---
+
+## 10. CORPORATE DEVELOPMENTS (कॉर्पोरेट घोषणाएं, डिविडेंड व आईपीओ)
+
+**Host (Hindi):**  
+&quot;कॉर्पोरेट जगत से आज कई बड़ी घोषणाएं, डिविडेंड, बायबैक और IPO की खबरें सामने आई हैं। आइए उन पर एक नजर डालते हैं:
+
+### A. Dividend Announcements (डिविडेंड की बौछार)
+1. **RVNL (Rail Vikas Nigam Ltd):** इस रेलवे PSU ने **₹1 प्रति शेयर** के डिविडेंड का ऐलान किया है।
+2. **IRCON International:** नवरत्न PSU IRCON ने भी शेयरधारकों के लिए डिविडेंड (Payout) की घोषणा कर दी है, जिसके लिए रिकॉर्ड डेट तय हो चुकी है।
+3. **Indian Oil Corporation (IOCL):** IOCL ने 2026 के लिए अंतरिम डिविडेंड (Interim Dividend) का ऐलान किया है।
+4. **Can Fin Homes:** कैन फिन होम्स ने **₹8.5 प्रति शेयर** का नकद लाभांश (Cash Reward) घोषित किया है।
+5. **IRCTC:** IRCTC की बोर्ड बैठक जल्द होने वाली है जिसमें शेयरधारकों के लिए कैश रिवॉर्ड/डिविडेंड का ऐलान किया जाएगा।
+
+### B. Share Buyback &amp; Capital Raise
+* **Sudarshan Chemical:** कंपनी के बोर्ड ने **₹210 करोड़ के शेयर बायबैक (Share Buyback)** को अपनी मंजूरी दे दी है।
+* **Muthoot FinCorp:** मुथूट फिनकॉर्प ने नया बॉन्ड इश्यू पेश किया है, जिसमें सालाना **9.10% का फिक्स्ड रिटर्न** दिया जा रहा है (न्यूनतम निवेश ₹1,000)।
+* **Tata Capital:** टाटा कैपिटल 2027 में अंतरराष्ट्रीय बाजार में डॉलर डेट (Dollar Debt Sale) की योजना बना रहा है।
+
+### C. IPOs, Listings &amp; Mergers
+* **Carlsberg India IPO:** बियर निर्माता कंपनी कार्लसबर्ग इंडिया की आज बाजार में मजबूत धमाकेदार एंट्री (Strong Debut) हुई है। इसके अलावा Ujin Pharma, Hotel Polo Towers, और APPL Containers की भी आज लिस्टिंग हुई।
+* **Infosys Amalgamation:** इन्फोसिस की पूर्ण स्वामित्व वाली सब्सिडियरी 'Optimum Achieve Holdings' ने अपनी 3 समूह कंपनियों के अमलगमेशन (विलय) को मंजूरी दे दी है।
+* **Hocco Fundraise:** आइसक्रीम और फूड ब्रांड Hocco ने Sofina से ₹460 करोड़ का फंड जुटाया है, जिसका उपयोग वे कोल्ड चेन नेटवर्क और मैन्युफैक्चरिंग के विस्तार में करेंगे।&quot;
+
+---
+
+## 11. IMPORTANT FACTORS FOR THE NEXT TRADING SESSION (अगले सत्र के लिए मुख्य कारक)
+
+**Host (Hindi):**  
+&quot;अब चूंकि कल 25 दिसंबर (क्रिसमस) को शेयर बाजार बंद रहेगा, तो जब बाजार 26 दिसंबर को खुलेगा, तब आपको किन बातों पर विशेष ध्यान देना चाहिए:
+
+1. **Market Holiday Impact:** क्रिसमस की छुट्टी के कारण वैश्विक बाजारों से दो दिनों के संकेत (Global Cues) एक साथ भारतीय बाजार पर असर डालेंगे।
+2. **US Inflation &amp; Rate Hike Bets:** अमेरिका के हालिया महंगाई आंकड़ों के बाद अमेरिकी बाजारों और डॉलर इंडेक्स (जो 21 महीने के उच्चतम स्तर के पास है) की चाल पर नजर रखनी होगी।
+3. **PM Surya Ghar Reopening (Jan 4, 2027):** 4 जनवरी से सोलर पोर्टल के पुनः खुलने की खबर से सोलर और रिन्यूएबल ऊर्जा शेयरों (Waaree, Vikram Solar, Acme) में मूवमेंट पर नजर बनाए रखें।
+4. **Q3 Earnings Expectations:** IT सेक्टर में Q3 नतीजों से पहले सुगबुगाहट शुरू हो गई है। रुपये में आ रही मजबूती का IT कंपनियों के मार्जिन पर क्या असर पड़ता है, यह देखना अहम होगा।&quot;
+
+---
+
+## 12. WHAT INVESTORS SHOULD MONITOR (निवेशकों के लिए रणनीति व 2027 दृष्टिकोण)
+
+**Host (Hindi):**  
+&quot;लंबी अवधि के निवेशकों के लिए आज कई दिग्गज मार्केट एक्सपर्ट्स और ब्रोकरेज हाउसेज की राय सामने आई है:
+
+* **Nifty 50 Target 2027:** स्मॉलकेस (Smallcase) मैनेजर्स ने भविष्यवाणी की है कि Nifty 50 वर्ष 2027 के अंत तक **36,500 के स्तर** को छू सकता है। उनका मानना है कि Defence, AI, Manufacturing, और Financials सेक्टर्स 2027 की इस बुल रैली का नेतृत्व करेंगे।
+* **Emkay's Stock Picks for 2027:** Emkay Global ने HDFC Bank और Adani Ports सहित 11 शेयरों में **37% तक की बढ़त (Upside)** का अनुमान जताया है।
+* **Sharekhan 2027 Top Picks:** ब्रोकरेज हाउस शेयरखान ने 2027 के लिए अपने 15 पसंदीदा शेयरों की सूची जारी की है।
+* **Nilesh Shah's Playbook Advice:** कोटैक म्यूचुअल फंड के नीलेश शाह ने निवेशकों को सलाह दी है कि 2027 के लिए केवल पारंपरिक शेयरों पर निर्भर न रहें, बल्कि अपने पोर्टफोलियो का दायरा बढ़ाएं ('Wider Investment Playbook')।
+* **Index Funds Warning:** वर्ष 2026 इंडेक्स फंड्स के लिए पिछले 7 सालों में सबसे खराब साल साबित हुआ है, जहां सुस्त रिटर्न और रिडेम्पशन के कारण इनफ्लो पर भारी दबाव पड़ा है। इसलिए केवल पैसिव फंड्स के भरोसे रहने के बजाय एक्टिव स्टॉक सेलेक्शन जरूरी होता जा रहा है।&quot;
+
+---
+
+## 13. EDUCATIONAL MARKET LESSON (आज की लर्निंग: VWAP, 200-DMA &amp; Regulatory Shifts)
+
+**Host (Hindi):**  
+&quot;दोस्तों! हमारे हर एपिसोड का उद्देश्य आपको केवल खबरें देना नहीं, बल्कि एक बेहतर और समझदार इन्वेस्टर बनाना भी है। आज का हमारा एजुकेशनल टॉपिक है: **'VWAP और 200-DMA ब्रेकआउट्स को कैसे समझें और रेगुलेटरी फैसलों का स्टॉक्स पर क्या असर होता है?'**
+
+### 1. VWAP (Volume Weighted Average Price) क्या है?
+आज हमने देखा कि Bosch अपने VWAP के ऊपर बंद हुआ, जबकि Brainbees Solutions (FirstCry) इसके नीचे बंद हुआ। 
+* VWAP दिन भर के ट्रेडिंग वॉल्यूम और कीमत का औसत दिखाता है। 
+* अगर कोई स्टॉक अपने VWAP के ऊपर ट्रेड कर रहा है, तो इसका मतलब है कि इंट्राडे में बायर्स (खरीददार) हावी हैं। अगर यह VWAP के नीचे जाता है, तो सेलिंग प्रेशर माना जाता है।
+
+### 2. 200-DMA (Day Moving Average) का महत्व
+आज 4 स्टॉक्स ने 200-DMA के ऊपर पॉजिटिव ब्रेकआउट दिया। 200-DMA किसी भी स्टॉक का 200 दिनों का औसत मूल्य होता है जिसे 'लॉन्ग-टर्म ट्रेंड लाइन' माना जाता है। जब कोई शेयर 200-DMA को नीचे से ऊपर की ओर पार करता है, तो यह संकेत देता है कि स्टॉक लंबे समय की मंदी से निकलकर अब बुलिश ट्रेंड में प्रवेश कर रहा है।
+
+### 3. Policy &amp; Regulatory Impact (MDR Example)
+आज हमने देखा कि UPI MDR का फैसला टलने से Paytm और Mobikwik के शेयर 6% गिर गए। इससे हमें सीख मिलती है कि **'Regulated Businesses'** (फिनटेक, टेलीकॉम, पावर) में सरकारी नीतियों और सेबी/आरबीआई के फैसलों का कंपनी के बिजनेस मॉडल पर सीधा असर पड़ता है। किसी भी फिनटेक या पॉलिसी-संचालित कंपनी में निवेश करने से पहले रेगुलेटरी रिस्क को समझना बेहद जरूरी है।&quot;
+
+---
+
+## 14. CONCLUSION (निष्कर्ष)
+
+**Host (Hindi):**  
+&quot;तो दोस्तों, यह था आज यानी 24 दिसंबर 2026 के भारतीय शेयर बाजार का पूरा लेखा-जोखा। 
+
+आज भले ही Sensex में 786 अंकों की गिरावट और Nifty का 25,300 के नीचे जाना थोड़ा निराशाजनक लगे, लेकिन SEBI के नए FPI नियमों, Adani Group के स्टॉक्स में रिकवरी, और Rare-Earth व Metal सेक्टर्स में आई तेजी ने बाजार में अवसरों के द्वार खोले हैं। 
+
+कल 25 दिसंबर को क्रिसमस के अवसर पर बाजार बंद रहेगा, इसलिए आप भी इस छुट्टी का आनंद लें और अपने पोर्टफोलियो का नए सिरे से विश्लेषण करें। 
+
+अगर आपको हमारा आज का यह डिटेल्ड एनालिसिस पसंद आया हो, तो इस वीडियो को लाइक करें, अपने ट्रेडर और इन्वेस्टर दोस्तों के साथ शेयर करें, और कमेंट सेक्शन में अपनी राय जरूर बताएं कि **क्या आपको लगता है कि Nifty 2027 में 36,500 के लक्ष्य को छू पाएगा?**
+
+हम परसों फिर मिलेंगे एक नए मार्केट अपडेट के साथ। तब तक के लिए, हैप्पी इन्वेस्टिंग और एडवांस में मैरी क्रिसमस!&quot;
+
+---
+
+## 15. FINANCIAL DISCLAIMER (वित्तीय अस्वीकरण)
+
+**Host (Hindi):**  
+&quot;यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए बनाया गया है और इसे किसी भी प्रकार की वित्तीय या निवेश सलाह (Financial Advice) न माना जाए। शेयर बाजार में निवेश जोखिमों के अधीन है। कोई भी निवेश निर्णय लेने से पहले अपना स्वयं का शोध (Research) अवश्य करें या किसी प्रमाणित वित्तीय सलाहकार (Qualified Financial Advisor) से परामर्श लें। धन्यवाद!&quot;
+
+---
+
+# YOUTUBE METADATA &amp; COMPLEMENTARY CONTENT
+
+### SEO TITLE:
+Share Market Update 24 Dec 2026: Nifty Below 25300, Sensex Falls 786 Pts | SEBI Rule Change, Paytm Crash &amp; Adani Stocks Rally | 2027 Targets
+
+### THUMBNAIL TEXT:
+* **Main Heading:** Nifty 25300 के नीचे! 📉
+* **Sub-Heading 1:** SEBI का बड़ा नियम बदल गया! 
+* **Sub-Heading 2:** Paytm में क्रैश vs Adani शेयरों में तूफानी तेजी 🔥
+
+### VIDEO DESCRIPTION:
+Welcome to Share Bazar Ki Baat (24 December 2026 Edition). 
+
+In today's video, we analyze the Indian Stock Market performance before the Christmas holiday. Nifty 50 closed below 25,300 at 25,280.40, while Sensex slumped 786 points to 82,179.20. 
+
+Key Highlights Covered in This Video:
+1. Nifty 50 &amp; Sensex Technical Chart Breakdown
+2. SEBI's Historic Rule Changes: FPI Relief &amp; SME IPO Overhaul
+3. UPI MDR Policy Deferred: Impact on Paytm, Pine Labs &amp; Mobikwik
+4. China Rare-Earth Curbs &amp; Metals Rally (REalloys, MP Materials, GMDC)
+5. Adani Group Stocks News &amp; OYO Hotels 15% Rally
+6. Top Dividend Updates: RVNL, IRCON, Can Fin Homes &amp; IOCL
+7. 2027 Market Outlook: Smallcase Target 36,500 for Nifty
+
+Timestamp Guide:
+00:00 - Introduction &amp; Hook
+01:30 - Stock Market Overview (24 Dec 2026)
+03:00 - Nifty 50 Analysis &amp; Technical Breakouts
+04:45 - Sensex Performance Breakdown
+06:15 - Top Market News: SEBI Rules &amp; UPI MDR
+09:00 - Sector Wise Analysis: IT, Solar, Banking &amp; Metals
+11:30 - Stock in Focus: Adani, OYO, Bosch &amp; TVS Supply Chain
+13:45 - Global Market Cues, Oil &amp; Rupee Dynamics
+15:15 - Corporate Actions: Dividends, Buyback &amp; IPOs
+17:00 - Next Trading Session Strategy &amp; 2027 Nifty Target
+18:30 - Educational Lesson: VWAP &amp; 200-DMA
+19:30 - Conclusion &amp; Disclaimer
+
+Disclaimer:
+This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.
+
+### HASHTAGS:
+#StockMarketIndia #Nifty50 #Sensex #SEBI Rules #Paytm #AdaniStocks #ShareMarketNews #MarketAnalysis #CY2027Target #TradingStrategy #IndianStockMarket
+
+### PINNED COMMENT:
+&quot;📌 **आज का मुख्य सवाल:** SEBI द्वारा FPI डिस्क्लोजर नियमों में दी गई ढील और UPI MDR टलने के बाद, क्या आपको लगता है कि 2027 में Nifty 50 सचमुच 36,500 का स्तर पार कर पाएगा? अपनी राय और अपने पसंदीदा स्टॉक्स कमेंट सेक्शन में जरूर शेयर करें! 
+
+*Disclaimer: यह वीडियो केवल शिक्षा और सूचना के उद्देश्य से बनाया गया है। निवेश से पहले अपने वित्तीय सलाहकार से परामर्श लें।*&quot;
+
+### CHAPTER TIMESTAMPS:
+* **00:00** - Opening Hook
+* **01:30** - Today's Indian Stock Market Overview
+* **03:00** - Nifty 50 Analysis &amp; Key Technical Breakouts
+* **04:45** - Sensex Analysis
+* **06:15** - Top Market News (SEBI Rules &amp; UPI MDR Issue)
+* **09:00** - Sector-Wise Discussion (IT, Solar, Banking, Metals)
+* **11:30** - Important Companies in News (Adani, OYO, Bosch, TVS Supply)
+* **13:45** - Global Market Impact (US Markets, Oil &amp; Rupee)
+* **15:00** - FII / DII Trends Breakdown
+* **15:45** - Corporate Actions (RVNL, IRCON, IOCL Dividend &amp; Sudarshan Buyback)
+* **17:00** - Important Factors for Next Session &amp; 2027 Target
+* **18:15** - What Investors Should Monitor
+* **19:00** - Educational Lesson (VWAP, 200-DMA &amp; Policy Risks)
+* **19:45** - Conclusion &amp; Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
