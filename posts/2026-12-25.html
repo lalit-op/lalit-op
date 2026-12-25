@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 25 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">25 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25280.400390625</dd></div>
+        <div><dt>Sensex</dt><dd>82179.203125</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report"># YouTube Video Script: Indian Stock Market Daily Update (25 December 2026)
+
+**Target Video Duration:** 18–20 Minutes  
+**Language:** Hindi (with standard English financial terminology)  
+**Date of Record:** 25 December 2026  
+
+---
+
+## 1. Opening Hook (प्रारंभिक हुक)
+
+**(Visual Suggestion: Host on camera with dynamic graphic overlays showing Nifty 50 at 25,280.40, Sensex at 82,179.20, and headlines about Cybersecurity stocks and 2026 Market Summary.)**
+
+**Host:**  
+नमस्कार दोस्तों! आप सभी का हमारे चैनल पर स्वागत है। आज 25 दिसंबर 2026 है — यानी मैरी क्रिसमस! आशा है कि आपका यह त्योहार और साल का आखिरी हफ्ता बेहतरीन बीत रहा होगा। 
+
+दोस्तों, जैसे-जैसे साल 2026 अपने अंत की ओर बढ़ रहा है, भारतीय शेयर बाजार में हलचल बिल्कुल भी थमी नहीं है। एक तरफ जहां साल 2026 में निफ्टी 50 में लगभग 4% की गिरावट देखने को मिली है, वहीं दूसरी तरफ कुछ ऐसे चुनिंदा स्टॉक्स हैं जिन्होंने इस गिरते बाजार को ठेंगा दिखाते हुए जबरदस्त रिटर्न दिए हैं। Eternal और Adani Ports जैसे दिग्गजों ने इस चुनौतीपूर्ण साल में भी अपना दबदबा बनाए रखा है।
+
+लेकिन रुकिए, बाजार में सिर्फ यही एक खबर नहीं है! पिछले कुछ हफ्तों में साइबर अटैक की एक ऐसी लहर आई है, जिसने साइबर सिक्योरिटी स्टॉक्स को रॉकेट बना दिया है — सिर्फ एक महीने में 72% तक का रिटर्न! और क्या आप जानते हैं? एआई (AI) और साइबर अटैक के इसी खौफ की वजह से ग्लोबल और डोमेस्टिक मार्केट में पेपर स्टॉक्स (Paper Stocks) में अचानक एक अनोखी रैली देखने को मिली है!
+
+दूसरी तरफ, SEBI ने FPIs के लिए नियमों में ढील दी है, SME IPOs के नियमों को सख्त किया है और UPSI यानी Unpublished Price Sensitive Information वाली घटनाओं पर ऑटोमेटेड ट्रेडिंग पर नए प्रतिबंध लगाने का प्रस्ताव दिया है। वहीं, GQG Partners ने भारतीय बाजार में भारी बिकवाली करके एक बड़ा यू-टर्न लिया है।
+
+आज के इस 18 से 20 मिनट के स्पेशल एपिसोड में हम 25 दिसंबर 2026 तक के बाजार के पूरे माहौल का 360-डिग्री विश्लेषण करेंगे। निफ्टी 50, सेंसेक्स, ग्लोबल मार्केट्स, सेक्टर-वाइज परफॉर्मेंस, बड़े कॉर्पोरेट सौदे, और 2027 के लिए एक्सपर्ट्स के टॉप पिक स्टॉक्स — हर एक पहलू को गहराई से समझेंगे। 
+
+अगर आप बाजार में नए हैं या एक अनुभवी निवेशक हैं, तो आज का यह वीडियो आपके पोर्टफोलियो और 2027 की ट्रेडिंग रणनीति के लिए बेहद महत्वपूर्ण होने वाला है। तो बिना किसी देरी के, चलिए शुरू करते हैं!
+
+---
+
+## 2. Today's Indian Stock Market Overview (भारतीय शेयर बाजार का अवलोकन)
+
+**(Visual Suggestion: Stock ticker running at the bottom, heat map of Nifty 50 showing mixed signals, chart comparing Nifty's 2026 overall performance.)**
+
+**Host:**  
+आइए सबसे पहले भारतीय शेयर बाजार की मौजूदा स्थिति और ओवरऑल मूड को समझते हैं।
+
+साल 2026 का अंत भारतीय बाजारों के लिए थोड़ा मिले-जुले संकेतों के साथ हो रहा है। अगर हम बड़े सूचकांकों की बात करें, तो Nifty 50 जहां 25,280.40 के स्तर पर कारोबार कर रहा है, वहीं BSE Sensex 82,179.20 के स्तर पर बना हुआ है। हालिया कारोबारी सत्रों में बाजार पर दबाव साफ देखा गया है। पिछले सत्र में सेंसेक्स जहां CAS (Centralized Automated System / Regulatory updates) के बाद 786 अंक टूटकर बंद हुआ था, वहीं निफ्टी भी 25,300 के अहम साइकोलॉजिकल स्तर के नीचे फिसल गया था।
+
+वर्ष 2026 का पूरा लेखा-जोखा देखें, तो निफ्टी 50 इस साल लगभग 4% गिरा है। लेकिन इस व्यापक बाजार की कमजोरी के बावजूद, स्टॉक-स्पेसिफिक एक्शन भरपूर देखने को मिला है। एक तरफ जहां वर्ष 2026 के टॉप 5 वेल्थ डिस्ट्रॉयर्स (Wealth Destroyers) में शामिल शेयरों ने निवेशकों की पूंजी को 96% तक स्वाहा कर दिया, वहीं दूसरी तरफ Eternal और Adani Ports जैसे 10 चुनिंदा Nifty स्टॉक्स ने बाजार की कमजोरी को मात देकर अपने निवेशकों को शानदार सुरक्षा और रिटर्न दिए हैं।
+
+बाजार में इस समय वॉल्यूम थोड़ा धीमा है क्योंकि क्रिसमस और नए साल की छुट्टियों के कारण ग्लोबल इंस्टीट्यूशनल इनवेस्टर्स (FIIs) हॉलिडे मूड में हैं। लेकिन खबरों और नियमों के मोर्चे पर डी-स्ट्रीट (Dalal Street) पर काफी गहमागहमी है।
+
+---
+
+## 3. Nifty 50 Analysis (निफ्टी 50 का विस्तृत विश्लेषण)
+
+**(Visual Suggestion: Nifty 50 Technical Chart displaying the 25,280.40 level, key support zones near 25,000, 200-DMA references, and outperforming stocks list.)**
+
+**Host:**  
+अब बात करते हैं बाजार के मुख्य बेंचमार्क **Nifty 50** की।
+
+निफ्टी इस समय **25,280.40** के स्तर पर खड़ा है। हाल ही में 25,300 के सपोर्ट लेवल का टूटना यह दर्शाता है कि शॉर्ट-टर्म में बेयर्स (Bears) का दबदबा बना हुआ है। हालिया गिरावट में Tech Mahindra और BEL जैसे बड़े निफ्टी घटकों में 3% से ज्यादा की गिरावट ने इंडेक्स को नीचे धकेलने में बड़ी भूमिका निभाई।
+
+**टेक्निकल और आउटपरफॉर्मिंग स्टॉक्स की स्थिति:**
+* **2026 Outperformers:** पूरे 2026 में निफ्टी की 4% की गिरावट के बावजूद Eternal और Adani Ports जैसे शेयरों ने आउटपरफॉर्म किया है। Eternal के चार्ट पर हाल ही में **White Marubozu** पैटर्न देखा गया है, जो इस बात का संकेत है कि बायर्स (Buyers) इस शेयर में हर गिरावट पर आक्रामक रूप से खरीदारी कर रहे हैं।
+* **RSI और Moving Averages:** हालिया डेटा के मुताबिक, जहां कुछ चुनिंदा स्टॉक्स (जैसे JBM Auto) में RSI Trending Up का सिग्नल दिखा है और 4 स्टॉक्स ने अपने 200-DMA (Day Moving Average) के ऊपर पॉजिटिव ब्रेकआउट दिया है, वहीं Nifty 50 का ओवरऑल स्ट्रक्चर अभी कंसोलिडेशन और प्रेशर का सामना कर रहा है।
+
+**सपोर्ट और रेजिस्टेंस लेवल्स:**
+निफ्टी के लिए अब इमीडिएट सपोर्ट 25,200 से 25,150 के ज़ोन में देखा जा रहा है। अगर निफ्टी इस सपोर्ट को तोड़ता है, तो बाजार 25,000 के मुख्य साइकोलॉजिकल स्तर का परीक्षण कर सकता है। वहीं ऊपर की तरफ, जब तक निफ्टी दोबारा 25,450 और 25,500 के स्तरों को पार करके टिकता नहीं है, तब तक हर उछाल पर बिकवाली का दबाव (Sell on Rise) देखने को मिल सकता है।
+
+---
+
+## 4. Sensex Analysis (सेंसेक्स का विश्लेषण)
+
+**(Visual Suggestion: Sensex chart showcasing 82,179.20 level, highlighting drag from IT and Auto sectors, and major index contributors.)**
+
+**Host:**  
+आइए अब रुख करते हैं **BSE Sensex** की ओर।
+
+Sensex वर्तमान में **82,179.20** पर ट्रेड कर रहा है। हालिया सत्र में 786 अंकों की बड़ी गिरावट ने निवेशकों को थोड़ा सतर्क कर दिया है। 
+
+सेंसेक्स की इस गिरावट के पीछे मुख्य रूप से दो बड़े कारण रहे हैं:
+1. **आईटी और टेक शेयरों में बिकवाली:** ग्लोबल टेक सेल-ऑफ और अमेरिका में सेमीकंडक्टर प्रतिबंधों के बीच भारतीय आईटी शेयरों पर दबाव बना हुआ है।
+2. **बैंकिंग और ऑटो सेक्टर में प्रॉफिट बुकिंग:** हालिया हफ्तों में बैंकिंग और ऑटो दिग्गजों में एफआईआई की ओर से बिकवाली देखी गई है।
+
+हालांकि, सेंसेक्स का 82,000 के ऊपर बने रहना लंबी अवधि के निवेशकों के लिए एक राहत की बात है। अगर हम व्यापक नजरिया रखें, तो सेंसेक्स में 81,500 एक बहुत ही मजबूत सपोर्ट बेस के रूप में उभर रहा है। यदि आगामी कारोबारी सत्रों में 81,500 का स्तर बरकरार रहता है, तो यहां से 2027 की शुरुआत में एक बेस-बिल्डिंग स्ट्रक्चर देखने को मिल सकता है।
+
+---
+
+## 5. Top Important Market News (आज की मुख्य बाजार खबरें)
+
+**(Visual Suggestion: News round-up screen split into 4 major tiles: Cyber Attack Surge, SEBI Regulations, FPI &amp; GQG U-Turn, Budget 2027 &amp; Pay Commission.)**
+
+**Host:**  
+दोस्तों, अब बढ़ते हैं आज के सबसे महत्वपूर्ण सेक्शन की तरफ — **Top Important Market News**! आज 25 दिसंबर 2026 तक की ऐसी 4 बड़ी खबरें हैं जिन्होंने शेयर बाजार के समीकरण बदल दिए हैं:
+
+### खबर 1: साइबर अटैक की लहर, Cybersecurity और Paper Stocks में तूफानी तेजी!
+दुनियाभर में बढ़ते साइबर हमलों (Cyberattacks) के कारण साइबर सुरक्षा से जुड़ी कंपनियों के शेयरों में जबरदस्त उछाल आया है। डेटा के मुताबिक, महज 1 महीने के भीतर 7 साइबर सिक्योरिटी स्टॉक्स ने **72% तक के रिटर्न** दिए हैं! 
+ग्लोबली, 120 साल पुरानी प्रिंटिंग कंपनी Xerox का शेयर 110% से ज्यादा चढ़ चुका है। 
+और सबसे दिलचस्प बात? AI साइबर अटैक के डर से कंपनियां अब दोबारा फिजिकल डॉक्यूमेंटेशन पर ध्यान दे रही हैं, जिससे **पेपर स्टॉक्स (Paper Stocks)** में अचानक तगड़ी रैली आ गई है! दूसरी तरफ, भारत में भी बैंक ऑफ महाराष्ट्र, इंडियन बैंक, सीएसबी बैंक और बैंक ऑफ इंडिया जैसी बैंकिंग संस्थाओं पर साइबर थ्रेट्स के अलर्ट के बाद इन शेयरों पर भी बाजार की नजर बनी हुई है।
+
+### खबर 2: SEBI के ऐतिहासिक फैसले — FPIs को राहत, SME IPOs और UPSI पर कड़े नियम!
+कैपिटल मार्केट रेगुलेटर SEBI ने बाजार की पारदर्शिता और निवेशकों की सुरक्षा के लिए कई बड़े बदलाव किए हैं:
+1. **FPIs के लिए राहत:** SEBI ने Foreign Portfolio Investors (FPIs) के लिए एडिशनल डिस्क्लोजर फ्रेमवर्क की अनिवार्यता को हटाने की मंजूरी दे दी है, जिससे विदेशी फंड्स के लिए भारतीय बाजार में निवेश प्रक्रिया आसान होगी।
+2. **UPSI और ऑटोमेटेड ट्रेडिंग:** SEBI ने प्रस्ताव दिया है कि Unpublished Price Sensitive Information (UPSI) से जुड़ी सभी घटनाओं पर ऑटोमेटेड ट्रेडिंग प्रतिबंधों का विस्तार किया जाए ताकि इनसाइडर ट्रेडिंग पर लगाम लगाई जा सके।
+3. **SME IPO ओवरहाल:** छोटे निवेशकों को जोखिम से बचाने के लिए SEBI ने SME IPO प्लेटफॉर्म के नियमों को और अधिक सख्त बना दिया है।
+
+### खबर 3: GQG Partners का भारत में बड़ा U-Turn!
+GQG Partners, जिसने कभी भारतीय बाजार में लगभग ₹37,000 करोड़ का भारी-भरकम दांव लगाया था, उसने 2026 में अपनी रणनीति में बड़ा बदलाव करते हुए भारी बिकवाली (Heavy Selling) की है। डेटा दिखाता है कि 2026 में FIIs ने पावर, ऑयल और ऑटो जैसे 6 प्रमुख सेक्टर्स में से प्रत्येक से ₹10,000 करोड़ से ज्यादा की निकासी की है। GQG की यह बिकवाली बाजार के लिए एक बड़ा लिक्विडिटी ड्रेन साबित हुई है।
+
+### खबर 4: Budget 2027 और 8वें वेतन आयोग (8th Pay Panel) का ट्रिगर!
+2027 के केंद्रीय बजट की उल्टी गिनती शुरू हो चुकी है। इकोनॉमी और कैपिटल मार्केट्स को लेकर 10 बड़ी उम्मीदें लगाई जा रही हैं। इसी बीच, क्रेडिट रेटिंग एजेंसी ICRA की मुख्य अर्थशास्त्री अदिति नायर (Aditi Nayar) के अनुसार, **8th Pay Commission** भारतीय अर्थव्यवस्था में कंजम्पशन (खपत) के लिए अगला सबसे बड़ा ग्रोथ ट्रिगर साबित होने वाला है, जिससे एफएमसीजी, ऑटो और कंज्यूमर ड्यूरेबल्स सेक्टर्स को सीधा फायदा मिल सकता है।
+
+---
+
+## 6. Sector-Wise Discussion (सेक्टर अनुसार विस्तृत चर्चा)
+
+**(Visual Suggestion: Sectoral performance dashboard showing IT, Banking, PSUs, and Commodities with relevant icons.)**
+
+**Host:**  
+आइए अब अलग-अलग सेक्टर्स की परफॉरमेंस और उनके लिए आ रहे आउटलुक का विश्लेषण करते हैं।
+
+### 1. IT Sector (सूचना प्रौद्योगिकी)
+IT सेक्टर के लिए Q3 प्रीव्यू आ चुका है। ब्रोकर्स जैसे **Motilal Oswal** के मुताबिक, आईटी कंपनियों में ग्रोथ तो बनी रहेगी, लेकिन मार्जिन प्रेशर (Margin Pressure) भी बना रहेगा। हालांकि, वैल्यूएशन के लिहाज से कुछ चुनिंदा टेक स्टॉक्स आकर्षक दिख रहे हैं।
+* **2027 के लिए एक्सपर्ट्स के पसंदीदा IT स्टॉक्स:** एक्सपर्ट्स ने TCS, Infosys, HCL Tech और Coforge समेत 10 चुनिंदा IT शेयर्स में 16% तक के रिटर्न की संभावना जताई है।
+* दूसरी तरफ, AI डिसरप्शन (AI Disruption) का असर टेक दिग्गजों की वेल्थ पर भी पड़ा है। फोर्ब्स इंडिया की लिस्ट में AI बदलावों के कारण कुछ बड़े प्रमोटर्स की नेट वर्थ पर असर देखने को मिला है।
+
+### 2. Banking &amp; Financial Services (बैंकिंग और वित्तीय सेवाएं)
+Bank Nifty में इस हफ्ते बड़ी गिरावट दर्ज की गई है। **Bank Nifty इंडेक्स इस हफ्ते लगभग 1,000 पॉइंट क्रैश होकर अपने 20-DMA (Day Moving Average) के नीचे फिसल गया है।**
+* **Top Bank Picks for 2027:** एक्सपर्ट्स ने बैंकिंग सेक्टर पर भरोसा जताते हुए SBI, ICICI Bank, IDFC First Bank और Yes Bank जैसे 10 शेयरों में 2027 तक 20% तक की बढ़ोतरी का अनुमान जताया है।
+* **AU Small Finance Bank:** वैश्विक ब्रोकरेज फर्म Jefferies, AU Small Finance Bank पर बेहद बुलिश है और उसने इसके लिए लॉन्ग टर्म बाय रेटिंग दी है।
+* **Microfinance Listing:** अनन्या बिड़ला की कंपनी Swatantra की D-Street पर सफल लिस्टिंग हुई, जहां उन्होंने Kotak Bank के पहले सहयोग को याद किया।
+
+### 3. Railway &amp; PSU Sector (रेलवे और पीएसयू स्टॉक्स)
+रेलवे और पीएसयू स्टॉक्स में डिविडेंड और बजट से पहले की खरीदारी देखी जा रही है।
+* **Upcoming Dividends (Dec 28 - Jan 1):** अगले हफ्ते Indian Oil (IOC), IRCON, RVNL, और IRCTC जैसी पीएसयू कंपनियां एक्स-डिविडेंड होने जा रही हैं।
+* **2026 Railway Dividend Comparison:** अगर 2026 में डिविडेंड पेआउट की बात करें, तो RVNL, IRFC, RailTel और IRCTC में से रेलवे पीएसयू डिविडेंड यील्ड के मामले में अलग-अलग प्रदर्शन देखने को मिला है।
+* **Pre-Budget PSU Picks:** एक्सपर्ट्स ने Budget 2027 से पहले GAIL, PNB और HAL जैसे दिग्गजों को खरीदने की सलाह दी है।
+
+### 4. Metals, Rare Earth &amp; Commodities
+* **Rare Earth Rally:** चाइना द्वारा रेयर-अर्थ एक्सपोर्ट्स पर पाबंदी (Rare-earth curbs) लगाने की घोषणा के बाद **REalloys** और ग्लोबल मार्केट में **MP Materials** (13% तेजी) व USA Rare Earth जैसे स्टॉक्स में बड़ा उछाल देखा गया है।
+* **Gold &amp; Silver Outlook:** एमसीएक्स पर सोने के भाव अपने ऑल-टाइम रिकॉर्ड हाई से लगभग **30% नीचे** आ चुके हैं। AI बबल बर्स्ट की आशंकाओं और अमेरिकी फेडरल रिजर्व द्वारा ब्याज दरें बढ़ाने की उम्मीदों के चलते सोना और चांदी सुस्त रहे हैं। विशेषज्ञ 2027 के लिए गोल्ड में सही एसेट एलोकेशन की सलाह दे रहे हैं।
+
+---
+
+## 7. Important Companies Mentioned in the News (प्रमुख कंपनियां)
+
+**(Visual Suggestion: On-screen cards highlighting company logos and key operational statistics.)**
+
+**Host:**  
+आइए अब उन कंपनियों पर नजर डालते हैं जो हालिया खबरों और घटनाक्रमों के कारण चर्चा में हैं:
+
+1. **Eternal:** निफ्टी 50 की इस कंपनी ने 2026 की व्यापक गिरावट के बावजूद आउटपरफॉर्म किया है। हाल ही में इसके चार्ट पर **White Marubozu** बुलिश कैंडलस्टिक पैटर्न दिखा है।
+2. **Groww:** फिनटेक स्पेस में बड़ा मील का पत्थर! Groww के शेयर्स में 3 महीने में 22% की तेजी आई है और यह भारत का पहला ऐसा इन्वेस्टमेंट प्लेटफॉर्म बन गया है जिसने **5 करोड़ (50 Million) डिमैट अकाउंट्स** का आंकड़ा पार कर लिया है।
+3. **Sterlite Tech (STL):** 1 साल में **456% का मल्टीबैगर रिटर्न** देने के बाद, स्टरलाइट टेक को ₹906 करोड़ का बड़ा हाइपरबॉलर/हाइपरस्केलर ऑर्डर मिला है। क्या 2027 में ऑप्टिकल फाइबर की मांग इसे और ऊपर ले जाएगी? इस पर नजर रहेगी।
+4. **Aditya Birla Group:** आदित्य बिड़ला समूह ने Shell से **Sprng Energy** का अधिग्रहण पूरा कर लिया है। यह सौदा ₹17,200 करोड़ का है, जो रिन्यूएबल एनर्जी सेक्टर में बिड़ला ग्रुप की स्थिति को बेहद मजबूत बनाएगा।
+5. **Bosch:** ऑटो एंसिलरी दिग्गज Bosch हाल ही में अपने VWAP (Volume Weighted Average Price) के ऊपर बंद हुआ और इसने 52-हफ्तों का नया हाई बनाया है। पिछले एक महीने में यह शेयर 33% तक उछला है।
+6. **Tube Investments of India:** यह शेयर दबाव में है और हाल ही में 52-हफ्तों के निचले स्तर (52-week low) पर पहुंच गया है, जिसमें 1 महीने के अंदर 10% तक की गिरावट आई है।
+7. **Ashish Kacholia Portfolio:** दिग्गज निवेशक आशीष कचोलिया ने 2026 में अपने पोर्टफोलियो में 4 नए शेयर जोड़े हैं, जिनकी होल्डिंग पर रिटेल निवेशकों की करीबी नजर है।
+8. **Tata Sons Shareholding:** हालिया रिपोर्ट के अनुसार, टाटा ग्रुप की 7 कंपनियां (जैसे Tata Steel, Tata Chemicals, TMPV, Tata Power, Tata Investment आदि) मिलकर Tata Sons में 11.9% की हिस्सेदारी रखती हैं।
+9. **Ramco Cements:** कमजोर मांग के कारण कंपनी के विस्तार प्लान पर थोड़ा दबाव देखा जा रहा है।
+10. **RR Kabel:** केबल शेयर पिछले 3 महीनों में 38% गिर चुका है। ब्रोकरेज हाउस Choice इसे एक वैल्यू बाय मान रहा है और 50% अपसाइड का टारगेट दे रहा है।
+
+---
+
+## 8. Global Market Impact (ग्लोबल मार्केट्स का भारतीय बाजार पर असर)
+
+**(Visual Suggestion: World map highlighting US (Wall Street), Japan (Nikkei), China (Yuan), and Crude Oil barrels.)**
+
+**Host:**  
+भारतीय बाजार कभी भी अलग-थलग काम नहीं करते। आइए देखें कि वैश्विक बाजारों से क्या संकेत मिल रहे हैं:
+
+### 1. US Markets (क्रिसमस ईव की तेजी)
+क्रिसमस पूर्व संध्या (Christmas Eve) पर अमेरिकी बाजारों में बढ़त दर्ज की गई। 
+* **Santa Rally &amp; Megacaps:** वॉल स्ट्रीट पर ट्रेड ऑप्टिमाइज्म (व्यापारिक सकारात्मकता) और Nvidia जैसे टेक दिग्गजों की बदौलत तेजी रही।
+* **Anthropic Stock Skyrocketing:** एआई कंपनी Anthropic का शेयर 1 महीने में **92% चढ़कर** अपने 52-हफ्तों के उच्चतम स्तर पर पहुंच गया।
+* **Michael Burry Wager:** 'The Big Short' फेम माइकल बरी ने यूके हाउसिंग मार्केट पर दांव लगाया है और साथ ही Nvidia के बाद सेमीकंडक्टर स्पेस में अगली बड़ी कंपनी पर बुलिश बेट लगाई है।
+* **Trump Chip Crackdown:** अमेरिकी राष्ट्रपति डोनाल्ड ट्रंप द्वारा चीन पर चिप कड़े नियमों (Chip curbs) के हस्ताक्षर की खबरों से टेक स्टॉक्स में मिला-जुला रुख रहा। Intel और AMD के शेयरों में 8% तक की गिरावट देखी गई।
+
+### 2. Asian Markets (जापान और चीन)
+* **Japan (Nikkei):** वॉल स्ट्रीट के पिछले टेक नुकसान को दर्शाते हुए निकेई में गिरावट रही। हालांकि, 2026 में जापान के स्टॉक्स में विदेशी निवेश (Foreign Inflows) 13 साल के उच्चतम स्तर पर पहुंचने के लिए तैयार है।
+* **China (Yuan):** अमेरिका के चिप प्रतिबंधों के कारण चीन का युआन कमजोर हुआ है। चीनी अधिकारियों द्वारा मिड-डे में दिए गए दुर्लभ बयानों के बावजूद चीनी शेयर अपनी शुरुआती तेजी को बरकरार नहीं रख सके।
+
+### 3. Crude Oil &amp; Currency (क्रूड ऑयल और रुपया)
+* **Oil Prices Drop/Steady:** कच्चे तेल की कीमतों में नरमी आई है क्योंकि डोनाल्ड ट्रंप द्वारा ईरान पर तुरंत सैन्य कार्रवाई से इनकार करने के बाद स्ट्रेट ऑफ होर्मुज (Hormuz flows) से सप्लाई रुकने की आशंकाएं कम हो गई हैं।
+* **Indian Rupee (INR):** कच्चे तेल के झटकों और साल के अंत में आउटफ्लो के कारण भारतीय रुपया 16 हफ्तों में अपनी सबसे तेज साप्ताहिक गिरावट का शिकार हुआ। UBI (Union Bank of India) के अनुसार, मजबूत डॉलर के चलते रुपया **92 से 94 प्रति डॉलर** की रेंज में मंडराता रह सकता है।
+
+---
+
+## 9. FII / DII Discussion (FII और DII गतिविधियों की चर्चा)
+
+**(Visual Suggestion: FII/DII flow charts, highlighting CY26 sector withdrawal figures.)**
+
+**Host:**  
+अब बात करते हैं बाजार की रीढ़ — FIIs (Foreign Institutional Investors) और DIIs (Domestic Institutional Investors) के लिक्विडिटी ट्रेंड्स की।
+
+*नोट: आज 25 दिसंबर 2026 को क्रिसमस की छुट्टी के कारण आज के विशिष्ट दैनिक FII/DII नेट बाय/सेल आंकड़े उपलब्ध नहीं हैं। लेकिन 2026 के ओवरऑल ट्रेंड्स का आधिकारिक डेटा हमारे पास मौजूद है।*
+
+**CY26 में FII का ट्रेंड:**
+साल 2026 विदेशी संस्थागत निवेशकों (FIIs) के लिए भारी बिकवाली का साल रहा है। डेटा के अनुसार:
+* FIIs ने 2026 में **6 प्रमुख सेक्टर्स** (जिन्हें पॉवर, ऑयल और ऑटो शामिल हैं) में से प्रत्येक से **₹10,000 करोड़ से अधिक की राशि निकाली** है।
+* GQG Partners जैसी वैश्विक निवेश फर्मों का भारत में भारी बिकवाल बनना यह दर्शाता है कि उच्च वैल्यूएशन और मजबूत अमेरिकी डॉलर के कारण विदेशी फंड्स ने अपनी पूंजी को अन्य बाजारों या बॉन्ड्स की ओर री-एलोकेट किया है।
+
+**DII की भूमिका:**
+दूसरी ओर, भारतीय डोमेस्टिक म्यूचुअल फंड्स और रिटेल निवेशकों की SIP इनफ्लो ने बाजार को एक बड़ा क्रैश होने से बचाया है। Groww जैसे प्लेटफॉर्म्स पर 5 करोड़ डिमैट खातों का होना इस बात का प्रमाण है कि भारतीय रिटेल निवेशक हर गिरावट में खरीदारी (Buy on Dips) करने के लिए तैयार खड़े हैं।
+
+---
+
+## 10. Corporate Developments &amp; IPO/Deal Action (कारपोरेट घोषणाएं और आईपीओ)
+
+**(Visual Suggestion: Graphics of IPO names like Quest Global, Straive, Vertis InvIT, along with merger figures.)**
+
+**Host:**  
+प्राइमरी मार्केट और कॉरपोरेट जगत से आज कई बड़ी खबरें निकलकर आई हैं:
+
+### 1. IPO और DRHP फाइलिंग्स
+* **Quest Global IPO:** कार्लाइल (Carlyle) समर्थित इंजीनियरिंग और R&amp;D सेवा प्रदाता **Quest Global** ने **$1.2 बिलियन (लगभग ₹10,000 करोड़+)** के विशाल IPO के लिए दस्तावेज दाखिल किए हैं।
+* **Straive IPO:** EQT-समर्थित डेटा और एआई समाधान कंपनी Straive ने **₹3,000 करोड़** के IPO के लिए DRHP दाखिल किया है। यह पूरा इश्यू ऑफर फॉर सेल (OFS) होगा।
+* **Vertis InvIT:** KKR-समर्थित Vertis InvIT ने पब्लिक ऑफर के लिए ड्राफ्ट पेपर फाइल किए हैं।
+
+### 2. स्टार्टअप और फंड लॉन्च
+* **Longshot Capital:** Unacademy के सह-संस्थापक रोमन सैनी और सुमित जैन ने **₹700 करोड़ का 'Longshot Capital'** फंड लॉन्च किया है, जो एआई (AI) और डीपटेक (Deeptech) स्टार्टअप्स को फंडिंग देगा।
+* **Sarvam AI Results:** भारतीय AI स्टार्टअप Sarvam AI के FY26 परिणाम घोषित हुए हैं। GPU और इंफ्रास्ट्रक्चर खर्च 6 गुना बढ़ने के कारण कंपनी का शुद्ध घाटा (Net Loss) बढ़कर **₹366 करोड़** हो गया है।
+* **New Social Platform:** एक इंडो-फिनिश फर्म ने इंस्टाग्राम को टक्कर देने के लिए 70% क्रिएटर रेवेन्यू शेयर और ₹150 करोड़ के डेटा सेंटर प्लान के साथ एक नया प्लेटफॉर्म लॉन्च किया है।
+
+### 3. कॉर्पोरेट विवाद
+* **Vinayak Pai Exit Payout:** टाटा प्रोजेक्ट्स के पूर्व सीईओ विनायक पाई **₹20.54 करोड़ के एग्जिट पेआउट** विवाद को लेकर सुर्खियों में हैं।
+
+---
+
+## 11. Important Factors for the Next Trading Session (अगले ट्रेडिंग सेशन के कारक)
+
+**(Visual Suggestion: Checklist graphic listing key events to watch for Monday's market open.)**
+
+**Host:**  
+जब 28 दिसंबर (सोमवार) को अगला ट्रेडिंग सेशन शुरू होगा, तो निवेशकों और ट्रेडर्स को किन प्रमुख ट्रिगर्स का ध्यान रखना चाहिए? आइए नोट करते हैं:
+
+1. **Banking Cyberattack Alert:** बैंक ऑफ महाराष्ट्र, इंडियन बैंक, सीएसबी बैंक और बैंक ऑफ इंडिया के शेयरों पर नजर रखें, क्योंकि साइबर थ्रेट्स की खबरों के बाद इन पर वोलैटिलिटी देखी जा सकती है।
+2. **Upcoming PSU Dividend Record Dates:** 28 दिसंबर से 1 जनवरी के बीच Indian Oil (IOC), IRCON, RVNL, और IRCTC एक्स-डिविडेंड होंगे। डिविडेंड कैप्चर करने वाले ट्रेडर्स की गतिविधि बढ़ेगी।
+3. **Bank Nifty Technical Levels:** क्या Bank Nifty अपने 20-DMA के नीचे और गिरता है या 1,000 पॉइंट की गिरावट के बाद कोई बाउंस-बैक दिखाता है?
+4. **Global Semiconductor &amp; Tech News:** अमेरिका द्वारा चीन पर नए चिप प्रतिबंधों और Nvidia/Anthropic के मूवमेंट का असर सोमवार को भारतीय आईटी सेक्टर्स पर दिखेगा।
+5. **Crude &amp; Currency:** क्या रुपया 92.71 से गिरकर 93-94 के स्तर की तरफ बढ़ता है या कच्चे तेल की सुस्ती से इसे सहारा मिलता है।
+
+---
+
+## 12. What Investors Should Monitor (निवेशकों के लिए मार्गदर्शन)
+
+**(Visual Suggestion: Educational graphic showing 4 pillars of portfolio monitoring: Policy, Valuation, Sector Rotation, Macro.)**
+
+**Host:**  
+साल 2026 के आखिरी दिनों में निवेशकों को अपनी रणनीति कैसे बनानी चाहिए? यहाँ 4 महत्वपूर्ण बातें हैं जिन्हें आपको मॉनिटर करना चाहिए:
+
+1. **Budget 2027 Strategy:** बजट 2027 की उम्मीदों के आधार पर पीएसयू (GAIL, PNB, HAL), इंफ्रास्ट्रक्चर और कंजम्पशन स्टॉक्स (8th Pay panel ट्रिगर) में सिस्टमिक निवेश की योजना बनाएं।
+2. **Cybersecurity &amp; Paper Sector Opportunity:** साइबर हमलों से उत्पन्न स्थिति केवल एक अल्पकालिक लहर है या दीर्घकालिक ट्रेंड? स्टॉक्स में बिना रिसर्च के केवल FOMO (Fear of Missing Out) में आकर टॉप पर खरीदारी न करें।
+3. **New E-Commerce Rules (Jan 1, 2027):** 1 जनवरी 2027 से ई-कॉमर्स प्लेटफॉर्म्स के लिए भ्रामक विज्ञापनों और डिस्काउंट्स पर कड़े नियम लागू हो रहे हैं। कंज्यूमर टेक और क्विक-कॉमर्स कंपनियों के मार्जिन पर इसके प्रभाव को ट्रैक करें।
+4. **Asset Allocation:** चूंकि गोल्ड अपने ऑल-टाइम हाई से 30% नीचे आ चुका है और बॉन्ड्स (Bonds) एआई बिकवाली के खिलाफ एक अच्छा प्रोटेक्शन दे रहे हैं, इसलिए अपने पोर्टफोलियो को केवल इक्विटी तक सीमित न रखें।
+
+---
+
+## 13. Educational Market Lesson (एजुकेशनल मार्केट सबक)
+
+**(Visual Suggestion: Whiteboard diagram explaining 'White Marubozu Pattern' and 'VWAP Breakout' with real examples of Eternal and Bosch.)**
+
+**Host:**  
+दोस्तों, हमारे हर वीडियो का एक उद्देश्य आपको एक बेहतर और समझदार निवेशक बनाना भी होता है। आज के **Educational Market Lesson** में हम दो महत्वपूर्ण टेक्निकल कॉन्सेप्ट्स और एक मैक्रो-ट्रेंड को समझेंगे जो आज की खबरों में सामने आए हैं:
+
+### 1. White Marubozu Pattern (व्हाइट मारूबोज़ू पैटर्न)
+आज हमने देखा कि **Eternal** शेयर के चार्ट पर 'White Marubozu' पैटर्न बना है। 
+* **यह क्या होता है?** मारूबोज़ू एक जापानी कैंडलस्टिक पैटर्न है जिसमें कैंडल की कोई अपर या लोअर शैडो (Wick) नहीं होती, या नाममात्र की होती है।
+* **इसका मतलब क्या है?** इसका मतलब है कि बाजार खुलते ही खरीदार (Buyers) पूरी तरह से नियंत्रण में थे और उन्होंने शेयर को दिन के उच्चतम स्तर (High) के पास बंद कराया। जब गिरते हुए बाजार (जैसे निफ्टी में 4% की गिरावट) में कोई शेयर White Marubozu बनाता है, तो वह अत्यधिक मजबूत संस्थागत खरीदारी का संकेत देता है।
+
+### 2. VWAP Breakout (वीवैप ब्रेकआउट)
+**Bosch** जैसे शेयरों में VWAP के ऊपर क्लोजिंग देखी गई।
+* **VWAP (Volume Weighted Average Price)** दिन भर के वॉल्यूम और प्राइस का औसत होता है।
+* जब कोई शेयर VWAP के ऊपर लगातार ट्रेड करके बंद होता है, तो इसका अर्थ है कि बड़े बायर्स औसत कीमत से ऊपर भी माल खरीदने को तैयार हैं। यह इंट्राडे और स्विंग ट्रेडर्स के लिए एक बुलिश कन्फर्मेशन होता है।
+
+### 3. Threat-Driven Sector Rotation (खतरे से नई अपॉर्चुनिटी)
+आज का सबसे बड़ा सबक यह है कि बाजार में खतरे भी अवसर लाते हैं। जैसे ही एआई और साइबर अटैक का खतरा बढ़ा, डिजिटल सुरक्षा कंपनियों के साथ-साथ पारंपरिक **Paper Stocks** (कागजी दस्तावेजों की मांग बढ़ने की उम्मीद में) में रैली आ गई। एक सफल निवेशक वही है जो दुनिया में हो रहे बदलावों से यह समझ सके कि किस अप्रत्यक्ष (indirect) सेक्टर को इसका फायदा मिलेगा!
+
+---
+
+## 14. Conclusion (निष्कर्ष)
+
+**(Visual Suggestion: Host returning to full screen, summarizing key takeaways with a festive/New Year backdrop.)**
+
+**Host:**  
+तो दोस्तों, यह था 25 दिसंबर 2026 तक के भारतीय और वैश्विक शेयर बाजार का पूरा लेखा-जोखा!
+
+साल 2026 भले ही निफ्टी के लिए 4% की गिरावट का साल रहा हो, लेकिन इसने हमें सिखाया है कि सही स्टॉक सिलेक्शन, अनुशासित एसेट एलोकेशन और न्यूज-फ्लो पर नजर रखकर गिरते बाजार में भी बेहतरीन रिटर्न कमाए जा सकते हैं। 
+
+चाहे वह Cybersecurity स्टॉक्स की 72% की रैली हो, Sterlite Tech का 456% का मल्टीबैगर सफर हो, या SEBI के नए नियम — 2027 की शुरुआत से पहले अपने पोर्टफोलियो को री-बैलेंस करने का यह सही समय है।
+
+अगर आपको आज का यह विस्तृत और तथ्यात्मक विश्लेषण पसंद आया हो, तो इस वीडियो को **Like** जरूर करें, अपने निवेशक दोस्तों के साथ **Share** करें, और हमारे चैनल को **Subscribe** करके बेल आइकन दबाना न भूलें।
+
+कमेंट सेक्शन में हमें जरूर बताएं: **क्या आपके पोर्टफोलियो में Cybersecurity या Railway PSU स्टॉक्स में से कोई शेयर है?** 
+
+आप सभी को एक बार फिर से मैरी क्रिसमस! मिलते हैं अगले वीडियो में, तब तक के लिए हैप्पी इन्वेस्टिंग और टेक केयर!
+
+---
+
+## 15. Financial Disclaimer (वित्तीय अस्वीकरण)
+
+**(Visual Suggestion: Text disclaimer graphic displayed prominently on screen with background voiceover.)**
+
+**Host (Voiceover):**  
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+*(हिंदी रूपांतरण: यह वीडियो केवल शैक्षणिक और सूचनात्मक उद्देश्यों के लिए है और इसे वित्तीय सलाह न माना जाए। कोई भी निवेश निर्णय लेने से पहले कृपया अपना स्वयं का शोध करें या किसी योग्य वित्तीय सलाहकार से परामर्श लें।)*
+
+---
+
+# ADD-ON DELIVERABLES
+
+### SEO TITLE:
+Stock Market 25 Dec 2026: Nifty Below 25300 | Cybersecurity Stocks Up 72% | Budget 2027 &amp; Top Picks
+
+### THUMBNAIL TEXT:
+* **Line 1:** 2026 Market Summary &amp; 2027 Picks!
+* **Line 2:** Cyber Stocks +72% | SEBI Big Rules
+* **Badge:** Nifty: 25,280 | Sensex: 82,179
+
+### VIDEO DESCRIPTION:
+Welcome to our daily stock market update for 25 December 2026! In this comprehensive analysis, we decode the Indian Stock Market trends as Nifty 50 trades at 25,280.40 and Sensex stands at 82,179.20.
+
+**Key Topics Covered in Today's Video:**
+1. **Nifty 50 &amp; Sensex Analysis:** Year-end performance of 2026, outperforming stocks like Eternal and Adani Ports defying Nifty's 4% dip.
+2. **Cybersecurity Wave &amp; Paper Stocks Rally:** How global cyberattack fears pushed cybersecurity shares up 72% in a month and created a unique surge in paper stocks.
+3. **SEBI Major Regulations:** Relaxation for FPIs, tighter restrictions on UPSI events automated trading, and SME IPO overhauls explained.
+4. **GQG Partners U-Turn:** Heavy selling by FIIs across 6 major sectors in CY26.
+5. **Sector &amp; Stock Action:** Motilal Oswal Q3 IT preview, Jefferies target on AU Small Finance Bank, Sterlite Tech ₹906 Cr order, Groww hitting 5 Cr Demat accounts, and Aditya Birla's ₹17,200 Cr Sprng Energy deal.
+6. **IPO &amp; Startup Updates:** Quest Global $1.2B IPO, Straive ₹3000 Cr DRHP, Unacademy founders launch ₹700 Cr AI fund.
+7. **Educational Market Lesson:** Understanding White Marubozu Pattern &amp; VWAP Breakouts.
+
+*Disclaimer: This video is for educational and informational purposes only and is not financial advice.*
+
+### HASHTAGS:
+#StockMarketIndia #Nifty50 #Sensex #CybersecurityStocks #SEBIRules #Budget2027 #ShareMarketHindi #StockMarketNews #Eternal #SterliteTech #Groww #FIISelling #IndianStockMarket2026
+
+### PINNED COMMENT:
+📌 **आज की मुख्य चर्चा:**  
+क्या आपके पोर्टफोलियो में Cybersecurity, Railway PSUs या Eternal जैसे 2026 के आउटपरफॉर्मर शेयर्स मौजूद हैं? 2027 के बजट से पहले आपकी क्या रणनीति है? कमेंट्स में जरूर शेयर करें!  
+
+*याद रखें: यह वीडियो केवल एजुकेशन के लिए है। किसी भी शेयर में निवेश करने से पहले अपने फाइनेंशियल एडवाइजर से सलाह जरूर लें।* 👇
+
+### CHAPTER TIMESTAMPS:
+- `00:00` - Opening Hook &amp; Christmas Market Summary
+- `01:45` - Today's Indian Stock Market Overview
+- `03:30` - Nifty 50 Detailed Analysis (25,280.40)
+- `05:15` - Sensex Technical Review (82,179.20)
+- `06:45` - Top 4 Market News: Cyber Security, SEBI Rules, GQG Selling
+- `09:30` - Sector-Wise Analysis: IT, Banking, PSUs &amp; Rare Earth
+- `11:45` - Major Company Updates: Groww, Sterlite Tech, Aditya Birla
+- `13:50` - Global Markets Impact: Wall Street, Japan, Oil &amp; Rupee (92-94/$)
+- `15:20` - FII &amp; DII Liquidity Trends in CY26
+- `16:30` - Corporate Announcements, IPOs &amp; AI Startups
+- `17:40` - Key Triggers for Next Trading Session
+- `18:40` - Educational Lesson: White Marubozu &amp; VWAP Breakout
+- `19:40` - Conclusion &amp; Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
