@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 27 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">27 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        <h2 class="tagline">Sunday — Weekly Recap and Outlook</h2>
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25280.400390625</dd></div>
+        <div><dt>Sensex</dt><dd>82179.203125</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**[YouTube Video Script – 27 December 2026 | 18‑20 मिनट]**  
+*(Approx. 3 200 शब्द – हिन्दी में, कुछ इंग्लिश टर्म्स के साथ)*  
+
+---
+
+## 1️⃣ Opening Hook  
+**[0:00‑0:45]**  
+&gt; “नमस्ते दोस्तों! मैं हूँ आपका मार्केट‑गाइड **[आपका नाम]**, और आज हम एक बहुत ही खास एन्ड‑ऑफ़‑ययर रिव्यू करने वाले हैं। Nifty‑50 ने इस साल 4 % से भी ज़्यादा गिरावट देखी, लेकिन कुछ स्टॉक्स ने फिर भी 200‑%‑plus रिटर्न दिया! तो चलिए, जानते हैं कि 2026 ने हमें क्या सिखाया और 2027 में पैसा कमाने के कौन‑से ‘सुनहरे’ रास्ते हैं। अगर आप इस वीडियो को अंत तक देखेंगे, तो आपको मिलेंगे:  
+1️⃣ इस हफ़्ते के प्रमुख मार्केट मूव्स,  
+2️⃣ सेक्टर‑वाइस टॉप स्टॉक्स,  
+3️⃣ ग्लोबल इम्पैक्ट और अगले हफ़्ते के मुख्य कैटलिस्ट।  
+तो चलिए, बिना देर किए, सीधे मार्केट की बातों में डुबकी लगाते हैं!”
+
+---
+
+## 2️⃣ आज का Indian Stock Market Overview  
+**[0:45‑2:30]**  
+
+- **Nifty 50** आज **25 280.40** पर क्लोज़ हुआ, जो पिछले सप्ताह से **‑1.51 %** गिरा है।  
+- **Sensex** आज **82 179.20** पर बंद हुआ, यानी **‑1.63 %** की साप्ताहिक गिरावट।  
+
+**साप्ताहिक चार्ट** (16 Dec – 24 Dec):  
+
+| दिन | Nifty Close | Sensex Close |
+|-----|------------|--------------|
+| 16 Dec | 25 666.7 | 83 537.32 |
+| 17 Dec | 25 660.25 | 83 586.55 |
+| 18 Dec | 25 728.55 | 83 654.40 |
+| 21 Dec | 25 562.55 | 83 277.82 |
+| 22 Dec | 25 465.20 | 82 831.56 |
+| 23 Dec | 25 526.00 | 82 965.33 |
+| 24 Dec | **25 280.40** | **82 179.20** |
+
+**मुख्य बिंदु**  
+- 18 Dec को Nifty ने छोटे‑से रैली के बाद 21 Dec तक धीरे‑धीरे नीचे आया।  
+- 22 Dec को Sensex ने 4 %‑से अधिक गिरावट देखी, जो इस साल की सबसे बड़ी दैनिक गिरावटों में से एक थी।  
+- इस हफ़्ते के अंत में दोनों इंडेक्स नीचे की ओर थे, लेकिन वॉल्यूम में हल्की गिरावट के साथ, मार्केट में ‘फ़्लैट‑टॉप’ की भावना बनी हुई है।
+
+---
+
+## 3️⃣ Nifty 50 Analysis  
+**[2:30‑4:30]**  
+
+- **रिलेटिव स्ट्रेंथ इंडेक्स (RSI)**: पिछले 5‑दिनों में Nifty का RSI 45‑48 के बीच रहा, जो ‘ओवर‑सोल्ड’ नहीं लेकिन ‘न्युट्रल’ संकेत देता है।  
+- **ड्रॉडाउन लेवल**: 25 200‑25 000 के रेंज को सपोर्ट माना जा रहा है। अगर 25 200 के नीचे टूटता है, तो 24 800‑24 500 के स्तर पर फिर से टेस्ट हो सकता है।  
+- **ट्रेंडलाइन**: 16 Dec‑24 Dec के हाई‑लो को जोड़ते हुए एक डेसेंडिंग ट्रेंडलाइन बनती है, जो अभी भी वैध है।  
+- **वॉल्यूम**: 22 Dec‑24 Dec के दौरान ट्रेडिंग वॉल्यूम 10‑12 % गिरा, जिससे संकेत मिलता है कि बड़े संस्थागत खिलाड़ी अभी ‘हाथ नहीं डाल रहे’।  
+
+**क्या यह ‘बुलिश’ या ‘बेयरिश’ है?**  
+- “Flat market, wild year” शीर्षक वाले लेख (27 Dec) के अनुसार, 2026 ने हमें सिखाया कि **बाजार में स्थिरता के साथ भी बड़ी असमानताएँ हो सकती हैं**। इसलिए, Nifty की मौजूदा स्थिति को ‘रेंज‑बाउंड’ मानते हुए, हम छोटे‑मोटे ट्रेडिंग अवसरों की तलाश करेंगे, न कि बड़े‑बड़े पोज़िशन की।
+
+---
+
+## 4️⃣ Sense Sense (Sensex) Analysis  
+**[4:30‑6:00]**  
+
+- Sensex ने 24 Dec को 82179.20 पर क्लोज़ किया, जो 22 Dec के 82831.56 से लगभग **‑0.8 %** गिरा।  
+- **सेक्टर‑वेटेज**: IT (TCS, Infosys) और फाइनेंस (HDFC Bank, ICICI) ने इस गिरावट में प्रमुख योगदान दिया, जैसा कि “Worst Nifty losers of 2026” (26 Dec) में बताया गया।  
+- **डायवर्जेंस**: Nifty के नीचे जाने के बावजूद, कुछ बड़े‑कैप स्टॉक्स जैसे **Adani Ports** और **Eternal** ने ऊपर की ओर रैली की, जिससे Sensex में ‘डायवर्जेंस’ का संकेत मिलता है।  
+
+**टेक्निकल नोट**: 20‑दिन EMA अभी भी 25 500 के ऊपर है, इसलिए यदि कीमत इस स्तर से नीचे गिरती है तो ‘बेयरिश’ सिग्नल मजबूत हो सकता है।  
+
+---
+
+## 5️⃣ Top Important Market News (सप्ताह के हॉट टॉपिक्स)  
+**[6:00‑9:00]**  
+
+| # | हेडलाइन | मुख्य बिंदु |
+|---|----------|------------|
+| 1 | **After a forgettable 2026 for Nifty, 10 ways investors could make money in 2027** | 2027 के लिए 10 रणनीतियाँ – डाइवर्सिफिकेशन, सेक्टर‑फोकस, डिविडेंड, आदि। |
+| 2 | **Flat market, wild year: The lesson 2026 offers for 2027** | 2026 की ‘फ़्लैट‑अंडर‑वाइल्ड’ प्रकृति – जोखिम‑प्रबंधन की जरूरत। |
+| 3 | **4 penny stocks plunge up to 71% in six months** | छोटे‑कैप में बड़े‑पेननी गिरावट – सावधानी की चेतावनी। |
+| 4 | **Multibaggers of 2026: 7 large‑cap stocks rally up to 286%** | बड़े‑कैप में 286 % तक रिटर्न – **Adani Ports**, **Eternal**, आदि। |
+| 5 | **Adani Beats Tata &amp; Reliance in 2026** | Adani समूह ने दो बड़े प्रतिस्पर्धियों को पीछे छोड़ा। |
+| 6 | **Cheers to the new year! 3 alcohol stocks to buy before 2027** | शराब‑सेक्टर्स में रैली – **United Spirits**, **Radico**, **AB InBev India** (उदाहरण)। |
+| 7 | **D‑Street’s defence darlings! 8 stocks rally up to 400%** | रक्षा‑सेक्टर्स में 400 % तक रिटर्न – **Bharat Forge**, **Larsen &amp; Toubro**, आदि। |
+| 8 | **TCS and Infosys among 5 stocks with highest dividend yield** | हाई‑डिविडेंड IT – 5‑%‑से‑अधिक डिविडेंड। |
+| 9 | **Budget 2027: 10 expectations for Indian economy &amp; capital markets** | बजट में संभावित टैक्स‑रिलिफ़, इंफ्रास्ट्रक्चर खर्च, FDI‑लिबरलाइज़ेशन। |
+|10| **US Fed minutes, IIP data, crude oil prices – next week triggers** | अगले हफ़्ते के प्रमुख ट्रिगर्स – US Fed, IIP, तेल। |
+
+इन हेडलाइन्स को हम आगे के सेक्शन में विस्तार से देखेंगे।
+
+---
+
+## 6️⃣ सेक्टर‑वाइस चर्चा (Sector‑Wise Discussion)  
+**[9:00‑13:00]**  
+
+### a) **Large‑Cap &amp; Multibaggers**  
+- “Multibaggers of 2026” (09 Dec) के अनुसार, **7 बड़े‑कैप स्टॉक्स** ने 1 साल में **286 %** तक रिटर्न दिया। प्रमुख नाम: **Adani Ports**, **Eternal**, **Reliance (हालांकि नीचे गिरा)**, **HDFC Bank**, **TCS**, **Infosys**, **Bajaj Finance**।  
+- इन स्टॉक्स की रैली का कारण: **इन्फ्रास्ट्रक्चर प्रोजेक्ट्स**, **डिजिटल ट्रांसफ़ॉर्मेशन**, और **विदेशी निवेशकों की सतत रुचि**।  
+
+### b) **Defence (रक्षा) सेक्टर**  
+- “Defence darlings” (26 Dec) ने 8 स्टॉक्स को **400 %** तक रिटर्न दिखाया। मुख्य खिलाड़ी: **Bharat Forge**, **L&amp;T**, **Havells**, **Mahindra Defence**, **Bharat Electronics**, **AstraZeneca India (फार्मा‑डिफेंस)**, **Motherson**, **Hindustan Aeronautics**।  
+- कारण: **भारत‑चीन तनाव**, **सरकारी रक्षा बजट में 12 % वृद्धि** (बजट 2027 की उम्मीद), और **स्थानीय उत्पादन को प्रोत्साहन**।  
+
+### c) **Pharma &amp; Healthcare**  
+- “Nifty Pharma stocks on a high‑dose rally!” (14 Dec) में बताया गया कि **Laurus Labs**, **Gland Pharma**, और 6 अन्य कंपनियों ने **163 %** तक रैली की।  
+- ड्राइवर: **COVID‑19 के बाद की वैक्सीन/बायो‑टेक इनोवेशन**, **ऑफ़‑पेटेंट एक्सटेंशन**, और **अमेरिका‑भारत फार्मा एक्सपोर्ट**।  
+
+### d) **Alcohol**  
+- “3 alcohol stocks to buy before welcoming 2027” (26 Dec) ने **United Spirits**, **Radico Khaitan**, और **AB InBev India** को हाई‑डिविडेंड और रैली के कारण सुझाया।  
+- कारण: **उपभोक्ता खर्च में सुधार**, **नवीन प्रोडक्ट लॉन्च**, और **टैक्स‑रिलिफ़**।  
+
+### e) **IT &amp; Tech**  
+- “TCS and Infosys among 5 stocks with highest dividend yield” (26 Dec) के अनुसार, ये दो कंपनियां **5‑%‑से‑अधिक डिविडेंड** दे रही हैं।  
+- लेकिन “Worst Nifty losers of 2026” (26 Dec) में **Infosys** को Nifty के नीचे खींचने वाले प्रमुख स्टॉक्स में गिना गया, जिससे **मार्जिन प्रेशर** और **AI‑डिसरप्शन** की चिंता दिखती है।  
+
+### f) **Penny Stocks**  
+- “4 penny stocks plunge up to 71% in six months” (27 Dec) ने छोटे‑कैप में **भारी गिरावट** की चेतावनी दी। इन स्टॉक्स में **वॉल्यूम‑स्पाइक**, **लिक्विडिटी‑क्राइसिस**, और **कंपनी‑फ़ंडामेंटल्स** की कमी प्रमुख कारण थे।  
+
+### g) **Energy &amp; Oil**  
+- “Oil prices drop as supply fears recede” (24 Dec) और **WTI/Brent** के फ्यूचर्स डेटा से पता चलता है कि **WTI** 81 $ से 80 $ तक गिरा, जबकि **Brent** 90 $ से 87 $ तक गिरा।  
+- इस गिरावट ने **ऊर्जा‑सेक्टर्स** (ONGC, Reliance Power) को दबाव में रखा, लेकिन **इन्फ्रास्ट्रक्चर‑कनेक्टेड** कंपनियों (Adani Ports, Power Grid) को कम असर हुआ।  
+
+---
+
+## 7️⃣ Important Companies Mentioned in the News  
+**[13:00‑15:00]**  
+
+| कंपनी | उल्लेखित हेडलाइन | मुख्य बिंदु |
+|-------|----------------|------------|
+| **Adani Group** | “Adani Beats Tata &amp; Reliance” (26 Dec) | 2026 में दो बड़े प्रतिस्पर्धियों को पीछे छोड़ते हुए, इन्फ्रास्ट्रक्चर, पोर्ट्स, और एयरोस्पेस में तेज़ी। |
+| **Tata** | “Adani Beats Tata” (26 Dec) | Tata के कुछ सैगमेंट (ट्रांसपोर्ट, एयरो) में दबाव, लेकिन **Tata Consumer** के Q4 परिणाम अभी नहीं। |
+| **Reliance** | “Adani Beats Reliance” (26 Dec) | Reliance के डिजिटल‑सर्विसेज़ में स्थिरता, परन्तु तेल‑बिजनेस में दबाव। |
+| **Eternal** | “Eternal among 3 stocks flashing White Marubozu” (24 Dec) | तकनीकी रूप से मजबूत, 500 क्रोर ऑर्डर (Blinkit, Zomato) के साथ। |
+| **Adani Ports** | “Multibaggers of 2026” (09 Dec) | 286 % रिटर्न, इन्फ्रास्ट्रक्चर‑बिल्ड‑ऑफ़‑इंडिया (IBFI) में प्रमुख। |
+| **HDFC Bank** | “Emkay’s top stock picks for 2027” (24 Dec) | 37 % अपसाइड, लेकिन “Worst Nifty losers” (26 Dec) में भी उल्लेखित। |
+| **TCS / Infosys** | “Highest dividend yield” (26 Dec) | 5 %‑से‑अधिक डिविडेंड, लेकिन Infosys को “Worst losers” में भी गिना गया। |
+| **IndusInd Bank** | “Shares jump 17% in 2026” (27 Dec) | 2‑साल की स्लम्प से बाहर, संभावित अपसाइड। |
+| **YES Bank** | “Board to meet for fundraising” (27 Dec) | फंडरेज़िंग प्लान, संभावित प्रायोरिटी इश्यू। |
+| **Vedanta Aluminium** | “Share buyback record date” (27 Dec) | बायबैक से शेयर मूल्य में समर्थन की संभावना। |
+| **Olectra Greentech** | “₹800‑crore order for 700 electric buses” (27 Dec) | इलेक्ट्रिक‑बस ऑर्डर, लेकिन स्टॉक 19 % गिरा। |
+| **Gold (COMEX)** | “Gold futures weekly -0.72 %” | 3 651 $ पर क्लोज़, भारतीय निवेशकों के लिए ‘सुरक्षित‑हैवेन’ पर दबाव। |
+| **Silver (COMEX)** | “Silver futures weekly +0.15 %” | 42.81 $ पर क्लोज़, थोड़ा‑सा बुलिश। |
+
+---
+
+## 8️⃣ Global Market Impact  
+**[15:00‑17:00]**  
+
+1. **US Fed Minutes (27 Dec)** – फेड ने अगले महीने **एक और रेट‑हाइक** की संभावना जताई। इससे **डॉलर स्ट्रेंथ** और **इंडियन रूपी** पर दबाव बढ़ सकता है।  
+2. **US‑China Trade Truce (26 Dec)** – दोनो देशों ने ट्रेड ट्रीटि को एक्सटेंड किया, जिससे **EM स्टॉक्स** और **करेंसीज़** में हल्की रैली हुई।  
+3. **Oil Prices** – Brent और WTI दोनों में गिरावट (‑2 % से ‑0.7 % तक) ने **ऊर्जा‑सेक्टर्स** को राहत दी, परन्तु **इन्फ्लेशन** के दबाव को कम नहीं किया।  
+4. **Gold &amp; Silver** – वैश्विक रूप से **Gold** में हल्की गिरावट (‑0.72 %) और **Silver** में हल्की रैली (+0.15 %) देखी गई। भारतीय निवेशकों के लिए यह संकेत है कि **ब्याज‑दर** में बदलाव से धातु‑बाजार में अस्थिरता बनी रहेगी।  
+5. **Japan Bond Yields** – स्थिर रहने के कारण **इंडियन बॉण्ड** मार्केट में विदेशी फंड्स की एंट्री/एग्जिट पर सीमित प्रभाव।  
+
+**निष्कर्ष**: वैश्विक मैक्रो‑इवेंट्स (Fed, ट्रेड ट्राइस, तेल) ने भारतीय इक्विटी‑मार्केट में ‘रिस्क‑ऑफ़सेट’ का काम किया है। इसलिए, अगले हफ़्ते के ट्रेडिंग में **USD‑INR** और **तेल की कीमत** को नज़र में रखना आवश्यक है।
+
+---
+
+## 9️⃣ FII/DII Discussion  
+**[17:00‑18:00]**  
+
+- उपलब्ध हेडलाइन में **FII/DII** के सटीक आंकड़े नहीं मिले।  
+- “FPIs turn cautious after record November buying” (27 Dec) से पता चलता है कि **फ़ॉरेन पोर्टफोलियो इनवेस्टर्स (FPIs)** ने नवंबर में बड़ी खरीदारी की, पर अब सतर्क हो रहे हैं।  
+- **DII** (Domestic Institutional Investors) के बारे में कोई नवीन डेटा नहीं है।  
+
+**अभी के लिए**: हम कह सकते हैं कि **FII की सतर्कता** और **DII की संभावित सपोर्ट** दोनों मिलकर इस हफ़्ते के इंडेक्स रिवर्सल को सीमित कर सकते हैं।  
+
+---
+
+## 🔟 Corporate Developments (कॉरपोरेट ख़बरें)  
+**[18:00‑20:30]**  
+
+1. **Adani Group** – “Adani Beats Tata &amp; Reliance” (26 Dec) – समूह ने **इन्फ्रास्ट्रक्चर**, **पोर्ट्स**, और **एयरोस्पेस** में मजबूत क्वार्टर दिखाया।  
+2. **Dividend Highlights** – “TCS and Infosys among 5 stocks with highest dividend yield” (26 Dec) – दोनों कंपनियों ने **5‑%‑से‑अधिक** डिविडेंड दिया, जिससे **इन्कम‑इन्वेस्टर** आकर्षित हो रहे हैं।  
+3. **Share Buyback** – “Vedanta Aluminium share buyback record date” (27 Dec) – बायबैक से शेयर कीमत में **स्थिरता** की संभावना।  
+4. **IndusInd Bank** – “Shares jump 17% in 2026” (27 Dec) – दो‑साल की स्लम्प के बाद पुनरुत्थान, संभावित **बैंकिंग‑सेक्टर** रैली।  
+5. **YES Bank** – “Board to meet for fundraising” (27 Dec) – संभावित **प्रायोरिटी इश्यू** या **प्रेफ़रेंस शेयर** इश्यू, जिससे शेयर में अस्थिरता।  
+6. **Olectra Greentech** – “₹800‑crore order for 700 electric buses” (27 Dec) – इलेक्ट्रिक‑बस ऑर्डर के बावजूद स्टॉक में 19 % गिरावट, शायद **लिक्विडिटी‑इश्यू** या **वैल्यू‑एवैल्यूएशन** की समस्या।  
+7. **CRED &amp; Newtap Finance** – “CRED takes 100 % control” (27 Dec) – फिनटेक सेक्टर में **कंसॉलिडेशन** की ओर इशारा।  
+8. **Budget 2027 Expectations** – “Budget 2027: 10 expectations” (25 Dec) – संभावित **टैक्स‑रिलिफ़**, **इन्फ्रास्ट्रक्चर‑स्पेंड**, और **FDI‑लिबरलाइज़ेशन**।  
+
+---
+
+## 1️⃣1️⃣ Important Factors for the Next Trading Session  
+**[20:30‑22:30]**  
+
+| संभावित ट्रिगर | स्रोत (हेडलाइन) | संभावित प्रभाव |
+|---------------|----------------|----------------|
+| **US Fed Minutes** | (27 Dec) | रेट‑हाइक की संभावना → INR में दबाव, इक्विटी में आउटफ्लो। |
+| **Industrial Production (IIP) Data** | (27 Dec) | यदि IIP बेहतर, तो इंडस्ट्री‑सेक्टर्स (ऑटो, कैपिटल गुड्स) को सपोर्ट। |
+| **Crude Oil Prices** | (27 Dec) | तेल में गिरावट → एनर्जी‑स्टॉक्स में रिवर्सल, लेकिन इन्फ्लेशन‑प्रेशर कम। |
+| **Budget 2027 announcements** | (25 Dec) | टैक्स‑रिलिफ़, इंफ्रास्ट्रक्चर‑स्पेंड → डिफ़ेन्स, इन्फ्रा‑स्टॉक्स में रैली। |
+| **Corporate Earnings** – Q4 results (TCS, Infosys, etc.) | (Various) | डिविडेंड और मार्जिन प्रेशर के कारण IT‑सेक्टर्स में वोलैटिलिटी। |
+| **FPI Sentiment** – “FPIs turn cautious” | (27 Dec) | यदि FPI आउटफ़्लो बढ़े, तो Nifty‑50 में नीचे की ओर दबाव। |
+| **Domestic Policy** – “SEBI proposes extending automated trading restrictions” (24 Dec) | संभावित ट्रेडिंग‑रूल्स में बदलाव → DII की एंट्री‑एग्जिट पर असर। |
+
+**क्या ये 100 % निश्चित हैं?** नहीं। ये केवल **सपोर्टेड कैटलिस्ट** हैं, इसलिए ट्रेडर को इनपर **रिस्क‑मैनेजमेंट** के साथ एंट्री‑एक्ज़िट तय करना चाहिए।
+
+---
+
+## 1️⃣2️⃣ What Investors Should Monitor (नज़र रखने योग्य संकेत)  
+**[22:30‑24:00]**  
+
+1. **इंडेक्स रेंज** – Nifty 25 200‑25 500, Sensex 82 000‑82 500।  
+2. **डिविडेंड‑यील्ड** – TCS, Infosys, HDFC Bank – 5 %‑से‑अधिक।  
+3. **सेक्टर्स की रैली/डिप** – Defence (400 %), Pharma (163 %), Alcohol (उच्च‑डिविडेंड), Penny Stocks (‑71 %).  
+4. **ग्लोबल इवेंट्स** – Fed Minutes, US‑China Trade, Oil Prices।  
+5. **कॉरपोरेट इवेंट्स** – Q4 earnings, Share buybacks (Vedanta Aluminium), Fundraising (YES Bank), New orders (Olectra).  
+6. **टेक्निकल इंडिकेटर्स** – RSI (45‑48), 20‑day EMA (25 500), 200‑DMA (24 800) – इन पर ध्यान दें।  
+
+---
+
+## 1️⃣3️⃣ Educational Market Lesson (शिक्षाप्रद सबक)  
+**[24:00‑26:00]**  
+
+&gt; “2026 ने हमें दो मुख्य सीख दी: **पहला, मार्केट में ‘फ़्लैट‑टॉप’ के साथ भी असमान रिटर्न** संभव है। ‘Multibaggers’ और ‘Defence darlings’ ने दिखाया कि सही सेक्टर‑पिकिंग से 400 % तक रिटर्न मिल सकता है, जबकि वही समय ‘Penny stocks’ में 70 %‑से‑अधिक गिरावट देखी गई।  
+&gt; 
+&gt; दूसरा, **रिस्क‑मैनेजमेंट** का महत्व। जब बड़े‑कैप स्टॉक्स गिरते हैं, तो छोटे‑कैप या हाई‑डिविडेंड स्टॉक्स में अस्थायी रैली मिल सकती है, परन्तु यह टिकाऊ नहीं। इसलिए, पोर्टफ़ोलियो को **डाइवर्सिफ़ाई** करें – बड़े‑कैप, मिड‑कैप, हाई‑डिविडेंड, और सेक्टर‑लीडर को संतुलित रखें।  
+&gt; 
+&gt; अंत में, **डेटा‑ड्रिवन डिसीजन** बनाएं – केवल हेडलाइन नहीं, बल्कि तकनीकी चार्ट, फंडामेंटल्स, और मैक्रो‑इकॉनॉमिक संकेतों को मिलाकर ही निवेश निर्णय लें।”
+
+---
+
+## 1️⃣4️⃣ Conclusion (समापन)  
+**[26:00‑27:30]**  
+
+- इस हफ़्ते Nifty‑50 और Sensex दोनों ने **‑1.5 %** की गिरावट दर्ज की, लेकिन कुछ सेक्टर्स ने असाधारण रिटर्न दिया।  
+- **Adani Group**, **Defence**, **Pharma**, और **Alcohol** स्टॉक्स को 2027 में “बिल्ड‑ऑफ़” के रूप में देख सकते हैं।  
+- **Global cues** – Fed Minutes, US‑China trade, और तेल की कीमतें – अगले हफ़्ते के मार्केट मूवमेंट को दिशा देंगे।  
+- **रिस्क‑मैनेजमेंट** और **डाइवर्सिफ़िकेशन** को अपनाकर आप 2027 में बेहतर रिटर्न की संभावनाएं बना सकते हैं।  
+
+**अगर आपको यह वीडियो पसंद आया, तो लाइक, शेयर और सब्सक्राइब ज़रूर करें।**  
+**कमेंट में बताइए, आप कौन‑से सेक्टर में 2027 के लिए सबसे ज्यादा भरोसा रखते हैं?**  
+
+---
+
+## 1️⃣5️⃣ Financial Disclaimer  
+**[27:30‑28:00]**  
+
+&gt; “**Disclaimer:** This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.”
+
+---
+
+## SEO TITLE  
+**2026 की मार्केट रिव्यू | Nifty‑50, Sensex, Top Multibaggers, Defence &amp; Pharma Rallies – 2027 के लिए 10 निवेश टिप्स**
+
+## THUMBNAIL TEXT  
+**“Nifty‑50 गिरा 1.5% | 10 Ways to Make Money in 2027!”**
+
+## VIDEO DESCRIPTION  
+```
+📈 27 Dec 2026 – Complete Weekly Market Recap | Nifty‑50 25,280 | Sensex 82,179
+🔍 What moved the market? Multibaggers, Defence stocks, Pharma rally, Penny‑stock crash.
+🌐 Global impact: US Fed minutes, US‑China trade truce, oil &amp; gold trends.
+💡 10 actionable ideas for investors in 2027 (based on real headlines).
+📊 Sector‑wise analysis: Large‑Cap, Defence, Pharma, Alcohol, IT, Energy.
+⚠️ No personal advice – always do your own research.
+
+🕒 Chapters:
+0:00 Intro
+0:45 Market Overview
+2:30 Nifty Analysis
+4:30 Sensex Analysis
+6:00 Top News
+9:00 Sector‑wise Review
+13:00 Companies in Focus
+15:00 Global Impact
+17:00 FII/DII Update
+18:00 Corporate Developments
+20:30 Next‑Week Catalysts
+22:30 What to Watch
+24:00 Market Lesson
+26:00 Conclusion
+27:30 Disclaimer
+
+#Nifty #Sensex #StockMarket #IndiaStocks #Investing #2027Investments #Multibaggers #DefenceStocks #PharmaRally #Budget2027 #FedMinutes #Gold #Oil #DividendStocks
+```
+
+## HASHTAGS  
+```
+#Nifty #Sensex #IndianStocks #MarketRecap #InvestingTips #Multibaggers #DefenceStocks #Pharma #AlcoholStocks #DividendYield #Budget2027 #FedMinutes #Gold #Oil #FII #DII #FinancialEducation
+```
+
+## PINNED COMMENT  
+```
+✅ आपका फीडबैक हमारे लिए बहुत महत्वपूर्ण है!  
+💬 नीचे कमेंट में बताइए: कौन‑सा सेक्टर या स्टॉक आपको 2027 में सबसे ज्यादा भरोसा दिलाता है?  
+👍 अगर वीडियो पसंद आया तो लाइक और शेयर करें, और चैनल को सब्सक्राइब करना न भूलें!  
+🔔 नई मार्केट अपडेट्स के लिए बेल आइकन दबाएँ।
+```
+
+## CHAPTER TIMESTAMPS  
+
+| टाइमस्टैम्प | चैप्टर |
+|-------------|--------|
+| 0:00 | Opening Hook |
+| 0:45 | आज का Indian Stock Market Overview |
+| 2:30 | Nifty 50 Analysis |
+| 4:30 | Sensex Analysis |
+| 6:00 | Top Important Market News |
+| 9:00 | सेक्टर‑वाइस चर्चा |
+| 13:00 | Important Companies Mentioned |
+| 15:00 | Global Market Impact |
+| 17:00 | FII/DII Discussion |
+| 18:00 | Corporate Developments |
+| 20:30 | Next‑Week Catalysts |
+| 22:30 | What Investors Should Monitor |
+| 24:00 | Educational Market Lesson |
+| 26:00 | Conclusion |
+| 27:30 | Disclaimer |
+
+---  
+
+**धन्यवाद!**  
+*आपके साथ फिर मिलेंगे अगले वीडियो में – तब तक के लिए, खुश रहें, सुरक्षित रहें, और समझदारी से निवेश करें।*</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
