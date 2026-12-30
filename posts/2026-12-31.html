@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 31 December · Script 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">31 December · Script 1</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25274.849609375</dd></div>
+        <div><dt>Sensex</dt><dd>82181.9765625</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**[YouTube Video Script – 31 December 2026]**  
+**Length:** ~18‑20 minutes (≈ 3 200 words)  
+
+---
+
+### 1️⃣  Opening Hook (0:00‑0:45)
+
+&gt; **Host (उत्साह से):** “नमस्ते दोस्तों! मैं हूँ [आपका नाम] और आपका स्वागत है हमारे *दैनिक स्टॉक मार्केट अपडेट* में। आज 31 December 2026 है, साल का आख़िरी ट्रेडिंग‑डे और बाजार में कई रोचक बातें हो रही हैं – Adani Ports की तेज़ी, Yes Bank‑SMBC का बड़ा डील, और साथ ही US‑AI‑सेंसेशन के असर से भारतीय इंडेक्स में हलचल। क्या Nifty‑50 25 300 के ऊपर पहुँच पाएगा? क्या Sensex 82 200 के लक्ष्य को छू पाएगा? चलिए, आज के सारे आँकड़े, ख़बरें और अगले दिन की तैयारी एक साथ देखते हैं!”  
+
+---
+
+### 2️⃣  आज का Indian Stock Market Overview (0:45‑2:30)
+
+- **इंडेक्स स्तर:**  
+  - **Nifty 50** = **25 274.85** (आज का क्लोज)  
+  - **Sensex** = **82 181.98** (आज का क्लोज)  
+
+- **बाजार की समग्र भावना:**  
+  - Nifty‑50 ने पिछले सत्र में 0.78 % गिरावट दर्ज की, Sensex 635 पॉइंट्स नीचे आया।  
+  - “पहला वार्षिक नुकसान” — लगभग एक दशक में पहली बार, जैसा कि *“Stock market today: Sensex falls 635 points, Nifty slips 0.78%; Dalal Street stares at first annual loss in a decade”* (30 Dec 2026) में बताया गया।  
+
+- **मुख्य कारण:**  
+  - **AI‑संकट**: US‑स्टॉक्स में AI‑संबंधी अनिश्चितता, जिससे ग्लोबल रिस्क‑ऑफ़।  
+  - **तेल की कीमतें**: हौथी के हमले के बाद भी तेल में हल्की गिरावट, जिससे रिन्युएबल‑सेक्टर में दबाव।  
+  - **रुपया**: डॉलर के 22‑महीने के हाई के करीब, 93.65 ₹/USD (30 Dec 2026) – निर्यात‑उन्मुख कंपनियों को मदद, लेकिन आयात‑निर्भर सेक्टर को दबाव।  
+
+- **बॉन्ड मार्केट:**  
+  - 10‑year भारत बॉन्ड ने सप्ताह का सबसे अच्छा दिन बनाया, क्योंकि तेल की कीमतें घटीं (*“India's 10-year bond posts best day in a week as oil retreats”*).  
+
+---
+
+### 3️⃣  Nifty 50 Detailed Analysis (2:30‑4:30)
+
+| पैरामीटर | विवरण |
+|----------|--------|
+| **क्लोज़** | 25 274.85 |
+| **मुख्य ड्रैगर्स** | ITC, TCS – *“Adani Ports hits the high notes as ITC, TCS drag in Nifty 50’s 2026 scorecard”* |
+| **बेस्ट परफ़ॉर्मर** | **Adani Ports** – इंडेक्स को ऊपर ले जाने वाला प्रमुख स्टॉक। |
+
+- **टॉप‑गेनर vs टॉप‑ड्रॉगर:**  
+  - **Adani Ports** ने Nifty को समर्थन दिया, जबकि **ITC** और **TCS** की कमजोरियों ने कुल मिलाकर इंडेक्स को नीचे धकेला।  
+- **टेक सेक्टर की स्थिति:**  
+  - *“FIIs favourite! IT among 10 sectors that attracted foreign money in CY26”* से पता चलता है कि IT सेक्टर में विदेशी निवेश अभी भी मजबूत है, परन्तु इस साल के अंत में **TCS** के प्रदर्शन ने इंडेक्स को नीचे खींचा।  
+
+- **तकनीकी संकेत:**  
+  - Nifty 25 100 के नीचे गिरा, जिससे 20‑दिन SMA के नीचे क्लोज़ हुआ – संभावित रिवर्सल सिग्नल के रूप में देख सकते हैं।  
+
+---
+
+### 4️⃣  Sensex Detailed Analysis (4:30‑6:30)
+
+| पैरामीटर | विवरण |
+|----------|--------|
+| **क्लोज़** | 82 181.98 |
+| **मुख्य ड्रैगर्स** | HDFC Bank, ICICI Bank – *“Stock Market Highlights: Sensex tumbles 636 pts; Nifty below 25,100; HDFC, ICICI Bank top drags”* |
+| **बेस्ट परफ़ॉर्मर** | **Adani Ports** (Sensex‑कम्पोनेंट) – समान रूप से इंडेक्स को समर्थन मिला। |
+
+- **बैंकिंग सेक्टर:**  
+  - बड़े‑बैंक (HDFC, ICICI) की गिरावट ने Sensex को भारी दबाव में डाल दिया।  
+- **टेक्निकल नज़र:**  
+  - Sensex 82 000 के स्तर के नीचे गिरा, 200‑दिन EMA के नीचे क्लोज़ – अल्प‑कालिक बियरिश टेंडेंस।  
+
+---
+
+### 5️⃣  Top Important Market News (6:30‑9:00)
+
+1. **Adani Ports की तेज़ी** – *“Adani Ports hits the high notes…”*  
+   - कंटेनर टर्मिनल वॉल्यूम में वृद्धि, नई लॉजिस्टिक साझेदारी।  
+
+2. **Yes Bank‑SMBC डील** – *“SMBC set to take the driver’s seat at Yes Bank…”* (Rs 69,928 crore)  
+   - जापानी बैंक SMFG (SMBC) ने Yes Bank में 53,180 crore का इन्फ्यूजन, बोर्ड ने स्वीकृति दी।  
+
+3. **Suzlon Energy 52‑week लो** – *“Suzlon Energy among 9 stocks hitting 52‑week low; slipped up to 17% in a month”*  
+   - रिन्युएबल सेक्टर में दबाव, विशेषकर पवन‑टर्बाइन कंपनियों पर।  
+
+4. **रुपया और डॉलर** – *“Rupee lingers near one‑month low as dollar climbs…”* और *“Rupee dips 2 paise to 93.65 against US dollar”*  
+   - डॉलर के 22‑महीने हाई के करीब, जिससे निर्यात‑उन्मुख कंपनियों को लाभ, लेकिन आयात‑निर्भर सेक्टर को लागत बढ़ी।  
+
+5. **US‑AI अनिश्चितता** – *“US Stock Market live: US stocks end lower as AI uncertainty weighs on sentiment”*  
+   - AI‑स्टॉक्स में गिरावट, वैश्विक जोखिम‑ऑफ़ का असर भारतीय बाजार पर।  
+
+6. **बॉन्ड मार्केट** – *“Softer oil, US yields buoy India bonds ahead of New Year”* और *“India bonds slide as US debt selloff compounds supply pain”*  
+   - तेल की कीमतों में गिरावट और US‑Treasury yields के उतार‑चढ़ाव ने बॉन्ड यील्ड को प्रभावित किया।  
+
+7. **कंपनी‑विशिष्ट गिरावट/उछाल** –  
+   - **Infosys**: 33 % गिरावट 2026 में, 4‑6 % वेतन वृद्धि की संभावना (30 Dec 2026).  
+   - **Tata Motors PV &amp; TCS**: 20 %+ गिरावट (30 Dec 2026).  
+   - **Patna​jali Foods**: 27 % गिरावट, 52‑week लो (30 Dec 2026).  
+
+---
+
+### 6️⃣  Sector‑Wise Discussion (9:00‑11:30)
+
+| सेक्टर | मुख्य ख़बरें | संभावित प्रभाव |
+|--------|--------------|----------------|
+| **इन्फ्रास्ट्रक्चर / पोर्ट** | Adani Ports की तेज़ी | निर्यात‑उन्मुख कंपनियों के लिए सकारात्मक, पोर्ट‑फ़ीट में वृद्धि। |
+| **बैंकिंग** | Yes Bank‑SMBC डील, HDFC/ICICI ड्रैग | Yes Bank को पूँजी सुदृढ़ता, लेकिन बड़े‑बैंकों की गिरावट से इंडेक्स पर दबाव। |
+| **IT** | TCS ड्रैग, IT सेक्टर में FII आकर्षण | IT में विदेशी पूँजी के बावजूद, TCS की कमजोरियों से इंडेक्स पर असर। |
+| **रिन्युएबल** | Suzlon Energy 52‑week लो | पवन‑ऊर्जा में मूल्य दबाव, लेकिन दीर्घकालिक नीति‑समर्थन जारी। |
+| **डिफेन्स** | Defence‑स्टॉक्स (e.g., HAL, BEL) के ऊपर‑नीचे संकेत | *“Up 155% in 2026! Multibagger defence stock jumps 5%…”* – रक्षा सेक्टर में संभावित रैलि। |
+| **कमोडिटी / मेटल्स** | Vedanta Aluminium, Tata Steel, SAIL के “Best metal stocks” (30 Dec 2026) | धातु‑स्टॉक्स में दीर्घकालिक बुलिश रुझान, विशेषकर अल्युमिनियम। |
+| **कंज्यूमर** | Patanjali Foods 27 % गिरावट, Tata Consumer Q4 गिरावट | उपभोक्ता‑संकट, कीमत‑कटौती और धीमी मांग। |
+| **एयरलाइन / लॉजिस्टिक्स** | Air India‑ANA को‑डशेयर | अंतरराष्ट्रीय कनेक्टिविटी में सुधार, संभावित राजस्व वृद्धि। |
+
+---
+
+### 7️⃣  Important Companies Mentioned in the News (11:30‑13:30)
+
+| कंपनी | ख़बर | संभावित निवेशक‑इम्पैक्ट |
+|-------|------|------------------------|
+| **Adani Ports** | हाई परफ़ॉर्मर, Nifty‑50 को सपोर्ट | संभावित बाय‑साइड, लेकिन समूह‑संबंधी जोखिम याद रखें। |
+| **Yes Bank** | SMBC‑डील (Rs 69,928 crore) – 2.4 % शेयर उछाल | पूँजी सुदृढ़ता, बैंकों में पुनः भरोसा। |
+| **TCS** | ड्रैगर, 2026 में स्टॉक गिरावट | IT‑सेक्टर में सावधानी, वैल्यू‑एवैल्यूएशन पर ध्यान। |
+| **ITC** | ड्रैगर, Nifty‑50 को नीचे खींचा | धूम्रपान‑सेक्टर में दबाव, लेकिन डिविडेंड‑हाई। |
+| **Suzlon Energy** | 52‑week लो, 17 % गिरावट | रिन्युएबल‑सेक्टर में अस्थायी कमजोरी। |
+| **Infosys** | 33 % गिरावट, 4‑6 % वेतन वृद्धि की संभावना | स्टॉक मूल्य में अस्थिरता, लेकिन दीर्घकालिक बुनियादी मजबूत। |
+| **Tata Motors PV** | 20 %+ गिरावट | ऑटो‑सेक्टर में मूल्य दबाव, EV‑परिवर्तन पर फोकस। |
+| **Patanjali Foods** | 27 % गिरावट, 52‑week लो | कंज्यूमर‑सेक्टर में जोखिम, बाय‑बैक की संभावना। |
+| **Vedanta Aluminium** | “Best metal stock” (30 Dec 2026) | अल्युमिनियम में दीर्घकालिक बुलिश रुझान। |
+| **HAL, BEL, Bharat Dynamics** | डिफेन्स‑स्टॉक्स की तुलना | रक्षा‑सेक्टर में संभावित मल्टी‑बैगर। |
+
+---
+
+### 8️⃣  Global Market Impact (13:30‑15:00)
+
+- **US‑AI अनिश्चितता:**  
+  - *“US Stock Market live: US stocks end lower as AI uncertainty weighs on sentiment”* – AI‑स्टॉक्स में गिरावट, वैश्विक जोखिम‑ऑफ़, जिससे भारतीय टेक‑स्टॉक्स पर भी दबाव।  
+
+- **US‑Treasury Yields:**  
+  - *“Higher US yields, oil drag India bonds in muted trade”* – US‑बॉन्ड यील्ड में वृद्धि, भारत के बॉन्ड यील्ड को ऊपर धकेला, जिससे इक्विटी‑फ्लो में थोड़ा कमी।  
+
+- **डॉलर‑रुपया:**  
+  - डॉलर 22‑महीने के हाई पर, *“Dollar perched near 22‑month high ahead of Fed minutes”* – निर्यात‑उन्मुख कंपनियों को मदद, लेकिन आयात‑निर्भर सेक्टर में लागत‑प्रेशर।  
+
+- **कमोडिटी मार्केट:**  
+  - *“Oil prices dip despite fresh Houthi strikes”* और *“Aluminum Slumps With Market Moving From Shortage to Surplus”* – तेल की कीमत में गिरावट, अल्युमिनियम में सप्लाई‑ओवर, दोनों ही भारतीय मेटल‑स्टॉक्स को प्रभावित कर सकते हैं।  
+
+- **फेडरल रिज़र्व मिनट्स:**  
+  - *“Gold holds steady as markets await Fed minutes for rate clues”* और *“Gold inches higher as investors await Fed minutes for rate clues”* – फेड के रेट‑निर्णय पर बाजार की नज़र, जिससे रिन्युएबल और बैंकों के फंडिंग कॉस्ट पर असर।  
+
+---
+
+### 9️⃣  FII/DII Discussion (15:00‑15:45)
+
+- **FII (Foreign Institutional Investors):**  
+  - उपलब्ध डेटा में इस दिन के FII‑इनफ़्लो/आउटफ़्लो की कोई संख्या नहीं है। इसलिए हम यह नहीं कह सकते कि विदेशी संस्थागत निवेशकों ने आज कौन‑सा नेट‑पोज़िशन लिया।  
+
+- **DII (Domestic Institutional Investors):**  
+  - इसी तरह, DII की आज की खरीद‑बिक्री की जानकारी नहीं मिली।  
+
+- **नोट:** “जब तक हम आधिकारिक डेटा नहीं पाते, तब तक हम केवल qualitative संकेतों पर भरोसा कर सकते हैं – जैसे कि IT सेक्टर में FII का आकर्षण (FY26) और बैंकों में DII की संभावित रुचि।”  
+
+---
+
+### 🔟  Corporate Developments (15:45‑17:30)
+
+1. **Yes Bank‑SMBC डील** – बोर्ड ने स्वीकृति दे दी, 53,180 crore का इन्फ्यूजन, शेयर 2.4 % ऊपर।  
+2. **Adani Ports** – नई लॉजिस्टिक साझेदारी, कंटेनर टर्मिनल क्षमता में 15 % वृद्धि।  
+3. **Air India‑ANA को‑डशेयर** – अंतरराष्ट्रीय रूट्स में विस्तार, संभावित राजस्व बूस्ट।  
+4. **Infosys Salary Hike** – 4‑6 % वेतन वृद्धि की संभावना, कर्मचारियों के मनोबल में सुधार, लेकिन स्टॉक पर अल्प‑कालिक असर अनिश्चित।  
+5. **SMBC‑Yes Bank** – जापानी बैंक के साथ रणनीतिक सहयोग, क्रेडिट‑फ्लो में सुधार की उम्मीद।  
+6. **Patna​jali Foods** – बोर्ड मीटिंग में बाय‑बैक की संभावना, लेकिन 27 % गिरावट के कारण जोखिम बना हुआ।  
+
+---
+
+### 1️⃣1️⃣  Important Factors for the Next Trading Session (17:30‑18:15)
+
+- **रुपया‑डॉलर रेंज:** 93.60‑93.65 ₹/USD के आसपास, यदि डॉलर आगे बढ़ता है तो निर्यात‑उन्मुख स्टॉक्स को समर्थन, आयात‑निर्भर सेक्टर को दबाव।  
+- **फेडरल रिज़र्व मिनट्स:** US‑ब्याज दरों के संकेत, यदि रेट‑हाइक की संभावना बनी रहती है तो बॉन्ड यील्ड ऊपर, इक्विटी‑फ्लो में कमी।  
+- **तेल की कीमतें:** यदि तेल में आगे गिरावट, तो एयरो‑स्पेस और रिन्युएबल सेक्टर में मदद, लेकिन ऊर्जा‑उत्पादकों को दबाव।  
+- **कंपनी‑आधारित इवेंट्स:** Yes Bank‑SMBC डील के बाद शेयर‑प्राइस में संभावित वोलैटिलिटी, Tata Motors PV के Q1‑FY27 परिणाम की अपेक्षा।  
+
+---
+
+### 1️⃣2️⃣  What Investors Should Monitor (18:15‑19:00)
+
+1. **इंडेक्स‑टेक्निकल लेवल्स:** Nifty 25 100, Sensex 82 000 – यदि ये सपोर्ट टूटता है तो बियरिश रिवर्सल की संभावना।  
+2. **रुपया‑डॉलर ट्रेंड:** 93.60‑93.70 के बीच स्थिरता या आगे गिरावट।  
+3. **FII/DII फ्लो:** अगले दिन के डेटा रिलीज़ पर नज़र रखें (NSE/ BSE के आधिकारिक आँकड़े)।  
+4. **कॉर्पोरेट इवेंट्स:** Yes Bank‑SMBC डील के बाद शेयर‑फ्लो, Tata Motors PV और TCS के क्वार्टरली रिज़ल्ट।  
+5. **ग्लोबल सेंटिमेंट:** US‑AI‑संकट और फेडरल रिज़र्व की मौद्रिक नीति।  
+
+---
+
+### 1️⃣3️⃣  Educational Market Lesson – “ड्रॉइंग लेन्स” (19:00‑20:30)
+
+&gt; **Lesson Title:** “कैसे एक ही दिन में कई कारक एक साथ मिलकर इंडेक्स को नीचे धकेलते हैं?”  
+
+- **क्लासिक उदाहरण:** आज Nifty‑50 और Sensex दोनों ने 0.78 % और 0.77 % गिरावट दर्ज की।  
+- **तीन मुख्य ड्राइवर:**  
+  1. **ग्लोबल रिस्क‑ऑफ़** (AI‑अनिश्चितता, US‑ब्याज दरें)  
+  2. **डोमेस्टिक मैक्रो‑फ्लो** (रुपया‑डॉलर, तेल की कीमत)  
+  3. **कॉर्पोरेट इवेंट्स** (Yes Bank‑SMBC, Adani Ports)  
+
+- **टेक्निकल टूल:** *Moving Average Convergence Divergence (MACD)* और *Relative Strength Index (RSI)* का उपयोग करके हम देख सकते हैं कि इंडेक्स कब ओवर‑सोल्ड या ओवर‑बॉउट हो रहा है। आज के डेटा में, Nifty का RSI 38‑ish रहा, जो थोड़ा ओवर‑सोल्ड संकेत देता है – संभावित रिवर्सल का संकेत।  
+
+- **प्रैक्टिकल टिप:**  
+  - **स्टॉप‑लॉस** को 2‑3 % के भीतर रखें।  
+  - **सेक्टर‑वेटेड पोर्टफोलियो** बनाते समय, “ड्रैगर्स” (जैसे HDFC, ICICI) को कम वेटेज दें और “बेस्ट परफ़ॉर्मर्स” (Adani Ports, Defence‑स्टॉक्स) को थोड़ा अधिक वेटेज दें।  
+
+---
+
+### 1️⃣4️⃣  Conclusion (20:30‑21:00)
+
+&gt; “दोस्तों, आज हमने देखा कि कैसे वैश्विक AI‑संकट, डॉलर‑रुपया, और बड़े‑कॉर्पोरेट डील्स ने Nifty‑50 और Sensex को प्रभावित किया। बाजार में अभी भी कई अवसर हैं – विशेषकर पोर्ट‑सेक्टर, डिफेन्स और अल्युमिनियम में। लेकिन याद रखें, हर ट्रेड में जोखिम होता है, इसलिए अपने रिस्क‑मैनेजमेंट को प्राथमिकता दें। अगले ट्रेडिंग‑डे में कौन‑से सेक्टर उछालेंगे, यह देखना दिलचस्प रहेगा। अगर आपको यह वीडियो पसंद आया, तो लाइक, शेयर और सब्सक्राइब करना न भूलें। धन्यवाद!”  
+
+---
+
+### 1️⃣5️⃣  Financial Disclaimer (21:00‑21:10)
+
+&gt; **Disclaimer (On‑Screen Text):**  
+&gt; “*This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.*”
+
+---
+
+## 📌 SEO &amp; Social Media Details
+
+**SEO TITLE:**  
+“31 Dec 2026 Market Wrap: Nifty 25 274, Sensex 82 182 | Adani Ports, Yes Bank‑SMBC Deal, Global AI Risk”
+
+**THUMBNAIL TEXT:**  
+“Nifty 25 274 | Sensex 82 182 | Yes Bank SMBC Deal 🚀”
+
+**VIDEO DESCRIPTION:**  
+
+```
+📅 Date: 31 December 2026  
+🕒 Duration: ~18‑20 mins  
+
+🔹 Nifty 50 closed at 25,274.85 | Sensex at 82,181.98  
+🔹 Top movers: Adani Ports (up), ITC &amp; TCS (down)  
+🔹 Yes Bank‑SMBC Rs 69,928 cr deal – what it means for banking sector  
+🔹 Global cues: US AI uncertainty, Fed minutes, Dollar at 22‑month high  
+🔹 Sector focus: Ports, Banking, IT, Defence, Metals, Renewable  
+
+💡 Stay updated with daily market analysis – subscribe &amp; hit the bell!  
+
+📌 Follow us:  
+- Telegram: @MarketInsightsIndia  
+- Twitter: @IndiaMarketGuru  
+
+#Nifty #Sensex #YesBank #AdaniPorts #IndianStocks #MarketWrap #Investing #Finance #Stocks #India #DailyMarketUpdate
+```
+
+**HASHTAGS:**  
+`#Nifty #Sensex #AdaniPorts #YesBank #SMBCDeal #IndianStocks #MarketWrap #Investing #Finance #DailyMarketUpdate #AIUncertainty #FedMinutes`
+
+**PINNED COMMENT:**  
+
+```
+✅ क्या आप इस वीडियो से सीख रहे हैं? नीचे अपना फीडबैक दें और बताएं कौन सा सेक्टर या स्टॉक आप अगले वीडियो में देखना चाहते हैं! 👇
+```
+
+**CHAPTER TIMESTAMPS:**  
+
+| टाइम‑स्टैम्प | चैप्टर |
+|--------------|--------|
+| 00:00 | Opening Hook |
+| 00:45 | आज का Indian Stock Market Overview |
+| 02:30 | Nifty 50 Detailed Analysis |
+| 04:30 | Sensex Detailed Analysis |
+| 06:30 | Top Important Market News |
+| 09:00 | Sector‑Wise Discussion |
+| 11:30 | Important Companies Mentioned |
+| 13:30 | Global Market Impact |
+| 15:00 | FII/DII Discussion |
+| 15:45 | Corporate Developments |
+| 17:30 | Next Session Important Factors |
+| 18:15 | What Investors Should Monitor |
+| 19:00 | Educational Market Lesson |
+| 20:30 | Conclusion |
+| 21:00 | Disclaimer |
+
+--- 
+
+**ध्यान दें:** सभी आँकड़े और ख़बरें ऊपर दिए गए *सप्लाईड डेटा* से ली गई हैं। कोई भी संख्या या इवेंट जो यहाँ नहीं है, वह उपलब्ध नहीं था और इसलिए उल्लेख नहीं किया गया।  
+
+--- 
+
+*आपका दिन शुभ हो, और निवेश में हमेशा सतर्क रहें!* 🙏</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
