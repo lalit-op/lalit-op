@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Samvad AI - 31 December · Script 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+                radial-gradient(circle at top right, #06b6d433, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: auto; padding: 30px; }
+.header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #0ea5e920;
+    border: 1px solid #38bdf830;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+.tagline { font-size: 18px; color: #38bdf8; margin-top: 10px; }
+.market-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+}
+.market-snapshot > div {
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+.market-snapshot dt { color: #94a3b8; font-size: 13px; }
+.market-snapshot dd {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.copy-btn {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.copy-btn:hover { transform: translateY(-2px); }
+.card {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dots { display: flex; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+.file-name { margin-left: 15px; color: #94a3b8; font-size: 14px; }
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+.footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 14px; padding-bottom: 20px; }
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+}
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .copy-btn { width: 100%; padding: 16px; }
+    .card { border-radius: 16px; }
+    .file-name { margin-left: 10px; font-size: 12px; }
+    pre { padding: 20px 15px; font-size: 15px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">31 December · Script 2</div>
+        <h1>Stock Samvad AI</h1>
+        
+    </div>
+    <dl class="market-snapshot" aria-label="Market snapshot">
+        <div><dt>Nifty 50</dt><dd>25309.900390625</dd></div>
+        <div><dt>Sensex</dt><dd>82115.2421875</dd></div>
+    </dl>
+    <div class="toolbar">
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Full Script</button>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="file-name">Video Script</div>
+        </div>
+        <pre id="report">**[Title: Year-End Stock Market Special 2026: Nifty, Sensex, IPOs, Top News &amp; 2027 Outlook]**
+
+---
+
+### **SECTION 1: OPENING HOOK (प्रारंभिक हुक)**
+
+**[Visual Cues: स्क्रीन पर 31 दिसंबर 2026 की तारीख और रेड-ग्रीन फ्लैश होते हुए Nifty 50 और Sensex के चार्ट्स दिखाई देते हैं। बैकग्राउंड में एक सस्पेंस और एनर्जेटिक म्यूजिक प्ले हो रहा है।]**
+
+**[Speaker Tone: ऊर्जावान, गंभीर और विश्लेषणात्मक।]**
+
+**Speaker:**
+&quot;नमस्कार दोस्तों! यूट्यूब के सबसे सटीक और रिसर्च-बेस्ड स्टॉक मार्केट चैनल पर आपका स्वागत है। आज 31 दिसंबर 2026 है — यानी साल 2026 का आखिरी ट्रेडिंग दिन! 
+
+यह साल भारतीय शेयर बाजार के इतिहास में हमेशा याद रखा जाएगा। 2026 एक ऐसा साल रहा, जिसने निवेशकों को एक तरफ जहां 462% से लेकर 760% तक के माइंड-ब्लॉइंग मल्टीबैगर रिटर्न्स दिए, वहीं दूसरी तरफ भारतीय स्टॉक मार्केट की पिछले 10 सालों से चली आ रही लगातार विनिंग स्ट्रिक (winning streak) को हमेशा के लिए तोड़ दिया! जी हां, 2016 के बाद यह पहला मौका है जब सेंसेक्स और निफ्टी ने एक साल में नकारात्मक रिटर्न्स दिए हैं।
+
+आज के इस 18 से 20 मिनट के स्पेशल ईयर-एंड एपिसोड में हम 31 दिसंबर 2026 के अंतिम ट्रेडिंग सेशन का पूरा पोस्टमार्टम करेंगे। हम बात करेंगे:
+- Nifty और Sensex का क्लोजिंग लेवल और 2026 का पूरा रिपोर्ट कार्ड।
+- SEBI द्वारा जारी किए गए स्वीपिंग रिफॉर्म्स — चाहे वो SME IPOs में ₹1 लाख का मिनिमम बिड साइज हो या डिपोजिटरी MDs के लिए 8 साल का टेन्योर कैप।
+- Yes Bank में 69,928 करोड़ रुपये की मेगा डील, जिसने पूरे बैंकिंग सेक्टर को हिलाकर रख दिया।
+- Cupid जैसे मल्टीबैगर शेयर में एक ही महीने के अंदर ₹28,550 करोड़ स्वाहा होने की असली वजह।
+- Adani vs Tata स्टॉक्स का प्रदर्शन और फार्मा सेक्टर का अचानक वेल्थ-क्रिएटर के रूप में उभरना।
+- और साथ ही, 2027 में प्रवेश करते हुए आपको किन बड़े ग्लोबल और डोमेस्टिक फैक्टर्स पर नज़र रखनी चाहिए।
+
+अगर आप शेयर बाजार में गंभीर निवेशक या एक्टिव ट्रेडर हैं, तो आज का यह वीडियो आपके लिए 2026 का सबसे महत्वपूर्ण मास्टरक्लास साबित होने वाला है। तो बिना किसी देरी के, चलिए शुरू करते हैं आज का एनालिसिस!&quot;
+
+---
+
+### **SECTION 2: TODAY'S INDIAN STOCK MARKET OVERVIEW (भारतीय शेयर बाजार का आज का हाल)**
+
+**[Visual Cues: स्क्रीन पर आज की मार्केट क्लोजिंग स्क्रीनशॉट और सेंसेक्स-निफ्टी के टिकर चलते हैं।]**
+
+**Speaker:**
+&quot;आइए सबसे पहले बात करते हैं 31 दिसंबर 2026 के मार्केट क्लोजिंग नंबर्स की। 
+
+आज साल के आखिरी ट्रेडिंग दिन बाजार ने अपने निवेशकों को थकावट के बीच एक राहत भरी क्लोजिंग दी है। 
+
+- **Sensex (सेंसेक्स):** BSE Sensex आज कारोबार के अंत में **82,115.24** के स्तर पर बंद हुआ। आज के ट्रेडिंग सेशन में CAS (Call Auction Session) के बाद सेंसेक्स में जबरदस्त उछाल देखा गया और यह 703 अंक चढ़कर बंद होने में कामयाब रहा।
+- **Nifty 50 (निफ्टी 50):** नेशनल स्टॉक एक्सचेंज का मुख्य सूचकांक Nifty 50 आज **25,309.90** के स्तर पर क्लोज हुआ। निफ्टी 25,250 के महत्वपूर्ण रेजिस्टेंस लेवल के ऊपर अपनी पकड़ मजबूत करने में सफल रहा।
+
+हालांकि, आज की इस 703 अंकों की तेजी से गुमराह मत होइए! अगर हम पूरे 2026 के रिपोर्ट कार्ड पर नज़र डालें, तो तस्वीर थोड़ी अलग दिखाई देती है। 
+
+साल 2026 में निफ्टी 50 और सेंसेक्स दोनों में 3% से ज्यादा की गिरावट दर्ज की गई है। 2026 ने भारतीय बाजार की उस दशक पुरानी तेजी पर विराम लगा दिया है जो 2016 से लगातार हर साल पॉजिटिव रिटर्न दे रही थी। 
+
+2026 केवल सूचकांकों की गिरावट का साल नहीं था; यह रेगुलेटरी बदलावों का साल था। STT (Securities Transaction Tax) में बढ़ोतरी, नई CAS व्यवस्था, और वीकली ऑप्शंस एक्सपायरी में बदलाव जैसे बड़े नियमों ने इस साल ट्रेडर्स के रिस्क-रिटर्न इक्वेशन को पूरी तरह बदलकर रख दिया।&quot;
+
+---
+
+### **SECTION 3: NIFTY 50 ANALYSIS (निफ्टी 50 का विस्तृत विश्लेषण)**
+
+**[Visual Cues: Nifty 50 का पूरे साल 2026 का लाइन चार्ट और आज की कैंडलस्टिक क्लोजिंग स्क्रीन पर आती है।]**
+
+**Speaker:**
+&quot;चलिए अब Nifty 50 का गहराई से विश्लेषण करते हैं। 
+
+आज निफ्टी 25,309.90 के स्तर पर बंद हुआ है। चार्ट पर अगर आप देखेंगे, तो आज की क्लोजिंग 25,250 के ऊपर हुई है, जो बुल्स के लिए शॉर्ट-टर्म में एक सकारात्मक संकेत है। लेकिन जब हम 2026 के पूरे बाज़ार का विश्लेषण करते हैं, तो निफ्टी 50 के अंदर एक बहुत बड़ा डायवर्जेंस (divergence) दिखाई देता है।
+
+2026 में Nifty 50 के हैवीवेट्स ने इंडेक्स को दो अलग-अलग दिशाओं में खींचा:
+1. **इंडेक्स को सहारा देने वाले शेयर्स:** Adani Group की कंपनी **Adani Ports** ने 2026 में निफ्टी 50 के स्कोरकार्ड में सबसे शानदार प्रदर्शन किया और टॉप गेनर्स की सूची में अपनी जगह बनाई।
+2. **इंडेक्स को नीचे खींचने वाले शेयर्स:** दूसरी तरफ, FMCG दिग्गज **ITC** और IT सेक्टर की सबसे बड़ी कंपनी **TCS (Tata Consultancy Services)** 2026 में निफ्टी के लिए सबसे बड़े ड्रैग (drag) साबित हुए। TCS में इस साल 20% से भी ज्यादा की गिरावट दर्ज की गई, जिसने निफ्टी के अपसाइड मोमेंटम को काफी नुकसान पहुँचाया।
+
+इसके अलावा, ट्रेडर्स के लिए 2026 में वीकली एक्सपायरी के नियमों में बदलाव और STT हाइक ने लिक्विडिटी को काफी हद तक प्रभावित किया। तकनीकी नजरिए से देखें तो Nifty 50 के लिए 25,500 का स्तर अब 2027 के पहले हफ्ते में सबसे बड़ा ब्रेकआउट लेवल होगा।&quot;
+
+---
+
+### **SECTION 4: SENSEX ANALYSIS (सेंसेक्स का विस्तृत विश्लेषण)**
+
+**[Visual Cues: Sensex क्लोजिंग ग्राफिक्स और बॉन्ड मार्केट व करेंसी डिप्रिसिएशन का डेटा प्रदर्शित होता है।]**
+
+**Speaker:**
+&quot;अब बात करते हैं BSE Sensex की, जो आज 703 पॉइंट उछलकर **82,115.24** के स्तर पर बंद हुआ। 
+
+सेंसेक्स की इस अंतिम दिन की तेजी ने बाजार के सेंटिमेंट को थोड़ा सुधारा जरूर है, लेकिन मैक्रो-इकनॉमिक मोर्चे पर 2026 ने भारतीय अर्थव्यवस्था के सामने कई चुनौतियां खड़ी की हैं।
+
+सेंसेक्स के प्रदर्शन को दो बड़े मैक्रो फैक्टर्स ने सबसे ज्यादा प्रभावित किया है:
+
+1. **रुपये में लगातार 9वें साल गिरावट (Rupee Weakness):** 
+आज के शुरुआती कारोबार में भारतीय रुपया 14 पैसे टूटकर US डॉलर के मुकाबले 93.85 के स्तर पर आ गया। यह लगातार 9वां साल है जब रुपये ने डॉलर के मुकाबले गिरावट दर्ज की है। ग्लोबल क्रूड ऑयल में तेजी और FII आउटफ्लो ने RBI के फॉरेक्स डिफेंस की कड़ी परीक्षा ली है।
+
+2. **बॉन्ड मार्केट का सबसे खराब साल (Bond Market Crisis):** 
+भारतीय बॉन्ड मार्केट के लिए 2026 साल 2022 के बाद का सबसे खराब साल साबित हुआ है। क्रूड ऑयल शॉक और ग्लोबल इंटरेस्ट रेट हाइक्स (ब्याज दरों में बढ़ोतरी) के कारण भारतीय बॉन्ड्स में भारी बिकवाली देखी गई। लिक्विडिटी के कम होने से बॉन्ड यील्ड्स बढ़ीं, जिसका सीधा नकारात्मक असर सेंसेक्स की बैंकिंग और NBFC कंपनियों के वैल्यूएशन पर पड़ा।
+
+तो संक्षेप में कहें, तो सेंसेक्स भले ही 82,115 पर बंद हुआ हो, लेकिन करेंसी और बॉन्ड मार्केट से मिलने वाले सिग्नल्स 2027 की शुरुआत में भी सतर्क रहने का इशारा कर रहे हैं।&quot;
+
+---
+
+### **SECTION 5: TOP IMPORTANT MARKET NEWS (बाजार की सबसे बड़ी खबरें)**
+
+**[Visual Cues: SEBI का लोगो, IPO मार्केट डेटा ग्राफिक्स, और हेडलाइंस स्क्रीन पर पॉप-अप होती हैं।]**
+
+**Speaker:**
+&quot;आइए अब रुख करते हैं आज की सबसे महत्वपूर्ण मार्केट न्यूज और रेगुलेटरी अपडेट्स की ओर, जो हर निवेशक के पोर्टफोलियो को प्रभावित करने वाली हैं।
+
+**1. SEBI के Sweeping IPO Reforms (SME Investors के लिए नया नियम):**
+मार्केट रेगुलेटर SEBI ने आज IPO मार्केट के लिए बड़े बदलावों को अधिसूचित (notify) किया है। 
+- SEBI ने **SME IPOs** में रिटेल निवेशकों के लिए न्यूनतम एप्लिकेशन साइज (Entry limit) को बढ़ाकर **₹1 लाख** कर दिया है। यह कदम SME सेगमेंट में अत्यधिक सट्टेबाजी और छोटे रिटेल निवेशकों को अत्यधिक जोखिम से बचाने के लिए उठाया गया है। इसके साथ ही लिस्टिंग के नए कड़े नियम भी लागू किए गए हैं।
+
+**2. SEBI के अन्य महत्वपूर्ण नोटिफिकेशन:**
+- SEBI ने डिपॉजिटरी मैनेजिंग डायरेक्टर्स (Depository MDs) के लिए **8 साल का टेन्योर कैप** निर्धारित कर दिया है।
+- गोल्ड और सिल्वर ETFs के लिए **टॉइटर स्टोरेज नॉर्म्स** (Tighter storage rules) जारी किए गए हैं, ताकि निवेशकों के फंड्स की सुरक्षा और ट्रांसपेरेंसी को सुनिश्चित किया जा सके।
+
+**3. 2026 IPO Market: ₹1.98 लाख करोड़ का ऑल-टाइम रिकॉर्ड!**
+वर्ष 2026 भारतीय प्राथमिक बाजार (Primary Market) के लिए ऐतिहासिक रहा। 2026 में कुल **141 कंपनियों** ने IPO के जरिए रिकॉर्ड **₹1.98 लाख करोड़** जुटाए! 
+इस साल के सबसे बड़े IPOs में **Jio Platforms**, **National Stock Exchange (NSE)**, और **SBI Funds Management** शामिल रहे। 
+
+**4. Axis Bank और Axis Max Life की बड़ी खबर:**
+Axis Bank ने अपनी ग्रुप कंपनी Axis Max Life की प्रस्तावित लिस्टिंग डेडलाइन को 1 साल के लिए आगे बढ़ा दिया है। अब यह लिस्टिंग डेडलाइन खिसककर **अप्रैल 2028** कर दी गई है।&quot;
+
+---
+
+### **SECTION 6: SECTOR-WISE DISCUSSION (सेक्टर अनुसार हलचल)**
+
+**[Visual Cues: Pharma, Auto, FMCG, Steel, Cable और IT सेक्टर्स के आइकन और परफॉरमेंस पाई-चार्ट्स स्क्रीन पर आते हैं।]**
+
+**Speaker:**
+&quot;अब आइए बात करते हैं कि 2026 में अलग-अलग सेक्टर्स ने कैसा प्रदर्शन किया और 2027 के लिए एनालिस्ट्स के पसंदीदा सेक्टर्स कौन से हैं।
+
+**1. Pharma Sector (फार्मा सेक्टर - 2026 का असली हीरो):**
+जहाँ 2026 में मुख्य इंडेक्स 3% से ज्यादा गिरे, वहीं फार्मा सेक्टर ने बाजी मार ली। 2026 में फार्मा स्टॉक्सDefensive Play की अपनी पुरानी छवि को तोड़कर सबसे बड़े वेल्थ क्रिएटर बनकर उभरे। 
+कॉर्पोरेट फ्रंट पर, **Zydus Healthcare** ने फॉर्मिकॉन (Formycon) के साथ 21 यूरोपीय बाजारों में कैंसर की दवा Keytruda का बायोसिमिलर (biosimilar) लॉन्च करने के लिए एक बड़ा समझौता किया है।
+
+**2. FMCG Sector (एफएमसीजी सेक्टर):**
+2026 में सुस्त मांग और रीजनल कॉम्पटीशन के कारण FMCG सेक्टर का प्रदर्शन थोड़ा ढीला रहा। लेकिन 2027 के लिए एनालिस्ट्स इस सेक्टर पर काफी बुलिश हैं। **ITC**, **HUL (Hindustan Unilever)**, और **Godrej Consumer Products** को ब्रोकरेज फर्म्स ने 2027 के लिए अपनी टॉप बाय लिस्ट में शामिल किया है।
+
+**3. Auto Sector (ऑटो सेक्टर):**
+2026 में म्यूटेड परफॉरमेंस के बाद सवाल यह है कि क्या 2027 में ऑटो स्टॉक्स अपनी रफ्तार पकड़ेंगे? ग्लोबल ब्रोकरेज फर्म Jefferies का मानना है कि 2026 के म्यूटेड फेज के बाद 2027 में ऑटो सेक्टर में वॉल्यूम रिकवरी देखने को मिल सकती है।
+
+**4. IT &amp; AI Stocks (आईटी और एआई सेक्टर्स):**
+ग्लोबल मार्केट में AI अनिश्चितता के कारण IT स्टॉक्स में भारी बिकवाली देखी गई। Tata Group की TCS 20% से अधिक टूट गई। लेकिन भारत में AI इकोसिस्टम से जुड़े स्टॉक्स में एक्सपर्ट्स ने कुछ चुनिंदा नाम सुझाए हैं। भारत के टॉप AI-लिंक्ड स्टॉक्स में **Netweb Technologies**, **Persistent Systems**, **TCS**, **Anant Raj**, **Techno Electric**, **Hitachi Energy**, और **Coforge** शामिल हैं।
+
+**5. Cable &amp; Steel Sector (केबल और स्टील स्टॉक्स):**
+कॉपर की बढ़ती कीमतों और इंफ्रास्ट्रक्चर मांग के कारण केबल और स्टील स्टॉक्स आज फोकस में रहे। **RR Kabel** का शेयर आज ट्रम्प के टैरिफ ऑर्डर के बाद 5% उछला, हालांकि पिछले 3 महीनों में यह शेयर 37% गिर चुका था। केबल सेक्टर में निवेशक **Polycab India**, **KEI Industries**, **Havells India**, और **Finolex Cables** के बीच कॉम्पटीशन और वैल्युएशंस पर करीब से नजर बनाए हुए हैं।&quot;
+
+---
+
+### **SECTION 7: IMPORTANT COMPANIES MENTIONED IN THE NEWS (प्रमुख कंपनियों पर नज़र)**
+
+**[Visual Cues: Adani, Tata, Suzlon, Cupid, Paytm, Yes Bank और Smallcap स्टॉक्स के लोगोज़ और प्राइस चार्ट्स बारी-बारी से दिखाए जाते हैं।]**
+
+**Speaker:**
+&quot;दोस्तों, अब हम उन विशेष कंपनियों के बारे में विस्तार से चर्चा करेंगे जो आज की खबरों और 2026 के स्कोरकार्ड में सबसे ज्यादा चर्चा में रही हैं:
+
+**1. Adani Group Stocks (अडानी ग्रुप):**
+अडानी ग्रुप के लिए 2026 काफी राहत भरा और रिकवरी का साल रहा। **Adani Power** और **Adani Enterprises** समेत ग्रुप के 5 स्टॉक्स ऐसे रहे जिन्होंने 2026 में **27% तक के शानदार रिटर्न** दिए हैं। Adani Ports Nifty 50 के टॉप परफॉर्मर्स में शामिल रहा।
+
+**2. Tata Group Stocks (टाटा ग्रुप):**
+दूसरी ओर, देश के सबसे बड़े कॉर्पोरेट घराने Tata Group के लिए 2026 चुनौतीपूर्ण रहा। **Tata Motors PV** और **TCS** समेत टाटा ग्रुप की **6 कंपनियों के शेयर 2026 में 20% से ज्यादा टूट गए**। हालांकि, एक अन्य कॉर्पोरेट रिपोर्ट के मुताबिक, टाटा ग्रुप का कुल CEO सैलरी बिल ₹687 करोड़ रुपये दर्ज किया गया है।
+
+**3. Yes Bank &amp; SMBC Mega Deal (यस बैंक की बड़ी डील):**
+जापान का Sumitomo Mitsui Banking Corporation (SMBC) अब Yes Bank में ड्राइविंग सीट संभालने जा रहा है। **₹69,928 करोड़ की इस मेगा डील** के बाद Yes Bank के भविष्य के ओनरशिप स्ट्रक्चर को लेकर मार्केट में काफी उत्साह है।
+
+**4. Cupid Ltd (कपिड लिमिटेड में तबाही):**
+स्मॉलकैप कैटेगरी में **CUPID** के शेयर में आज फिर 20% का लोअर सर्किट लगा। F&amp;O सेगमेंट में एंट्री के बाद से यह शेयर बुरी तरह क्रैश हुआ है। **केवल 1 महीने के अंदर CUPID का ₹28,550 करोड़ का मार्केट कैप खत्म हो चुका है** और यह स्टॉक ऊपरी स्तरों से 51% से अधिक टूट चुका है।
+
+**5. Suzlon Energy (सुजलॉन एनर्जी):**
+विंड एनर्जी सेक्टर का दिग्गज शेयर **Suzlon Energy** आज 52-सप्ताह के निचले स्तर (52-week low) पर पहुंच गया। पिछले एक महीने में ही यह शेयर 17% तक फिसल चुका है।
+
+**6. Patanjali Foods (पतंजलि फूड्स):**
+हाल ही में एक ही दिन में 23% की मैसिव गिरावट का सामना करने वाले पतंजलि फूड्स के शेयर में आज 8% का बाउंस बैक देखा गया। हालांकि, पिछले एक महीने के डेटा को देखें तो यह शेयर अभी भी 38% नीचे कारोबार कर रहा है।
+
+**7. Paytm (One97 Communications):**
+Paytm का शेयर आज 'White Marubozu' बुलिश टेक्निकल कैंडलस्टिक पैटर्न दिखा रहा है। लेकिन दूसरी तरफ, ग्लोबल ब्रोकरेज BofA (Bank of America) ने Q3 के मजबूत आउटलुक के बावजूद Paytm के टारगेट प्राइस में कटौती की है।
+
+**8. Smallcap Multibaggers &amp; Winners (स्मॉलकैप के सितारे):**
+2026 में स्मॉलकैप म्यूचुअल फंड्स ने रिटर्न चार्ट पर राज किया। स्मॉलकैप स्पेस की 10 ऐसी कंपनियां रहीं जिन्होंने 2026 में **462% तक के मल्टीबैगर रिटर्न** दिए। 
+- **Universal Cables** ने आज 11% की छलांग लगाई; इस शेयर ने 5 सालों में 500% रिटर्न दिया है।
+- **IKIO Technologies** के शेयर में आज भारी वॉल्यूम के साथ लगभग 11% की तेजी आई।
+- **Dilip Buildcon** में फरवरी के बाद की सबसे बड़ी 1-डे रैली देखी गई और शेयर 14% उछला।
+- **Jeena Sikho Lifecare** हालिया क्रैश के बाद आज 18% की जोरदार रिकवरी के साथ बंद हुआ।&quot;
+
+---
+
+### **SECTION 8: GLOBAL MARKET IMPACT (ग्लोबल मार्केट का प्रभाव)**
+
+**[Visual Cues: US Markets (Dow Jones, Nasdaq), Crude Oil, Gold और Dollar Index के वर्ल्ड मैप ग्राफिक्स स्क्रीन पर आते हैं।]**
+
+**Speaker:**
+&quot;भारतीय बाजार पर हमेशा ग्लोबल मार्केट का गहरा प्रभाव पड़ता है। आइए देखें कि दुनिया भर के बाजारों में आज क्या चल रहा है और इसका 2027 पर क्या असर पड़ेगा:
+
+**1. US Stock Market (अमरीकी बाजार):**
+वॉल स्ट्रीट (Wall Street) में आज गिरावट का रुख देखा गया। अमेरिकी बाजारों पर तीन चीजों का मुख्य दबाव है:
+- Artificial Intelligence (AI) के हाई वैल्यूएशंस को लेकर अनिश्चितता।
+- बढ़ती US ट्रेजरी यील्ड्स (Rising Yields)।
+- और ईरान को लेकर मध्य पूर्व (Middle East) में बढ़ता तनाव।
+
+हालांकि, कुछ अमेरिकी कंपनियों ने इतिहास रचा है। **Palantir** का मार्केट कैप $500 Billion को पार कर गया है (जून के निचले स्तरों से शेयर दोगुना हुआ)। **Palo Alto Networks (PANW)** ऑल-टाइम रिकॉर्ड हाई पर पहुंच गया है, जिसने 2026 में निवेशकों का पैसा लगभग तीन गुना कर दिया है। वहीं, US मार्केट में AI चिप स्पेस में **AMD vs Nvidia** की जंग जारी है।
+
+**2. Crude Oil &amp; Geopolitical Shock (क्रूड ऑयल और हूती हमले):**
+रियाद पर हूती विद्रोहियों (Houthi strikes on Riyadh) के ताज़ा हमलों के बाद अंतर्राष्ट्रीय बाजार में कच्चे तेल (Crude Oil) की कीमतें 2% से ज्यादा चढ़ गई हैं। क्रूड का महंगा होना भारत जैसे तेल-आयातक देश की अर्थव्यवस्था, रुपये और बॉन्ड मार्केट के लिए चिंता का विषय है।
+
+**3. Gold &amp; Silver Outlook (सोना और चांदी):**
+US Federal Reserve के सख्त और हॉकिश (Hawkish) रुख के कारण **सोने (Gold) ने 2013 के बाद का अपना सबसे खराब सालाना प्रदर्शन** दर्ज किया है। लेकिन 2027 के लिए मेटल्स के विश्लेषकों का मानना है कि यदि डॉलर कमजोर होता है तो सोना और चांदी $4,500 प्रति औंस के नए स्तर की ओर बढ़ सकते हैं।
+
+**4. US Dollar (अमेरिकी डॉलर):**
+निवेशकों का मानना है कि अमेरिकी डॉलर 2027 में भी मंदी का अनुमान लगाने वाले 'बियर्स' (Bears) को चकमा दे सकता है और मजबूत बना रह सकता है।&quot;
+
+---
+
+### **SECTION 9: FII/DII DISCUSSION (FII और DII गतिविधियों की समीक्षा)**
+
+**[Visual Cues: FII/DII आइकन और डेटा बोर्ड स्क्रीन पर फ्लैश होता है।]**
+
+**Speaker:**
+&quot;दोस्तों, हमारे नियमित दर्शक जानते हैं कि हम हर रोज संस्थागत निवेशकों — यानी FIIs (Foreign Institutional Investors) और DIIs (Domestic Institutional Investors) के बाय/सेल डेटा का गहन विश्लेषण करते हैं।
+
+हालांकि, **आज 31 दिसंबर 2026 के आधिकारिक डेटा सेट्स में FII और DII के सटीक नेट बाइंग या सेलिंग के अंतिम आंकड़े उपलब्ध नहीं कराए गए हैं**। 
+
+लेकिन अगर हम पूरे 2026 के ओवरऑल ट्रेंड को देखें, तो उच्च अमेरिकी बॉन्ड यील्ड्स और डॉलर की मजबूती के कारण विदेशी पोर्टफोलियो निवेशकों (FPIs) की तरफ से भारतीय इक्विटीज में लगातार आउटफ्लो देखा गया, जिसकी भरपाई काफी हद तक हमारे घरेलू म्यूचुअल फंड्स और DIIs की SIP लिक्विडिटी ने की है। जैसे ही आज के सत्र के FII/DII के सटीक आंकड़े जारी होंगे, हम उन्हें हमारे कम्युनिटी पोस्ट में अपडेट कर देंगे।&quot;
+
+---
+
+### **SECTION 10: CORPORATE DEVELOPMENTS (अन्य महत्वपूर्ण कॉर्पोरेट अपडेट्स)**
+
+**[Visual Cues: Vedanta, JioStar, Forest Essentials और Crypto हैक हेडलाइंस स्क्रीन पर प्रदर्शित होती हैं।]**
+
+**Speaker:**
+&quot;आइए अब कुछ अन्य प्रमुख कॉर्पोरेट और बिजनेस डेवलपमेंट्स पर एक नज़र डालते हैं जो आज की सुर्खियों में रहे:
+
+**1. Vedanta Aluminium Buyback:**
+Vedanta Aluminium का बायबैक 1 जनवरी से औपचारिक रूप से खुल रहा है। मेटल सेक्टर के निवेशक बायबैक प्राइस, रेशियो और प्रीमियम के आधार पर अपनी रणनीति बना रहे हैं।
+
+**2. JioStar Channel Sale (CCI की मंजूरी):**
+JioStar कॉम्पटीशन कमीशन ऑफ इंडिया (CCI) के मैन्डेट के तहत **राहुल जोहरी के नेतृत्व वाले कंसोर्टियम को अपने 7 टीवी चैनल्स बेचने जा रहा है**।
+
+**3. Forest Essentials &amp; Estée Lauder Mega Deal:**
+भारतीय स्टार्टअप्स की दुनिया से एक बड़ी खबर है। मीरा कुलकर्णी, जिन्होंने 45 वर्ष की उम्र में महज ₹2 लाख की पूंजी से लग्जरी आयुर्वेदिक ब्रांड **Forest Essentials** की शुरुआत की थी, उनके इस ब्रांड का अंतर्राष्ट्रीय कॉस्मेटिक दिग्गज **Estée Lauder** द्वारा पूरी तरह अधिग्रहण कर लिया गया है।
+
+**4. Corporate Severance &amp; AI Shifts:**
+टेक जगत में, 31 दिसंबर की समयसीमा के साथ IBM के रिलोकेट-ऑर-रिजाइन (Relocate-or-resign) अल्टीमेटम और Microsoft के VEO सेवरेंस पैकेज की तुलना आज चर्चा में रही।
+
+**5. Crypto Market &amp; Binance Heist:**
+क्रिप्टो दुनिया के लिए 2026 मिला-जुला रहा। 2026 में क्रिप्टो हैकिंग की घटनाओं में 80% की कमी आई, लेकिन इसके बावजूद Binance पर हुई अब तक की सबसे बड़ी चोरी के कारण कुल नुकसान $9 Billion के ऑल-टाइम रिकॉर्ड स्तर पर पहुंच गया। फिलहाल **Bitcoin $51,000** के स्तर के ऊपर ट्रेड कर रहा है।&quot;
+
+---
+
+### **SECTION 11: IMPORTANT FACTORS FOR THE NEXT TRADING SESSION (1 जनवरी 2027 के लिए ध्यान देने योग्य बातें)**
+
+**[Visual Cues: 1st January 2027 कैलेंडर और निफ्टी के की-लेवल्स (Support/Resistance) का ग्राफिक्स स्क्रीन पर दिखता है।]**
+
+**Speaker:**
+&quot;कल यानी शुक्रवार, 1 जनवरी 2027 को हम नए साल के पहले ट्रेडिंग सेशन में कदम रखेंगे। चलिए देखते हैं कि कल के ट्रेडिंग डे के लिए कौन से मुख्य फैक्टर्स मार्केट का मूड तय करेंगे:
+
+**1. 1st January Market Status (क्या कल बाजार खुला है?):**
+कई निवेशकों के मन में भ्रम रहता है कि नए साल के पहले दिन यानी 1st January को भारतीय बाजार खुले हैं या बंद। आधिकारिक NSE/BSE हॉलिडे कैलेंडर के अनुसार, 1 जनवरी 2027 को शेयर बाजार सामान्य रूप से चालू रहेंगे। 2027 के पूरे साल में कुल 10 अधिकारिक ट्रेडिंग छुट्टियां रखी गई हैं।
+
+**2. Technical Levels to Watch:**
+- **Nifty 50:** निफ्टी आज 25,309.90 पर बंद हुआ है। कल के लिए 25,200 का स्तर पहला इमीडिएट सपोर्ट होगा। अगर बुल्स को 2027 की शुरुआत धमाकेदार करनी है, तो Nifty को **25,500** के मुख्य रेजिस्टेंस लेवल को पार करना होगा।
+- **Sensex:** सेंसेक्स के लिए 82,000 का स्तर एक मनोवैज्ञानिक सपोर्ट का काम करेगा।
+
+**3. Macro Triggers:**
+- हूती हमलों के बाद **Crude Oil** की चाल पर पैनी नजर रखनी होगी।
+- **US Federal Reserve** के FOMC मिनट्स के बाद अमेरिकी डॉलर और यील्ड्स का रुझान भारतीय रुपये (93.85) को प्रभावित करेगा।&quot;
+
+---
+
+### **SECTION 12: WHAT INVESTORS SHOULD MONITOR (निवेशकों को क्या ट्रैक करना चाहिए)**
+
+**[Visual Cues: Checklist फॉर 2027 इन्वेस्टर्स और पर्सनल फाइनेंस टिप्स स्क्रीन पर पॉप-अप होते हैं।]**
+
+**Speaker:**
+&quot;साल 2026 के कड़वे-मीठे अनुभवों से सीख लेते हुए, 2027 में प्रवेश करते समय हर निवेशक को अपने पोर्टफोलियो में निम्नलिखित 4 बातों की निगरानी अवश्य करनी चाहिए:
+
+1. **SEBI के नए नियमों के तहत SME IPOs में समझदारी:** 
+SEBI द्वारा SME IPO में मिनिमम बिड ₹1 लाख किए जाने के बाद अब केवल वही रिटेल इन्वेस्टर्स इस स्पेस में टिक पाएंगे जो प्रॉपर ड्यू-डिलिजेंस (Due Diligence) कर सकते हैं। बिना रेड-हेरिंग प्रॉस्पेक्टस (RHP) पढ़े SME IPOs में पैसा लगाने से बचें।
+
+2. **बॉन्ड मार्केट और डेट फंड्स (Bond Yields):** 
+2026 बॉन्ड्स के लिए 4 सालों में सबसे खराब साल रहा। अगर आप फिक्स्ड इनकम या डेट फंड्स में निवेश करते हैं, तो इंटरेस्ट रेट साइकिल और लिक्विडिटी पर नजर रखें।
+
+3. **20% Expense Challenge (पर्सनल फाइनेंस टिप):** 
+नए साल 2027 की शुरुआत में अपने मासिक वेतन पर निर्भरता कम करने के लिए '20% एक्सपेंस चैलेंज' को अपनाएं। अपनी सेविंग्स और पैसिव इन्वेस्टिंग को डिसिप्लिन के साथ बढ़ाएं।
+
+4. **स्टॉक सिलेक्शन में क्वालिटी पर ध्यान दें:** 
+2026 में टाटा और आईटी ग्रुप के दिग्गज शेयरों में 20% तक की गिरावट यह साबित करती है कि आंख मूंदकर केवल नाम देखकर निवेश करना काफी नहीं है। वैल्युएशंस (Valuations) और अर्निंग्स ग्रोथ को प्राथमिकता दें।&quot;
+
+---
+
+### **SECTION 13: EDUCATIONAL MARKET LESSON (आज का एजुकेशनल लेसन)**
+
+**[Visual Cues: Educational Board Graphic - Case Study: CUPID Ltd Crash &amp; Risk Management Principles]**
+
+**Speaker:**
+&quot;आइए अब चलते हैं हमारे सबसे पसंदीदा सेगमेंट की ओर — **'Today's Educational Market Lesson'**।
+
+आज का हमारा लेसन **CUPID Ltd** की केस स्टडी पर आधारित है: **'Multibaggers, F&amp;O Debut, and the Danger of FOMO!'**
+
+**केस स्टडी:** 
+CUPID एक ऐसा स्मॉलकैप स्टॉक था जिसने पिछले कुछ सालों में निवेशकों को मल्टीबैगर रिटर्न्स देकर मालामाल कर दिया। लेकिन 2026 के आखिरी महीने में क्या हुआ? 
+1. स्टॉक ने जैसे ही Derivative (F&amp;O) सेगमेंट में कदम रखा, शेयर में तेज गिरावट शुरू हो गई।
+2. आज फिर शेयर 20% के लोअर सर्किट में आ गिरा।
+3. केवल एक महीने में **₹28,550 करोड़ का मार्केट कैप स्वाहा हो गया** और शेयर अपने ऑल-टाइम हाई से 51% टूट गया!
+
+**इस घटना से हमें 3 बड़े सबक मिलते हैं:**
+
+1. **FOMO (Fear Of Missing Out) से बचें:** जब कोई स्मॉलकैप शेयर 100% या 500% भाग चुका होता है, तो रिटेल निवेशक यह सोचकर ऑल-टाइम हाई पर एंट्री लेते हैं कि यह कभी नहीं गिरेगा। यह निवेश नहीं, बल्कि बहुत बड़ा रिस्क है।
+2. **F&amp;O सेगमेंट की लिक्विडिटी का सच:** जब अत्यधिक सट्टा लगे हुए (Over-leveraged) स्मॉलकैप स्टॉक्स F&amp;O में आते हैं, तो बड़े इंस्टीट्यूशंस अपनी पोजीशंस को हेज (Hedge) या शॉर्ट (Short) करना शुरू करते हैं। अगर अर्निंग्स सपोर्ट नहीं करतीं, तो शेयर ताश के पत्तों की तरह ढह जाता है।
+3. **Strict Stop-Loss का पालन करें:** अगर आप मोमेंटम स्टॉक्स में ट्रेड करते हैं, तो हमेशा एक कड़ा स्टॉप-लॉस रखें। CUPID के उदाहरण ने सिखाया कि बिना स्टॉप-लॉस के मल्टीबैगर स्टॉक्स में बैठना आपकी पूरी वेल्थ को 1 महीने में आधा कर सकता है।
+
+निवेश का पहला नियम है: **'Capital Protection is more important than Profit Generation!'** (लाभ कमाने से ज्यादा जरूरी है अपनी मूल पूंजी को बचाना)।&quot;
+
+---
+
+### **SECTION 14: CONCLUSION (निष्कर्ष और 2027 का नजरिया)**
+
+**[Visual Cues: New Year 2027 विशेज और चैनल सब्सक्राइब बटन स्क्रीन पर आता है। पीसफुल बैकग्राउंड म्यूजिक।]**
+
+**Speaker:**
+&quot;दोस्तों, निष्कर्ष यह है कि 2026 का साल उथल-पुथल, नए IPO रिकॉर्ड्स, SEBI रिफॉर्म्स और 10 साल की ऐतिहासिक तेजी के टूटने का साल रहा। Nifty 25,309.90 और Sensex 82,115.24 पर 2026 को अलविदा कह चुके हैं।
+
+भले ही इंडेक्स के स्तर पर 2026 थोड़ा निराशाजनक रहा हो, लेकिन 2027 नए अवसर लेकर आ रहा है। फार्मा सेक्टर की मजबूती, सेलेक्टिव FMCG में रिकवरी के संकेत, और ऑटो व केबल स्टॉक्स में वैल्यू बाइंग 2027 की नई कहानी लिख सकते हैं।
+
+हमारी पूरी टीम की तरफ से आप सभी को नए साल **2027 की हार्दिक शुभकामनाएं!** हम आशा करते हैं कि 2027 आपके लिए वित्तीय अनुशासन, सही निर्णय और बेहतरीन पोर्टफोलियो रिटर्न्स लेकर आए।
+
+अगर आपको हमारी यह गहराई से की गई रिसर्च और एनालिसिस पसंद आया हो, तो इस वीडियो को **लाइक** जरूर करें, अपने निवेशक दोस्तों के साथ **शेयर** करें, और हमारे चैनल को **सब्सक्राइब** करके बेल आइकन दबाना न भूलें। कमेंट में लिखकर बताएं कि 2026 में आपका सबसे बेस्ट और सबसे वर्स्ट शेयर कौन सा रहा!&quot;
+
+---
+
+### **SECTION 15: FINANCIAL DISCLAIMER (डिस्कलेमर)**
+
+**[Visual Cues: स्क्रीन पर टेक्स्ट फॉर्मेट में स्टैंडर्ड डिस्क्लेमर प्रदर्शित होता है और वक्ता इसे स्पष्ट आवाज में बोलता है।]**
+
+**Speaker:**
+&quot;This video is for educational and informational purposes only and is not financial advice. Please conduct your own research or consult a qualified financial professional before making investment decisions.&quot;
+
+---
+
+### **ADDITIONAL REQUIRED METADATA**
+
+#### **SEO TITLE:**
+Stock Market 2026 Wrap Up: Nifty 25309, Sensex Gain 703 Pts | SEBI IPO Reforms, Yes Bank Deal &amp; 2027 Market Outlook
+
+#### **THUMBNAIL TEXT:**
+- 2026 ENDS 10-YR RALLY! 📉
+- Sensex @ 82,115 | Nifty @ 25,309
+- SEBI New IPO Rules! ₹1 Lakh Limit ⚠️
+- Cupid Crashes 51%! 💣
+- 2027 Market Predictions 🚀
+
+#### **VIDEO DESCRIPTION:**
+31 December 2026 Stock Market Closing Analysis &amp; 2026 Year-End Special Review!
+
+In this detailed episode, we analyze the final trading day of 2026 for the Indian Stock Market. Nifty 50 closed at 25,309.90, while Sensex ended 703 points higher post-CAS at 82,115.24. Despite the final day gains, both benchmark indices fell over 3% in 2026, ending a 10-year winning streak.
+
+Key Highlights Covered:
+1. Nifty 50 &amp; Sensex Closing Analysis (31st Dec 2026)
+2. SEBI Sweep Reforms: ₹1 Lakh entry for SME IPOs &amp; Depository MD 8-yr tenure cap.
+3. Record IPO Year 2026: 141 Companies raised ₹1.98 Lakh Crore (Jio Platforms, NSE, SBI Funds).
+4. Yes Bank - SMBC Mega ₹69,928 Crore Deal.
+5. Stock Case Studies: Cupid 51% Crash, Patanjali Foods 8% rebound, Suzlon 52-week low, &amp; Adani vs Tata Group performance.
+6. Global Market Impact: US Tech uncertainty, Houthi attacks driving Oil prices up 2%, Rupee at 93.85, and Gold's worst year since 2013.
+7. Educational Lesson: Lessons from Cupid Ltd's sudden F&amp;O crash &amp; risk management for 2027.
+
+#StockMarket2026 #Nifty50 #Sensex #SEBIRefirms #IPONews #YesBank #CupidShare #IndianStockMarket #ShareMarketHindi #NewYear2027
+
+#### **HASHTAGS:**
+#StockMarketHindi #Nifty50 #Sensex #ShareMarketNews #SEBINorms #IPO2026 #AdaniStocks #TataMotors #CupidShare #YesBank #FinancialEducation #MarketAnalysis2027
+
+#### **PINNED COMMENT:**
+&quot;📌 **2026 Market Summary &amp; New Year Question:**
+आज 2026 के आखिरी दिन सेंसेक्स 703 अंक चढ़कर 82,115.24 पर बंद हुआ और निफ्टी 25,309.90 के स्तर पर रहा! 
+
+कमेंट करके बताइए:
+1️⃣ वर्ष 2026 में आपके पोर्टफोलियो का सबसे ज्यादा रिटर्न देने वाला कौन सा शेयर रहा?
+2️⃣ क्या आप SEBI के SME IPO में ₹1 लाख के नए मिनिमम लिमिट वाले नियम से सहमत हैं? 
+
+वर्ष 2027 की आप सभी को हार्दिक शुभकामनाएं! 💐 (Note: Always read the channel disclaimer before investing).&quot;
+
+#### **CHAPTER TIMESTAMPS:**
+- 00:00 - Introduction &amp; 2026 Market Hook
+- 01:45 - Indian Stock Market Overview (31 Dec 2026)
+- 03:20 - Nifty 50 Analysis &amp; Top Gainers/Drags
+- 04:50 - Sensex Analysis, Bond Market &amp; Rupee @ 93.85
+- 06:30 - SEBI Sweeping Reforms: SME IPO Rules &amp; ETF Storage
+- 08:15 - Record 2026 IPO Market (₹1.98 Lakh Crore Raised)
+- 09:40 - Sector Analysis: Pharma, FMCG, Auto, Steel &amp; AI Stocks
+- 11:30 - Major Company Updates: Yes Bank SMBC Deal, Adani vs Tata
+- 13:45 - Midcap &amp; Smallcap Action: Cupid Crash, Suzlon, Patanjali
+- 15:10 - Global Market Signals: US Stocks, Crude Oil &amp; Gold Outlook
+- 16:35 - Institutional FII/DII Data Review
+- 17:30 - Key Factors to Watch for 1st January 2027
+- 18:40 - Educational Lesson: Risk Management &amp; Cupid Case Study
+- 19:50 - Conclusion &amp; New Year 2027 Wishes
+- 20:30 - Financial Disclaimer</pre>
+    </div>
+    <div class="footer">
+        Stock Samvad AI | Indian Stock Market Reports
+    </div>
+</div>
+<div id="toast" class="toast">Script Copied Successfully ✅</div>
+<script>
+function copyScript() {
+    const text = document.getElementById("report").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }).catch(err => {
+        console.error("Failed to copy script text:", err);
+    });
+}
+</script>
+</body>
+</html>
